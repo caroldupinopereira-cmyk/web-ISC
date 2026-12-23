@@ -60,6 +60,8 @@ a:focus-visible { outline: 3px solid #287487; outline-offset: 4px; }
 .explore-card:hover { background: #f5fcfe; border-color: #123c49; }
 .inline-link { color: #123c49; text-decoration: underline; text-underline-offset: 4px; gap: .5rem; }
 .admissions-panel { background: #fffce3; border-color: #bcb34d; }
+.form-input { width: 100%; margin-top: .5rem; min-height: 44px; border: 1px solid #287487; border-radius: .5rem; padding: .75rem; background: white; }
+.form-input:focus-visible, button:focus-visible { outline: 3px solid #287487; outline-offset: 3px; }
 
 @media (min-width: 900px) {
   .home-hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }

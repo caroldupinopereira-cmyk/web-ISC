@@ -1,4 +1,23 @@
 {
+  "admin": {
+    "loginTitle": "Login administradór",
+    "loginIntro": "Asesu ba administradór protótipu ISC ne'ebé hetan autorizasaun.",
+    "email": "Email",
+    "password": "Liafuan-passe",
+    "signIn": "Tama",
+    "signOut": "Sai",
+    "pending": "Hein lai…",
+    "loading": "Verifika asesu…",
+    "backHome": "Fila ba pájina inisiál",
+    "invalid": "La konsege tama. Verifika email no liafuan-passe, depois koko fali.",
+    "denied": "Konta ida-ne'e la iha autorizasaun administradór.",
+    "unavailable": "Asesu administradór seidauk disponivel. Konfigura Supabase no lista administradór, ka koko fali depois.",
+    "accountNote": "La iha rejistu públiku iha ne'e. Konta no autorizasaun administradór presiza prepara uluk iha Supabase.",
+    "dashboardTitle": "Painél administradór",
+    "verified": "Servidor verifika ona ita nia identidade no autorizasaun administradór.",
+    "nextStep": "Login prontu. Funsaun atu aumenta, altera no apaga notísia no avizu sei prepara iha pasu tuirmai.",
+    "logoutError": "La konsege termina sesaun. Favór koko sai fali."
+  },
   "name": "Instituto Superior Cristal",
   "prototypeLabel": "Prototipe usulan — bukan situs resmi",
   "placeholder": "[ISI]",

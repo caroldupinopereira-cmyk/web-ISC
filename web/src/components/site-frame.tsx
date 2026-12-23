@@ -43,6 +43,7 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
           <p className="font-semibold">{text.name}</p>
           <p className="mt-2">{text.footerNote}</p>
           <p className="mt-3 text-sm">{text.draftNotice}</p>
+          <Link href={`/${locale}/admin/login`} prefetch={false} className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4">{text.admin.loginTitle}</Link>
         </div>
       </footer>
     </>

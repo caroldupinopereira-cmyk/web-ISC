@@ -1,4 +1,23 @@
 {
+  "admin": {
+    "loginTitle": "Entrar como administrador",
+    "loginIntro": "Acesso reservado aos administradores autorizados do protótipo ISC.",
+    "email": "Email",
+    "password": "Palavra-passe",
+    "signIn": "Entrar",
+    "signOut": "Sair",
+    "pending": "Aguarde…",
+    "loading": "A verificar o acesso…",
+    "backHome": "Voltar ao início",
+    "invalid": "Não foi possível entrar. Verifique o email e a palavra-passe e tente novamente.",
+    "denied": "Esta conta não tem autorização de administrador.",
+    "unavailable": "O acesso de administrador está indisponível. Configure o Supabase e a lista de administradores ou tente novamente mais tarde.",
+    "accountNote": "Não existe registo público nesta página. A conta e a autorização de administrador devem ser preparadas no Supabase.",
+    "dashboardTitle": "Painel de administração",
+    "verified": "O servidor verificou a sua identidade e autorização de administrador.",
+    "nextStep": "O login está pronto. As funções para criar, editar e apagar notícias e avisos serão preparadas no próximo passo.",
+    "logoutError": "Não foi possível terminar a sessão. Tente sair novamente."
+  },
   "name": "Instituto Superior Cristal",
   "prototypeLabel": "Prototipe usulan — bukan situs resmi",
   "placeholder": "[ISI]",

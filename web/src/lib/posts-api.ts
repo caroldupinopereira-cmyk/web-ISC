@@ -46,7 +46,7 @@ export async function fetchPosts(config: PublicConfig, locale: "tet" | "pt", col
     if (!row || typeof row !== "object") throw new Error("Invalid content row");
     const value = row as Record<string, unknown>;
     for (const [field, limit] of [["title", 200], ["summary", 500], ["body", 50000]] as const) {
-      if (typeof value[field] !== "string" || !value[field].trim() || value[field].length > limit) throw new Error("Invalid content text");
+      if (typeof value[field] !== "string" || !value[field].trim() || [...value[field]].length > limit) throw new Error("Invalid content text");
     }
     if (typeof value.slug !== "string" || !validSlug(value.slug)
       || value.status !== "published" || value.locale !== locale || value.kind !== kinds[collection]

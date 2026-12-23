@@ -1,6 +1,6 @@
 # Database prototipe ISC — awal Minggu 2
 
-Status: file migrasi tersedia, belum diterapkan atau diuji pada database Supabase.
+Status: koneksi baca dan pengujian publik dikonfirmasi pengguna. Migrasi serta tes SQL belum dieksekusi oleh agen pada database asli. Untuk login admin, lihat [ADMIN-SETUP.md](ADMIN-SETUP.md); migrasi admin baru masih perlu diterapkan dan diuji.
 
 ## Struktur
 

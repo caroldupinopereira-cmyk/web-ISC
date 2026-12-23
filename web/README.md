@@ -18,6 +18,8 @@ Buka http://localhost:3000.
 
 ## Status
 
+Login dan halaman admin terlindungi tersedia di /tet/admin/login dan /pt/admin/login. Konfigurasi akun dan migrasi baru: `../supabase/ADMIN-SETUP.md`. Fitur tambah/ubah/hapus konten belum dibuat.
+
 Pembacaan Supabase dari server sudah disiapkan untuk berita, pengumuman, dan kegiatan. Catatan data lokal di bawah berlaku ketika kedua variabel Supabase kosong. Jika keduanya terisi, aplikasi membaca database; kegagalan tidak diganti diam-diam dengan contoh lokal. Panduan: `../supabase/README.md`. Integrasi dengan proyek asli dan RLS belum diuji karena proyek belum tersedia.
 
 - Daftar dan detail kegiatan himpunan contoh tersedia di /tet/kegiatan dan /pt/kegiatan. Tanggal kegiatan, lokasi, dan penyelenggara memakai [ISI]; bukan pengumuman acara nyata. Data masih lokal.

@@ -22,7 +22,7 @@ Buka http://localhost:3000. Tetun adalah bahasa utama; Portugis tersedia melalui
 
 Ikuti [panduan Supabase](supabase/README.md). Terapkan migrasi, jalankan pemeriksaan akses, lalu masukkan data contoh. Isi URL proyek dan publishable key di `web/.env.local` dengan mengacu pada `web/.env.example`. Jangan commit `.env.local`.
 
-Tanpa konfigurasi, aplikasi menggunakan contoh lokal. Dengan konfigurasi lengkap, daftar dan detail konten membaca Supabase dari server. Login dan panel admin belum dibuat. Integrasi dengan proyek Supabase asli dan aturan RLS masih perlu diuji.
+Tanpa konfigurasi, aplikasi menggunakan contoh lokal. Dengan konfigurasi lengkap, daftar dan detail konten membaca Supabase dari server. Login dan halaman admin terlindungi sudah disiapkan; ikuti [panduan akun admin](supabase/ADMIN-SETUP.md). Formulir tambah/ubah/hapus konten belum dibuat. Login akun nyata dan aturan RLS baru masih perlu diuji pada proyek Supabase.
 
 ## Pemeriksaan
 
