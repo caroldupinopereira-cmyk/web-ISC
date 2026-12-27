@@ -113,6 +113,11 @@
     ]
   },
   "footerNote": "Protótipu ho konteúdu demonstrasaun no rezumu arkivu ne'ebé presiza konfirmasaun.",
+  "footer": {
+    "quickLinksTitle": "Asesu lalais",
+    "infoTitle": "Informasaun no asesu",
+    "contactLabel": "Kontaktu no enderesu ofisiál: [ISI]"
+  },
   "location": "Dili, Timor-Leste",
   "homeContent": {
     "eyebrow": "Instituto Superior Cristal · Dili",

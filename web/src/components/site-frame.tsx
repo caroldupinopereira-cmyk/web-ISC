@@ -2,6 +2,18 @@ import Link from "next/link";
 import { dictionaries, locales, type Locale } from "@/i18n/config";
 import { navigation, type Section } from "@/i18n/navigation";
 
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <rect width="44" height="44" rx="10" fill="#0f2f44" />
+      <rect x="3" y="3" width="38" height="38" rx="8" stroke="#facc15" strokeWidth="1.5" strokeOpacity="0.85" />
+      <text x="22" y="27" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="700" fontFamily="sans-serif">
+        ISC
+      </text>
+    </svg>
+  );
+}
+
 export function SiteFrame({ locale, section = "", detailSlug, detailLocales, children }: {
   locale: Locale;
   section?: Section | "";
@@ -15,7 +27,13 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
       <a className="skip-link" href="#main-content">{text.skipLink}</a>
       <header className="site-header">
         <div className="site-container header-content">
-          <Link href={`/${locale}`} className="brand">{text.name}<span>{text.location}</span></Link>
+          <Link href={`/${locale}`} className="brand">
+            <BrandMark />
+            <span>
+              <span className="brand-title">{text.name}</span>
+              <span className="brand-location">{text.location}</span>
+            </span>
+          </Link>
           <nav aria-label={text.languageLabel} className="language-menu">
             <span>{text.languageLabel}</span>
             {locales.map((language) => (
@@ -28,22 +46,45 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
             ))}
           </nav>
         </div>
-        <nav aria-label={text.navigationLabel} className="site-container primary-navigation">
-          {navigation.map((item) => (
-            <Link key={item.key} href={`/${locale}${item.path ? `/${item.path}` : ""}`}
-              aria-current={section === item.path ? "page" : undefined}>
-              {text[item.key]}
-            </Link>
-          ))}
-        </nav>
+        <div className="primary-nav-wrap">
+          <nav aria-label={text.navigationLabel} className="site-container primary-navigation">
+            {navigation.map((item) => (
+              <Link key={item.key} href={`/${locale}${item.path ? `/${item.path}` : ""}`}
+                aria-current={section === item.path ? "page" : undefined}>
+                {text[item.key]}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </header>
       <main id="main-content" tabIndex={-1} className="site-container page-content">{children}</main>
       <footer className="site-footer">
-        <div className="site-container">
-          <p className="font-semibold">{text.name}</p>
-          <p className="mt-2">{text.footerNote}</p>
-          <p className="mt-3 text-sm">{text.draftNotice}</p>
-          <Link href={`/${locale}/admin/login`} prefetch={false} className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4">{text.admin.loginTitle}</Link>
+        <div className="site-container footer-grid">
+          <div>
+            <p className="text-lg font-bold text-white">{text.name}</p>
+            <p className="mt-1 text-sm text-slate-300">{text.location} · <span lang="pt" className="italic">{text.content.motto}</span></p>
+            <p className="mt-4 text-sm leading-6 text-slate-300">{text.footerNote}</p>
+            <p className="mt-2 text-xs leading-5 text-slate-400">{text.draftNotice}</p>
+          </div>
+          <div>
+            <h2 className="footer-heading">{text.footer.quickLinksTitle}</h2>
+            <ul className="space-y-1 text-sm">
+              {navigation.map((item) => (
+                <li key={item.key}>
+                  <Link href={`/${locale}${item.path ? `/${item.path}` : ""}`} className="footer-link">
+                    {text[item.key]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="footer-heading">{text.footer.infoTitle}</h2>
+            <p className="text-sm leading-6 text-slate-300">{text.footer.contactLabel}</p>
+            <Link href={`/${locale}/admin/login`} prefetch={false} className="footer-link mt-4 text-sm font-medium underline underline-offset-4">
+              {text.admin.loginTitle}
+            </Link>
+          </div>
         </div>
       </footer>
     </>

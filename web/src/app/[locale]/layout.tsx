@@ -21,10 +21,12 @@ export default async function RootLayout({ children, params }: {
   return (
     <html lang={language}>
       <body>
-        <p lang="id" className="prototype-label px-6 py-3 text-center text-sm">
-          {text.prototypeLabel}
-        </p>
-        <p className="px-6 pt-3 text-center text-sm">{text.prototypeTranslation}</p>
+        <div className="prototype-bar">
+          <div className="site-container prototype-bar-inner">
+            <p lang="id" className="prototype-badge">{text.prototypeLabel}</p>
+            <p className="prototype-sub">{text.prototypeTranslation}</p>
+          </div>
+        </div>
         {children}
       </body>
     </html>

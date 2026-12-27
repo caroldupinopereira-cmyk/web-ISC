@@ -113,6 +113,11 @@
     ]
   },
   "footerNote": "Protótipo com conteúdo de demonstração e resumos de arquivo por confirmar.",
+  "footer": {
+    "quickLinksTitle": "Acesso rápido",
+    "infoTitle": "Informação e acesso",
+    "contactLabel": "Contactos e morada oficial: [ISI]"
+  },
   "location": "Díli, Timor-Leste",
   "homeContent": {
     "eyebrow": "Instituto Superior Cristal · Díli",
