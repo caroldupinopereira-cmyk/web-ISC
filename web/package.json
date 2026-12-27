@@ -6,8 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "check": "npm run lint && npm test && npm run build"
   },
+  "engines": { "node": "26.x" },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",

@@ -1,4 +1,26 @@
 {
+  "editor": {
+    "newTitle": "Criar notícia ou aviso", "editTitle": "Editar publicação", "deleteTitle": "Apagar publicação",
+    "new": "Nova publicação", "edit": "Editar", "delete": "Apagar", "save": "Guardar", "cancel": "Cancelar", "back": "Voltar ao painel",
+    "language": "Idioma do conteúdo", "kind": "Tipo", "tet": "Tetun", "pt": "Português", "news": "Notícia", "announcement": "Aviso",
+    "title": "Título", "slug": "Endereço da publicação (slug)", "summary": "Resumo", "body": "Conteúdo", "status": "Estado",
+    "draft": "Rascunho", "published": "Publicado", "pending": "Aguarde…",
+    "slugHelp": "Use letras minúsculas sem acentos, números e hífen. Exemplo: noticia-exemplo. Cada idioma precisa de um endereço único; use o mesmo slug nas traduções correspondentes. Alterar o slug muda o endereço público.",
+    "bodyHelp": "Texto simples, sem formatação HTML. Separe os parágrafos com uma linha em branco. Máximo: 50 000 caracteres.",
+    "publicationHelp": "Rascunhos não são públicos. A data é definida na primeira publicação e preservada nas edições; datas futuras já existentes são mantidas.",
+    "demoReminder": "Apenas conteúdo de demonstração. Não introduza dados pessoais nem informações oficiais sem autorização.",
+    "deleteWarning": "Esta operação elimina a publicação deste idioma. Não pode ser anulada no painel; outras traduções não são apagadas.",
+    "confirmDelete": "Confirmo que pretendo apagar esta publicação.",
+    "empty": "Ainda não existem notícias ou avisos.", "previous": "Anterior", "next": "Seguinte", "listTitle": "Notícias e avisos", "page": "Página",
+    "notices": { "created": "Publicação criada.", "saved": "Alterações guardadas.", "deleted": "Publicação apagada." },
+    "errors": {
+      "invalid": "Verifique os campos: título até 200 caracteres, resumo até 500, conteúdo até 50 000, idioma, tipo e endereço válidos.",
+      "duplicate": "Já existe uma publicação com este endereço neste idioma. Escolha outro slug.",
+      "unavailable": "Não foi possível carregar ou guardar o conteúdo. Confirme a migração de gestão de conteúdos e tente novamente.",
+      "conflict": "A publicação foi alterada ou apagada noutra sessão. Copie o seu texto antes de voltar ao painel e abrir a versão atual.",
+      "confirmation": "Confirme a caixa de seleção antes de apagar."
+    }
+  },
   "admin": {
     "loginTitle": "Entrar como administrador",
     "loginIntro": "Acesso reservado aos administradores autorizados do protótipo ISC.",

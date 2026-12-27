@@ -2,16 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { isLocale, locales } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import { requireAdmin, editorialKinds, editorColumns } from "@/lib/admin-posts";
 import { isPostId, postVersion, readPostValues, validatePost, type PostFormState } from "@/lib/post-input";
 
 function refreshPublic() {
-  for (const language of locales) {
-    revalidatePath(`/${language}/admin`, "layout");
-    revalidatePath(`/${language}/berita`, "layout");
-    revalidatePath(`/${language}/pengumuman`, "layout");
-  }
+  revalidatePath("/[locale]", "layout");
 }
 
 export async function savePost(locale: string, id: string | null, _state: PostFormState, form: FormData): Promise<PostFormState> {

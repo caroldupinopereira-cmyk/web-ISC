@@ -1,4 +1,26 @@
 {
+  "editor": {
+    "newTitle": "Kria notísia ka avizu", "editTitle": "Altera publikasaun", "deleteTitle": "Apaga publikasaun",
+    "new": "Publikasaun foun", "edit": "Altera", "delete": "Apaga", "save": "Rai", "cancel": "Kansela", "back": "Fila ba painél",
+    "language": "Lian konteúdu", "kind": "Tipu", "tet": "Tetun", "pt": "Português", "news": "Notísia", "announcement": "Avizu",
+    "title": "Títulu", "slug": "Enderesu publikasaun (slug)", "summary": "Rezumu", "body": "Konteúdu", "status": "Estadu",
+    "draft": "Esbosu", "published": "Publika ona", "pending": "Hein lai…",
+    "slugHelp": "Uza letra ki'ik sem asentu, númeru no hífen. Ezemplu: noticia-ezemplu. Enderesu tenke úniku iha kada lian; uza slug hanesan ba tradusaun sira. Altera slug muda enderesu públiku.",
+    "bodyHelp": "Testu simples, la uza HTML. Separa parágrafu ho liña mamuk. Máximu: karáter 50 000.",
+    "publicationHelp": "Esbosu la públiku. Data define iha publikasaun dahuluk no rai nafatin bainhira altera; data futuru ne'ebé iha ona la muda.",
+    "demoReminder": "Konteúdu demonstrasaun de'it. Labele hatama dadus pesoál ka informasaun ofisiál sem autorizasaun.",
+    "deleteWarning": "Operasaun ida-ne'e apaga publikasaun iha lian ida-ne'e. La bele anula iha painél; tradusaun seluk la apaga.",
+    "confirmDelete": "Ha'u konfirma atu apaga publikasaun ida-ne'e.",
+    "empty": "Seidauk iha notísia ka avizu.", "previous": "Anterior", "next": "Tuirmai", "listTitle": "Notísia no avizu", "page": "Pájina",
+    "notices": { "created": "Publikasaun kria ona.", "saved": "Alterasaun rai ona.", "deleted": "Publikasaun apaga ona." },
+    "errors": {
+      "invalid": "Verifika kampu: títulu to'o karáter 200, rezumu 500, konteúdu 50 000, lian, tipu no enderesu válidu.",
+      "duplicate": "Iha ona publikasaun ho enderesu ida-ne'e iha lian ida-ne'e. Hili slug seluk.",
+      "unavailable": "La konsege karrega ka rai konteúdu. Konfirma migrasaun jestaun konteúdu no koko fali.",
+      "conflict": "Publikasaun altera ka apaga ona iha sesaun seluk. Kopia ita nia testu antes fila ba painél no loke versaun atuál.",
+      "confirmation": "Konfirma kaixa seleksaun antes apaga."
+    }
+  },
   "admin": {
     "loginTitle": "Login administradór",
     "loginIntro": "Asesu ba administradór protótipu ISC ne'ebé hetan autorizasaun.",

@@ -18,7 +18,7 @@ Buka http://localhost:3000.
 
 ## Status
 
-Login dan halaman admin terlindungi tersedia di /tet/admin/login dan /pt/admin/login. Konfigurasi akun dan migrasi baru: `../supabase/ADMIN-SETUP.md`. Fitur tambah/ubah/hapus konten belum dibuat.
+Login tersedia di /tet/admin/login dan /pt/admin/login. Panel pengelolaan berita/pengumuman tersedia di /tet/admin dan /pt/admin, dengan form tambah, edit, dan konfirmasi hapus. Konfigurasi akun: `../supabase/ADMIN-SETUP.md`. Aktivasi migrasi CRUD dan pengujian akun nyata: `../supabase/CONTENT-ADMIN.md`.
 
 Pembacaan Supabase dari server sudah disiapkan untuk berita, pengumuman, dan kegiatan. Catatan data lokal di bawah berlaku ketika kedua variabel Supabase kosong. Jika keduanya terisi, aplikasi membaca database; kegagalan tidak diganti diam-diam dengan contoh lokal. Panduan: `../supabase/README.md`. Integrasi dengan proyek asli dan RLS belum diuji karena proyek belum tersedia.
 

@@ -1,6 +1,6 @@
 # Menyiapkan login admin prototipe ISC
 
-Langkah ini menambah login dan halaman admin yang dilindungi server. Formulir pengelolaan konten belum dibuat; aturan tabel posts belum diubah. Jangan menjalankan ulang migrasi posts yang lama.
+Panduan ini menyiapkan login dan daftar admin. Setelah login berhasil, ikuti [CONTENT-ADMIN.md](CONTENT-ADMIN.md) untuk migrasi dan fitur tambah, ubah, serta hapus berita/pengumuman. Jangan menjalankan ulang migrasi posts yang lama.
 
 ## 1. Tambahkan tabel admin
 
@@ -33,7 +33,7 @@ URL dan publishable key tetap memakai `web/.env.local` yang sudah terhubung. Tid
 - Login Portugis: http://localhost:3000/pt/admin/login
 - Halaman terlindungi: http://localhost:3000/tet/admin
 
-Masuk memakai akun uji yang sudah didaftarkan. Setelah berhasil, halaman admin menampilkan bahwa identitas dan hak admin sudah diverifikasi. Tombol keluar mengakhiri sesi browser ini.
+Masuk memakai akun uji yang sudah didaftarkan. Setelah berhasil, halaman admin menampilkan daftar konten; jika migrasi CRUD belum diterapkan, tampil pesan gagal memuat yang meminta pemeriksaan migrasi. Tombol keluar mengakhiri sesi browser ini.
 
 ## 5. Pemeriksaan nyata
 
