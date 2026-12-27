@@ -2,6 +2,8 @@
 
 **Prototipe usulan — bukan situs resmi.** Konten demonstrasi dan ringkasan arsip 2017, dengan informasi yang belum dikonfirmasi ditandai `[ISI]`. Tidak untuk pengumpulan data pribadi.
 
+Demo online: https://web-isc-topaz.vercel.app/ . Deployment dan pemeriksaan halaman publik berhasil pada 28 Desember 2026. Pengujian tiga orang, tinjauan Tetun, dan pemeriksaan visual HP masih belum selesai.
+
 ## Struktur
 
 - `web/`: aplikasi Next.js App Router, TypeScript, Tailwind CSS, Tetun–Portugis.
