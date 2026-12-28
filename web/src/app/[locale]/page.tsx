@@ -1,442 +1,379 @@
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdmissionsTabs } from "@/components/admissions-tabs";
-import { SiteFrame } from "@/components/site-frame";
-import { dictionaries, isLocale, type Locale } from "@/i18n/config";
-import { getNewsDemoImage } from "@/lib/demo-images";
-import { getPosts } from "@/lib/posts";
+import { dictionaries, isLocale } from "@/i18n/config";
+import { StitchPublicFrame } from "@/components/stitch-public-frame";
+import { DemoAdmissionForm } from "@/components/demo-admission-form";
 
-function formatPostDate(locale: Locale, publishedAt: string | null, fallback: string) {
-  if (!publishedAt) return fallback;
-  return new Intl.DateTimeFormat(locale === "tet" ? "pt-TL" : "pt-PT", {
-    dateStyle: "medium",
-    timeZone: "Asia/Dili",
-  }).format(new Date(publishedAt));
-}
-
-async function LatestUpdates({ locale }: { locale: Locale }) {
-  const text = dictionaries[locale];
-  const [newsResult, announcementsResult, activitiesResult] = await Promise.all([
-    getPosts(locale, "news"),
-    getPosts(locale, "announcements"),
-    getPosts(locale, "activities"),
-  ]);
-  const featuredNews = newsResult.posts[0];
-  const otherNews = newsResult.posts.slice(1, 4);
-  const announcementItems = announcementsResult.posts.slice(0, 3);
-  const agendaItems = activitiesResult.posts.slice(0, 2);
-
-  return (
-    <section className="home-section space-y-10" aria-labelledby="latest-updates-heading">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-[#1b4f72]">
-          {text.homeContent.newsEyebrow}
-        </p>
-        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="latest-updates-heading" className="section-heading text-2xl font-bold text-slate-900 sm:text-3xl">
-            {text.homeContent.latestNewsTitle}
-          </h2>
-          <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita`}>
-            {text.homeContent.latestNewsAll} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        {newsResult.source === "error" ? (
-          <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
-        ) : !featuredNews ? (
-          <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
-        ) : (
-          <div className="mt-5 grid gap-6 lg:grid-cols-12">
-            <article className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-900 text-white shadow-sm lg:col-span-7">
-              {(() => {
-                const img = getNewsDemoImage(locale, featuredNews.slug);
-                return (
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    width={1280}
-                    height={720}
-                    sizes="(max-width: 1024px) 100vw, 640px"
-                    className="h-72 w-full object-cover opacity-80 sm:h-96"
-                  />
-                );
-              })()}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071f33] via-[#071f33]/65 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full bg-[#facc15] px-2.5 py-0.5 font-bold text-slate-950">
-                    {text.news.demoLabel}
-                  </span>
-                  <span className="text-slate-200">
-                    {formatPostDate(locale, featuredNews.publishedAt, text.news.datePlaceholder)}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
-                  {featuredNews.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-slate-200">{featuredNews.summary}</p>
-                <Link className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-[#facc15] hover:underline" href={`/${locale}/berita/${featuredNews.slug}`}>
-                  {text.news.readMore} <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </article>
-
-            <div className="flex flex-col divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white lg:col-span-5">
-              {otherNews.length > 0 ? otherNews.map((post) => {
-                const img = getNewsDemoImage(locale, post.slug);
-                return (
-                  <article key={post.slug} className="grid grid-cols-[96px_1fr] gap-4 p-4">
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      width={320}
-                      height={200}
-                      className="h-20 w-24 rounded-md object-cover"
-                    />
-                    <div className="flex flex-col">
-                      <p className="text-xs font-semibold text-slate-500">
-                        {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
-                      </p>
-                      <h3 className="mt-1 text-sm font-bold leading-snug text-slate-900">
-                        <Link className="hover:underline" href={`/${locale}/berita/${post.slug}`}>
-                          {post.title}
-                        </Link>
-                      </h3>
-                      <Link className="mt-auto pt-2 text-xs font-semibold text-[#1b4f72] hover:underline" href={`/${locale}/berita/${post.slug}`}>
-                        {text.news.readMore} →
-                      </Link>
-                    </div>
-                  </article>
-                );
-              }) : (
-                <div className="flex flex-1 flex-col justify-center p-6 text-sm text-slate-600">
-                  <p>{text.images.demoCaption}</p>
-                  <Link className="inline-link mt-3 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/berita`}>
-                    {text.homeContent.latestNewsAll} →
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="grid gap-8 lg:grid-cols-2">
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="section-heading text-2xl font-bold text-slate-900">
-              {text.homeContent.latestAnnouncementsTitle}
-            </h2>
-            <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/pengumuman`}>
-              {text.homeContent.latestAnnouncementsAll} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          {announcementsResult.source === "error" ? (
-            <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
-          ) : announcementItems.length === 0 ? (
-            <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
-          ) : (
-            <div className="mt-4 space-y-3">
-              {announcementItems.map((post) => (
-                <article key={post.slug} className="content-card border-l-4 border-l-amber-400 !p-4">
-                  <p className="text-xs text-slate-500">
-                    {formatPostDate(locale, post.publishedAt, text.announcements.datePlaceholder)}
-                  </p>
-                  <h3 className="mt-1 text-base font-bold leading-snug text-slate-900">
-                    <Link className="hover:underline" href={`/${locale}/pengumuman/${post.slug}`}>
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{post.summary}</p>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="section-heading text-2xl font-bold text-slate-900">
-              {text.homeContent.agendaTitle}
-            </h2>
-            <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/kegiatan`}>
-              {text.homeContent.agendaAll} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          {activitiesResult.source === "error" ? (
-            <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
-          ) : agendaItems.length === 0 ? (
-            <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
-          ) : (
-            <div className="mt-4 space-y-3">
-              {agendaItems.map((item) => (
-                <article key={item.slug} className="content-card border-l-4 border-l-[#1b4f72] !p-4">
-                  <p className="text-xs font-semibold text-slate-500">
-                    {formatPostDate(locale, item.publishedAt, text.activities.datePlaceholder)}
-                  </p>
-                  <h3 className="mt-1 text-base font-bold leading-snug text-slate-900">
-                    <Link className="hover:underline" href={`/${locale}/kegiatan/${item.slug}`}>
-                      {item.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{item.summary}</p>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
+// Layout and demo copy follow the user-supplied Stitch homepage export.
+// Copy indices correspond to files/stitch-home-source.json; translations live in i18n.
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const text = dictionaries[locale];
-  const quickItems = [
-    { path: "pendaftaran", icon: "↗", title: text.admissions, sub: text.homeContent.quickAdmissionsSub },
-    { path: "program-studi", icon: "◈", title: text.programs, sub: text.homeContent.quickProgramsSub },
-    { path: "profil", icon: "◎", title: text.profile, sub: text.homeContent.quickProfileSub },
-    { path: "berita", icon: "✦", title: text.newsLabel, sub: text.homeContent.quickNewsSub },
-  ];
-  const facultyCards = [
-    {
-      image: "/images/timor-dili.jpg",
-      alt: text.images.diliAlt,
-      count: text.homeContent.educationCountLabel,
-      title: text.content.educationTitle,
-      summary: text.homeContent.educationSummary,
-    },
-    {
-      image: "/images/timor-cristo-rei.jpg",
-      alt: text.images.cristoReiAlt,
-      count: text.homeContent.healthCountLabel,
-      title: text.content.healthTitle,
-      summary: text.homeContent.healthSummary,
-    },
-    {
-      image: "/images/timor-coast.jpg",
-      alt: text.images.coastAlt,
-      count: text.homeContent.mastersCountLabel,
-      title: text.content.mastersTitle,
-      summary: text.homeContent.mastersSummary,
-    },
-  ];
-  const admissionTabs = [
-    {
-      id: "education",
-      label: text.homeContent.admissionsTabEducation,
-      title: text.content.educationTitle,
-      steps: text.content.admissionsSteps,
-      note: text.homeContent.admissionsTabNote,
-    },
-    {
-      id: "health",
-      label: text.homeContent.admissionsTabHealth,
-      title: text.content.healthTitle,
-      steps: text.content.admissionsSteps,
-      note: text.homeContent.admissionsTabNote,
-    },
-    {
-      id: "masters",
-      label: text.homeContent.admissionsTabMasters,
-      title: text.content.mastersTitle,
-      steps: text.content.admissionsSteps,
-      note: text.homeContent.admissionsTabNote,
-    },
-  ];
-
-  const heroSection = (
-    <>
-      <section className="hero-showcase" aria-labelledby="welcome-heading">
-        <div className="site-container">
-          <div className="max-w-3xl">
-            <p className="mb-3 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200">
-              {text.homeContent.eyebrow}
-            </p>
-            <h1 id="welcome-heading" className="text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-              {text.name}
-            </h1>
-            <p lang="pt" className="mt-3 text-2xl font-extrabold uppercase tracking-wide text-[#facc15] sm:text-3xl">
-              {text.content.motto}
-            </p>
-            <p lang="tet" className="mt-1 text-sm font-semibold text-sky-100">
-              {text.content.mottoTetun}
-            </p>
-            <p className="mt-4 text-xs font-bold uppercase tracking-wider text-sky-200">
-              {text.homeContent.heroPillars}
-            </p>
-            <p className="mt-4 max-w-2xl leading-7 text-slate-100">{text.content.intro}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link className="primary-action" href={`/${locale}/pendaftaran`}>{text.homeContent.admissionsLink} →</Link>
-              <Link className="language-option" href={`/${locale}/program-studi`}>{text.programs}</Link>
-            </div>
-          </div>
-        </div>
-        <div className="hero-stats">
-          <div>
-            <strong>{text.homeContent.statProgramsValue}</strong>
-            <span>{text.homeContent.statProgramsLabel}</span>
-          </div>
-          <div>
-            <strong>{text.homeContent.statFacultiesValue}</strong>
-            <span>{text.homeContent.statFacultiesLabel}</span>
-          </div>
-          <div>
-            <strong>{text.homeContent.statStudentsValue}</strong>
-            <span>{text.homeContent.statStudentsLabel}</span>
-          </div>
-        </div>
-      </section>
-      <section className="quick-access" aria-label={text.footer.quickLinksTitle}>
-        <div className="site-container quick-grid">
-          {quickItems.map((item) => (
-            <Link key={item.path} href={`/${locale}/${item.path}`} className="quick-item">
-              <span className="quick-icon" aria-hidden="true">{item.icon}</span>
-              <span className="flex flex-col">
-                <strong className="text-sm font-bold text-[#0f2f44]">{item.title}</strong>
-                <small className="text-xs text-slate-600">{item.sub}</small>
-              </span>
+  const text = dictionaries[locale].homeDesign;
+  const copy = text.copy;
+  return <StitchPublicFrame locale={locale} active="home">
+    <main className="flex-1" id="main-content" tabIndex={-1}>
+      <section className="relative overflow-hidden bg-primary-deep">
+        <Image src="/images/stitch/image-1.webp" alt={copy[116]} className="absolute inset-0 w-full h-full object-cover" fill preload sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-deep/90 via-primary-deep/75 to-light-scrim/50"></div>
+        <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl flex flex-col justify-between gap-section">
+          <div className="max-w-2xl flex flex-col items-start gap-gutter-md pt-gutter-lg">
+            <span className="font-label text-label-lg text-accent-gold uppercase tracking-wider">{copy[17]}</span>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary uppercase text-balance">{copy[18]}</h1>
+            <p className="font-body text-body-lg text-light-secondary-container max-w-prose text-pretty">{copy[19]}</p>
+            <Link className="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-gold active:opacity-90 px-gutter-lg py-gutter-sm rounded-sm border border-accent-gold/50 transition-colors duration-state-change ease-state-change" href={`/${locale}/profil`}>
+              <span className="font-label text-label-lg uppercase">{copy[20]}</span>
+              <span className="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_right</span>
             </Link>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-
-  return (
-    <SiteFrame locale={locale} hero={heroSection}>
-      <div className="archive-notice">
-        <p className="font-semibold text-slate-900">{text.content.archiveLabel}</p>
-        <p className="mt-1">{text.content.archiveNotice}</p>
-      </div>
-
-      <section className="home-section" aria-labelledby="areas-heading">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1b4f72]">
-              {text.homeContent.facultyLabel}
-            </p>
-            <h2 id="areas-heading" className="section-heading mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-              {text.homeContent.areasTitle}
-            </h2>
           </div>
-          <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/program-studi`}>
-            {text.content.programsLink} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {facultyCards.map((faculty) => (
-            <article key={faculty.title} className="content-card flex flex-col overflow-hidden !p-0">
-              <div className="relative border-b border-slate-200 bg-slate-100">
-                <Image
-                  src={faculty.image}
-                  alt={faculty.alt}
-                  width={1280}
-                  height={720}
-                  sizes="(max-width: 768px) 100vw, 380px"
-                  className="aspect-video w-full object-cover"
-                />
-                <span className="absolute bottom-3 left-3 rounded bg-[#0f2f44] px-2.5 py-1 text-xs font-bold text-white">
-                  {faculty.count}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-lg">
+            <a href="#program" className="bg-primary-deep/85 hover:bg-primary-deep border-t-2 border-accent-gold p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <span className="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">business_center</span>
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-title text-title-md text-light-on-primary uppercase">{copy[21]}</h2>
+                <span className="font-body text-body-sm text-light-secondary-container inline-flex items-center gap-gutter-xs">
+                  {copy[22]}
+                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#eab308]">
-                  {text.homeContent.facultyLabel}
-                </p>
-                <h3 className="mt-1.5 text-lg font-bold text-slate-900">{faculty.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{faculty.summary}</p>
-                <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/program-studi`}>
-                  {text.homeContent.exploreFaculty} <span aria-hidden="true">→</span>
+            </a>
+            <a href="#program" className="bg-primary-deep/85 hover:bg-primary-deep border-t-2 border-accent-gold p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <span className="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">flight_takeoff</span>
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-title text-title-md text-light-on-primary uppercase">{copy[23]}</h2>
+                <span className="font-body text-body-sm text-light-secondary-container inline-flex items-center gap-gutter-xs">
+                  {copy[22]}
+                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+                </span>
+              </div>
+            </a>
+            <a href="#program" className="bg-primary-deep/85 hover:bg-primary-deep border-t-2 border-accent-gold p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <span className="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">computer</span>
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-title text-title-md text-light-on-primary uppercase">{copy[24]}</h2>
+                <span className="font-body text-body-sm text-light-secondary-container inline-flex items-center gap-gutter-xs">
+                  {copy[22]}
+                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="fakultas" className="py-section bg-light-surface">
+        <div className="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl" id="program">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wide">{copy[25]}</span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{copy[26]}</h2>
+            </div>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">{copy[27]}</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <a href="#pendaftaran" className="h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div className="flex flex-col gap-gutter-sm">
+                <div className="w-10 h-10 rounded-sm bg-light-secondary-container flex items-center justify-center">
+                  <span className="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">menu_book</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[28]}</h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{copy[29]}</p>
+              </div>
+              <span className="font-label text-label-sm text-light-primary uppercase">{copy[30]}</span>
+            </a>
+            <a href="#pendaftaran" className="h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div className="flex flex-col gap-gutter-sm">
+                <div className="w-10 h-10 rounded-sm bg-light-secondary-container flex items-center justify-center">
+                  <span className="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">account_balance</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[31]}</h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{copy[32]}</p>
+              </div>
+              <span className="font-label text-label-sm text-light-primary uppercase">{copy[33]}</span>
+            </a>
+            <a href="#pendaftaran" className="h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div className="flex flex-col gap-gutter-sm">
+                <div className="w-10 h-10 rounded-sm bg-light-secondary-container flex items-center justify-center">
+                  <span className="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">medical_services</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[34]}</h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{copy[35]}</p>
+              </div>
+              <span className="font-label text-label-sm text-light-primary uppercase">{copy[33]}</span>
+            </a>
+            <a href="#pendaftaran" className="h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+              <div className="flex flex-col gap-gutter-sm">
+                <div className="w-10 h-10 rounded-sm bg-light-secondary-container flex items-center justify-center">
+                  <span className="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">lan</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[36]}</h3>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{copy[37]}</p>
+              </div>
+              <span className="font-label text-label-sm text-light-primary uppercase">{copy[38]}</span>
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+              <div className="flex flex-col">
+                <Image src="/images/stitch/image-2.webp" alt={copy[117]} className="w-full h-52 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <header>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{copy[39]}</h3>
+                  </header>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[40]}</p>
+                </div>
+              </div>
+              <footer className="px-gutter-lg pb-gutter-lg">
+                <Link className="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary px-gutter-md py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change" href={`/${locale}/program-studi`}>
+                  <span className="font-label text-label-md">{copy[41]}</span>
+                  <span className="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
                 </Link>
+              </footer>
+            </article>
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+              <div className="flex flex-col">
+                <Image src="/images/stitch/image-3.webp" alt={copy[118]} className="w-full h-52 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <header>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{copy[42]}</h3>
+                  </header>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[43]}</p>
+                </div>
+              </div>
+              <footer className="px-gutter-lg pb-gutter-lg">
+                <Link className="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary px-gutter-md py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change" href={`/${locale}/program-studi`}>
+                  <span className="font-label text-label-md">{copy[41]}</span>
+                  <span className="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+                </Link>
+              </footer>
+            </article>
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+              <div className="flex flex-col">
+                <Image src="/images/stitch/image-4.webp" alt={copy[119]} className="w-full h-52 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <header>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{copy[44]}</h3>
+                  </header>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[45]}</p>
+                </div>
+              </div>
+              <footer className="px-gutter-lg pb-gutter-lg">
+                <Link className="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary px-gutter-md py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change" href={`/${locale}/program-studi`}>
+                  <span className="font-label text-label-md">{copy[41]}</span>
+                  <span className="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+                </Link>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="pendaftaran" className="py-section bg-light-surface-container-low border-y border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wide">{copy[46]}</span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{copy[47]}</h2>
+              <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">{copy[48]}</p>
+            </div>
+            <div className="flex flex-col gap-gutter-md">
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">1</span>
+                <div className="flex flex-col gap-gutter-xs">
+                  <h3 className="font-title text-title-md text-light-on-surface">{copy[49]}</h3>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">{copy[50]}</p>
+                </div>
+              </div>
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">2</span>
+                <div className="flex flex-col gap-gutter-xs">
+                  <h3 className="font-title text-title-md text-light-on-surface">{copy[51]}</h3>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">{copy[52]}</p>
+                </div>
+              </div>
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md">
+                <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">3</span>
+                <div className="flex flex-col gap-gutter-xs">
+                  <h3 className="font-title text-title-md text-light-on-surface">{copy[53]}</h3>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">{copy[54]}</p>
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div className="bg-light-secondary-container/50 border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-sm text-light-primary uppercase">{copy[55]}</span>
+                <span className="font-title text-title-md text-light-on-surface tabular-nums">{copy[56]}</span>
+              </div>
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-sm text-light-on-surface-variant uppercase">{copy[57]}</span>
+                <span className="font-title text-title-md text-light-on-surface tabular-nums">{copy[58]}</span>
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <h3 className="font-headline text-headline-md text-light-on-surface">{copy[59]}</h3>
+              <p className="font-body text-body-sm text-light-on-surface-variant">{copy[60]}</p>
+            </div>
+            <DemoAdmissionForm id="admission-form" className="flex flex-col gap-gutter-md" note={text.formNote} success={copy[68]}>
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor="nama-lengkap" className="font-label text-label-md text-light-on-surface">{copy[61]}</label>
+                <input id="nama-lengkap" type="text" required placeholder={copy[120]} className="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="email-daftar" className="font-label text-label-md text-light-on-surface">{copy[62]}</label>
+                  <input id="email-daftar" type="email" required placeholder={copy[121]} className="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary" />
+                </div>
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="telepon-daftar" className="font-label text-label-md text-light-on-surface">{copy[63]}</label>
+                  <input id="telepon-daftar" type="tel" required placeholder={copy[122]} className="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary tabular-nums" />
+                </div>
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor="pilihan-fakultas" className="font-label text-label-md text-light-on-surface">{copy[64]}</label>
+                <select id="pilihan-fakultas" className="w-full rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+                  <option value={copy[28]}>{copy[28]}</option>
+                  <option value={copy[65]}>{copy[65]}</option>
+                  <option value={copy[34]}>{copy[34]}</option>
+                  <option value={copy[36]}>{copy[36]}</option>
+                </select>
+              </div>
+              <div className="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+                <button type="submit" className="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90 px-gutter-lg py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change">
+                  <span className="font-label text-label-lg">{copy[66]}</span>
+                </button>
+                <span className="font-body text-body-sm text-light-on-surface-variant">{copy[67]}</span>
+              </div>
+            </DemoAdmissionForm>
+          </div>
+        </div>
+      </section>
+      <section id="kegiatan" className="py-section bg-light-surface">
+        <div className="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wide">{copy[69]}</span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{copy[70]}</h2>
+            </div>
+            <p className="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">{copy[71]}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <Image src="/images/stitch/image-5.webp" alt={copy[123]} className="w-full h-48 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div className="flex items-center gap-gutter-sm">
+                  <span className="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-sm tabular-nums">{copy[72]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant">{copy[73]}</span>
+                </div>
+                <h3 className="font-title text-title-lg text-light-on-surface">{copy[74]}</h3>
+                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[75]}</p>
               </div>
             </article>
-          ))}
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <Image src="/images/stitch/graduation.webp" alt={copy[124]} className="w-full h-48 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div className="flex items-center gap-gutter-sm">
+                  <span className="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-sm tabular-nums">{copy[76]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant">{copy[77]}</span>
+                </div>
+                <h3 className="font-title text-title-lg text-light-on-surface">{copy[78]}</h3>
+                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[79]}</p>
+              </div>
+            </article>
+            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <Image src="/images/stitch/image-2.webp" alt={copy[125]} className="w-full h-48 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div className="flex items-center gap-gutter-sm">
+                  <span className="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-sm tabular-nums">{copy[80]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant">{copy[81]}</span>
+                </div>
+                <h3 className="font-title text-title-lg text-light-on-surface">{copy[82]}</h3>
+                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[83]}</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-
-      <section className="home-section overflow-hidden rounded-2xl bg-[#071f33] text-white shadow-lg" aria-labelledby="campus-split-heading">
-        <div className="grid lg:grid-cols-12">
-          <div className="relative min-h-72 lg:col-span-6">
-            <Image
-              src="/images/timor-dili.jpg"
-              alt={text.images.diliAlt}
-              width={1280}
-              height={720}
-              sizes="(max-width: 1024px) 100vw, 560px"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute bottom-0 right-0 bg-[#facc15] px-6 py-5 text-slate-950">
-              <strong className="block text-2xl font-extrabold">{text.homeContent.campusHighlightTitle}</strong>
-              <span className="text-xs font-semibold">{text.homeContent.campusHighlightSub}</span>
+      <section className="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div id="pengumuman" className="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wide">{copy[84]}</span>
+              <h2 className="font-headline text-headline-md text-light-on-surface">{copy[85]}</h2>
+            </div>
+            <div className="flex flex-col gap-gutter-sm">
+              <a href="#pengumuman" className="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <div className="flex items-center justify-between gap-gutter-sm">
+                  <span className="font-label text-label-sm text-light-primary uppercase">{copy[86]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">{copy[87]}</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[88]}</h3>
+              </a>
+              <a href="#pengumuman" className="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <div className="flex items-center justify-between gap-gutter-sm">
+                  <span className="font-label text-label-sm text-light-primary uppercase">{copy[89]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">{copy[90]}</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[91]}</h3>
+              </a>
+              <a href="#pengumuman" className="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <div className="flex items-center justify-between gap-gutter-sm">
+                  <span className="font-label text-label-sm text-light-primary uppercase">{copy[92]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">{copy[93]}</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[94]}</h3>
+              </a>
+              <a href="#pengumuman" className="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+                <div className="flex items-center justify-between gap-gutter-sm">
+                  <span className="font-label text-label-sm text-light-primary uppercase">{copy[95]}</span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">{copy[96]}</span>
+                </div>
+                <h3 className="font-title text-title-md text-light-on-surface">{copy[97]}</h3>
+              </a>
             </div>
           </div>
-          <div className="p-6 sm:p-10 lg:col-span-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#facc15]">
-              {text.homeContent.campusEyebrow}
-            </p>
-            <h2 id="campus-split-heading" className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-              {text.homeContent.rectorTitle}
-            </h2>
-            <p className="mt-3 rounded-lg border border-amber-300/30 bg-white/10 px-4 py-3 text-sm text-amber-100">
-              {text.homeContent.rectorMessage}
-            </p>
-            <div className="mt-6 divide-y divide-white/15">
-              {text.homeContent.campusPillars.map((pillar) => (
-                <div key={pillar.num} className="flex items-center gap-4 py-3.5">
-                  <span className="text-sm font-bold text-[#facc15]">{pillar.num}</span>
-                  <div>
-                    <p className="text-sm font-bold text-white">{pillar.title}</p>
-                    <p className="text-xs text-slate-300">{pillar.desc}</p>
+          <div id="berita" className="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+              <span className="font-label text-label-md text-light-primary uppercase tracking-wide">{copy[98]}</span>
+              <h2 className="font-headline text-headline-md text-light-on-surface">{copy[99]}</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+                <div className="flex flex-col">
+                  <Image src="/images/stitch/image-6.webp" alt={copy[126]} className="w-full h-44 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <div className="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <span className="font-body text-body-sm text-light-primary tabular-nums">{copy[100]}</span>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{copy[101]}</h3>
+                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[102]}</p>
                   </div>
                 </div>
-              ))}
+                <footer className="px-gutter-lg pb-gutter-lg">
+                  <Link className="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-md py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change" href={`/${locale}/berita`}>
+                    <span className="font-label text-label-md">{copy[103]}</span>
+                    <span className="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+                  </Link>
+                </footer>
+              </article>
+              <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+                <div className="flex flex-col">
+                  <Image src="/images/stitch/image-4.webp" alt={copy[127]} className="w-full h-44 object-cover" width={1344} height={768} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <div className="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <span className="font-body text-body-sm text-light-primary tabular-nums">{copy[104]}</span>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{copy[105]}</h3>
+                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">{copy[106]}</p>
+                  </div>
+                </div>
+                <footer className="px-gutter-lg pb-gutter-lg">
+                  <Link className="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container px-gutter-md py-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change" href={`/${locale}/berita`}>
+                    <span className="font-label text-label-md">{copy[103]}</span>
+                    <span className="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+                  </Link>
+                </footer>
+              </article>
             </div>
-            <Link className="primary-action mt-6 bg-[#facc15] text-slate-950 hover:bg-[#fde047]" href={`/${locale}/profil`}>
-              {text.content.profileLink} →
-            </Link>
           </div>
         </div>
       </section>
-
-      <section className="home-section rounded-2xl border border-slate-200 bg-[#eff4f8] p-6 sm:p-10" aria-labelledby="admissions-heading">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1b4f72]">
-              {text.homeContent.admissionsEyebrow}
-            </p>
-            <h2 id="admissions-heading" className="section-heading mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
-              {text.homeContent.admissionsTitle}
-            </h2>
-            <p className="mt-3 leading-7 text-slate-600">{text.homeContent.admissionsSummary}</p>
-            <div className="mt-5 border-l-4 border-l-[#facc15] bg-white px-4 py-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                {text.homeContent.admissionsDeadlineLabel}
-              </p>
-              <p className="mt-1 text-lg font-bold text-[#0f2f44]">{text.placeholder}</p>
-            </div>
-            <Link className="primary-action mt-6" href={`/${locale}/pendaftaran`}>
-              {text.homeContent.admissionsLink} →
-            </Link>
-          </div>
-          <div className="lg:col-span-7">
-            <AdmissionsTabs tabs={admissionTabs} />
-          </div>
-        </div>
-      </section>
-
-      <Suspense fallback={
-        <section className="home-section" aria-busy="true">
-          <p className="content-card text-sm text-slate-600" role="status">{text.dataSource.loading}</p>
-        </section>
-      }>
-        <LatestUpdates locale={locale} />
-      </Suspense>
-    </SiteFrame>
-  );
+    </main>
+  </StitchPublicFrame>;
 }

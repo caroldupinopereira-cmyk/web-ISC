@@ -1,10 +1,28 @@
 {
   "editor": {
-    "newTitle": "Criar notícia ou aviso", "editTitle": "Editar publicação", "deleteTitle": "Apagar publicação",
-    "new": "Nova publicação", "edit": "Editar", "delete": "Apagar", "save": "Guardar", "cancel": "Cancelar", "back": "Voltar ao painel",
-    "language": "Idioma do conteúdo", "kind": "Tipo", "tet": "Tetun", "pt": "Português", "news": "Notícia", "announcement": "Aviso",
-    "title": "Título", "slug": "Endereço da publicação (slug)", "summary": "Resumo", "body": "Conteúdo", "status": "Estado",
-    "draft": "Rascunho", "published": "Publicado", "pending": "Aguarde…",
+    "newTitle": "Criar notícia ou aviso",
+    "editTitle": "Editar publicação",
+    "deleteTitle": "Apagar publicação",
+    "new": "Nova publicação",
+    "edit": "Editar",
+    "delete": "Apagar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Voltar ao painel",
+    "language": "Idioma do conteúdo",
+    "kind": "Tipo",
+    "tet": "Tetun",
+    "pt": "Português",
+    "news": "Notícia",
+    "announcement": "Aviso",
+    "title": "Título",
+    "slug": "Endereço da publicação (slug)",
+    "summary": "Resumo",
+    "body": "Conteúdo",
+    "status": "Estado",
+    "draft": "Rascunho",
+    "published": "Publicado",
+    "pending": "Aguarde…",
     "slugHelp": "Use letras minúsculas sem acentos, números e hífen. Exemplo: noticia-exemplo. Cada idioma precisa de um endereço único; use o mesmo slug nas traduções correspondentes. Alterar o slug muda o endereço público.",
     "bodyHelp": "Texto simples, sem formatação HTML. Separe os parágrafos com uma linha em branco. Máximo: 50 000 caracteres.",
     "publicationHelp": "Rascunhos não são públicos. A data é definida na primeira publicação e preservada nas edições; datas futuras já existentes são mantidas.",
@@ -12,8 +30,16 @@
     "deleteWarning": "Esta operação elimina a publicação deste idioma. Não pode ser anulada no painel; outras traduções não são apagadas.",
     "confirmDelete": "Confirmo que pretendo apagar esta publicação.",
     "deleteAlsoTranslation": "Apagar também a tradução no outro idioma",
-    "empty": "Ainda não existem notícias ou avisos.", "previous": "Anterior", "next": "Seguinte", "listTitle": "Notícias e avisos", "page": "Página",
-    "notices": { "created": "Publicação criada.", "saved": "Alterações guardadas.", "deleted": "Publicação apagada." },
+    "empty": "Ainda não existem notícias ou avisos.",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "listTitle": "Notícias e avisos",
+    "page": "Página",
+    "notices": {
+      "created": "Publicação criada.",
+      "saved": "Alterações guardadas.",
+      "deleted": "Publicação apagada."
+    },
     "errors": {
       "invalid": "Verifique os campos: título até 200 caracteres, resumo até 500, conteúdo até 50 000, idioma, tipo e endereço válidos.",
       "duplicate": "Já existe uma publicação com este endereço neste idioma. Escolha outro slug.",
@@ -59,12 +85,6 @@
     "infoTitle": "Informação",
     "accessTitle": "Admissão e Acesso"
   },
-  "portal": {
-    "button": "Portal do Estudante",
-    "title": "Portal do Estudante (Fase 3)",
-    "description": "O acesso do estudante (matrículas, notas e propinas) ainda não está ativo neste protótipo da Fase 1 e fica previsto para a Fase 3 após autorização do ISC.",
-    "close": "Fechar"
-  },
   "skipLink": "Saltar para o conteúdo principal",
   "home": "Início",
   "profile": "Perfil",
@@ -93,8 +113,24 @@
     "locationLabel": "Local",
     "organizerLabel": "Organização",
     "items": [
-      { "slug": "contoh-diskusi-mahasiswa", "title": "Exemplo de debate estudantil", "summary": "Uma página de exemplo para uma atividade de partilha de ideias entre estudantes.", "body": ["Este conteúdo demonstra uma página de atividade de uma associação de estudantes. Não anuncia um evento real.", "Tema, data, local e organização: in the development. Confirme a informação com o ISC antes de participar."] },
-      { "slug": "contoh-kegiatan-komunitas", "title": "Exemplo de atividade comunitária", "summary": "Uma página de exemplo para uma atividade de estudantes com a comunidade.", "body": ["Esta página serve apenas de demonstração e não é um relato de uma atividade realizada.", "Objetivos, participantes, data e local: in the development. A informação oficial aguarda confirmação pelo ISC."] }
+      {
+        "slug": "contoh-diskusi-mahasiswa",
+        "title": "Exemplo de debate estudantil",
+        "summary": "Uma página de exemplo para uma atividade de partilha de ideias entre estudantes.",
+        "body": [
+          "Este conteúdo demonstra uma página de atividade de uma associação de estudantes. Não anuncia um evento real.",
+          "Tema, data, local e organização: in the development. Confirme a informação com o ISC antes de participar."
+        ]
+      },
+      {
+        "slug": "contoh-kegiatan-komunitas",
+        "title": "Exemplo de atividade comunitária",
+        "summary": "Uma página de exemplo para uma atividade de estudantes com a comunidade.",
+        "body": [
+          "Esta página serve apenas de demonstração e não é um relato de uma atividade realizada.",
+          "Objetivos, participantes, data e local: in the development. A informação oficial aguarda confirmação pelo ISC."
+        ]
+      }
     ]
   },
   "announcementsLabel": "Avisos",
@@ -108,8 +144,24 @@
     "dateLabel": "Data de publicação",
     "datePlaceholder": "in the development",
     "items": [
-      { "slug": "contoh-pengumuman-akademik", "title": "Exemplo de aviso académico", "summary": "Um exemplo de apresentação de informação académica no protótipo.", "body": ["Esta página demonstra a publicação de avisos em tétum e português.", "Datas, requisitos e instruções oficiais: in the development. Confirme a informação com o ISC antes de tomar qualquer decisão."] },
-      { "slug": "contoh-informasi-pendaftaran", "title": "Exemplo de aviso de admissão", "summary": "Um exemplo de aviso de admissão, sem abertura real de candidaturas.", "body": ["Este aviso não declara a abertura de candidaturas e não apresenta um prazo real.", "Calendário, propinas e canal oficial de candidatura: in the development. Estas informações aguardam confirmação pelo ISC."] }
+      {
+        "slug": "contoh-pengumuman-akademik",
+        "title": "Exemplo de aviso académico",
+        "summary": "Um exemplo de apresentação de informação académica no protótipo.",
+        "body": [
+          "Esta página demonstra a publicação de avisos em tétum e português.",
+          "Datas, requisitos e instruções oficiais: in the development. Confirme a informação com o ISC antes de tomar qualquer decisão."
+        ]
+      },
+      {
+        "slug": "contoh-informasi-pendaftaran",
+        "title": "Exemplo de aviso de admissão",
+        "summary": "Um exemplo de aviso de admissão, sem abertura real de candidaturas.",
+        "body": [
+          "Este aviso não declara a abertura de candidaturas e não apresenta um prazo real.",
+          "Calendário, propinas e canal oficial de candidatura: in the development. Estas informações aguardam confirmação pelo ISC."
+        ]
+      }
     ]
   },
   "newsLabel": "Notícias",
@@ -123,8 +175,24 @@
     "dateLabel": "Data de publicação",
     "datePlaceholder": "in the development",
     "items": [
-      { "slug": "contoh-berita-kampus", "title": "Exemplo de notícia do campus", "summary": "Um exemplo breve de apresentação de notícias no protótipo.", "body": ["Este texto é conteúdo de demonstração para a página de notícias.", "O título, a data e o conteúdo oficial serão introduzidos após confirmação e aprovação pelo ISC."] },
-      { "slug": "contoh-informasi-akademik", "title": "Exemplo de informação académica", "summary": "Uma página de exemplo para informação destinada à comunidade académica.", "body": ["Esta página demonstra a leitura de uma notícia em tétum e português.", "Este exemplo não contém calendário, propinas ou instruções oficiais. Estas informações aguardam confirmação pelo ISC."] }
+      {
+        "slug": "contoh-berita-kampus",
+        "title": "Exemplo de notícia do campus",
+        "summary": "Um exemplo breve de apresentação de notícias no protótipo.",
+        "body": [
+          "Este texto é conteúdo de demonstração para a página de notícias.",
+          "O título, a data e o conteúdo oficial serão introduzidos após confirmação e aprovação pelo ISC."
+        ]
+      },
+      {
+        "slug": "contoh-informasi-akademik",
+        "title": "Exemplo de informação académica",
+        "summary": "Uma página de exemplo para informação destinada à comunidade académica.",
+        "body": [
+          "Esta página demonstra a leitura de uma notícia em tétum e português.",
+          "Este exemplo não contém calendário, propinas ou instruções oficiais. Estas informações aguardam confirmação pelo ISC."
+        ]
+      }
     ]
   },
   "footerNote": "Protótipo com conteúdo de demonstração e resumos de arquivo por confirmar.",
@@ -144,59 +212,7 @@
   },
   "location": "Díli, Timor-Leste",
   "homeContent": {
-    "eyebrow": "Instituto Superior Cristal · Díli",
-    "mottoLabel": "O nosso lema",
-    "exploreTitle": "Conhecer o ISC",
-    "exploreIntro": "Explore o perfil institucional, as áreas de estudo do arquivo e a informação de admissão por confirmar.",
-    "profileDescription": "História, visão, missão e identidade, resumidas a partir do material de 2017.",
-    "programsDescription": "Consulte as áreas de educação e saúde mencionadas no arquivo de 2017.",
-    "admissionsDescription": "Veja quais informações precisam de confirmação antes de uma candidatura.",
-    "admissionsLink": "Informação de admissão",
-    "areasTitle": "Áreas de formação no arquivo de 2017",
-    "educationSummary": "O arquivo inclui áreas como Matemática, línguas, ciências e Tecnologias de Informação.",
-    "healthSummary": "O arquivo menciona Enfermagem. A oferta e os graus atuais aguardam confirmação.",
-    "admissionsTitle": "Pretende estudar no ISC?",
-    "admissionsSummary": "Datas, propinas, requisitos e canal oficial de candidatura: in the development. Confirme estes dados com o ISC antes de se candidatar.",
-    "latestNewsTitle": "Notícias recentes",
-    "latestNewsAll": "Ver todas as notícias",
-    "latestAnnouncementsTitle": "Avisos recentes",
-    "latestAnnouncementsAll": "Ver todos os avisos",
-    "educationCountLabel": "10 cursos (S1) · referência 2022",
-    "healthCountLabel": "2 cursos (S1/D3) · referência 2022",
-    "heroPillars": "EDUCAÇÃO · CIÊNCIAS DA SAÚDE · DÍLI, TIMOR-LESTE",
-    "rectorTitle": "Mensagem do Reitor",
-    "rectorMessage": "in the development (mensagem oficial do Reitor do ISC)",
-    "agendaTitle": "Agenda",
-    "agendaAll": "Ver toda a agenda",
-    "statProgramsValue": "14",
-    "statProgramsLabel": "Cursos (ref. 2022)",
-    "statFacultiesValue": "3",
-    "statFacultiesLabel": "Faculdades / Graus",
-    "statStudentsValue": "in the development",
-    "statStudentsLabel": "Estudantes ativos",
-    "quickAdmissionsSub": "Iniciar informação de candidatura",
-    "quickProgramsSub": "Explorar áreas de estudo",
-    "quickProfileSub": "História, visão e missão",
-    "quickNewsSub": "Atualizações do campus",
-    "mastersCountLabel": "2 cursos (S2) · referência 2022",
-    "mastersSummary": "Programas de mestrado em Gestão Educacional e Tecnologia Educativa (referência 2022).",
-    "facultyLabel": "Faculdade / Grau",
-    "exploreFaculty": "Explorar cursos",
-    "campusEyebrow": "CAMPUS E IDENTIDADE",
-    "campusHighlightTitle": "Díli",
-    "campusHighlightSub": "Balide, Díli, Timor-Leste",
-    "campusPillars": [
-      { "num": "01", "title": "Visão institucional", "desc": "Referência em educação, ciência, tecnologia e arte" },
-      { "num": "02", "title": "Atividade estudantil", "desc": "Partilha e participação da comunidade académica" },
-      { "num": "03", "title": "Identidade e cores", "desc": "Azul, amarelo e preto na tradição institucional" }
-    ],
-    "admissionsEyebrow": "ADMISSÃO",
-    "admissionsDeadlineLabel": "CALENDÁRIO E PROPINAS",
-    "admissionsTabEducation": "Educação (S1)",
-    "admissionsTabHealth": "Saúde (S1/D3)",
-    "admissionsTabMasters": "Mestrado (S2)",
-    "admissionsTabNote": "Requisitos e prazos oficiais: in the development.",
-    "newsEyebrow": "NOTÍCIAS E AVISOS"
+    "eyebrow": "Instituto Superior Cristal · Díli"
   },
   "content": {
     "archiveLabel": "Referência histórica · 13 de novembro de 2017",
@@ -213,7 +229,11 @@
     "visionTitle": "Visão · resumo do arquivo",
     "vision": "Valorizar a pessoa humana e ser uma referência na educação, ciência, tecnologia e arte.",
     "missionTitle": "Missão · resumo do arquivo",
-    "missions": ["Ampliar o acesso ao ensino superior com equidade.", "Melhorar a qualidade do ensino, da investigação e do serviço à comunidade.", "Reforçar a organização, a transparência e a governação institucional."],
+    "missions": [
+      "Ampliar o acesso ao ensino superior com equidade.",
+      "Melhorar a qualidade do ensino, da investigação e do serviço à comunidade.",
+      "Reforçar a organização, a transparência e a governação institucional."
+    ],
     "identityTitle": "Identidade e cores · resumo do arquivo",
     "identity": "O texto associa o azul à esperança e à confiança no futuro, o amarelo à riqueza e o preto aos objetivos a alcançar.",
     "colorBlue": "Azul",
@@ -223,9 +243,23 @@
     "leadershipNote": "Direção atual e acreditação atual: in the development. Os nomes e as referências de 2017 não comprovam a situação atual.",
     "programsNotice": "Lista baseada num anúncio de 2022; a confirmar com o ISC.",
     "educationTitle": "Faculdade de Educação (S1)",
-    "educationPrograms": ["Matemática", "Física", "Química", "Biologia", "Língua Inglesa", "Língua Portuguesa", "Economia e Contabilidade", "Sociologia", "Psicologia", "Informática"],
+    "educationPrograms": [
+      "Matemática",
+      "Física",
+      "Química",
+      "Biologia",
+      "Língua Inglesa",
+      "Língua Portuguesa",
+      "Economia e Contabilidade",
+      "Sociologia",
+      "Psicologia",
+      "Informática"
+    ],
     "healthTitle": "Faculdade de Saúde",
-    "healthPrograms": ["Enfermagem", "Parteira"],
+    "healthPrograms": [
+      "Enfermagem",
+      "Parteira"
+    ],
     "mastersTitle": "Mestrado (S2)",
     "degreeNote": "Lista baseada num anúncio de 2022: S1 para a Faculdade de Educação, S1/D3 para a Faculdade de Saúde e S2 para Mestrado. A oferta atual aguarda confirmação do ISC.",
     "admissionsNote": "Calendário, propinas, contactos e ligação oficial de candidatura: in the development. As informações do arquivo de 2017 não devem ser utilizadas para uma candidatura atual.",
@@ -265,7 +299,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Matemática na Faculdade de Educação (referência anúncio de 2022). Prepara os estudantes com base em lógica, cálculo e metodologia de ensino.",
-      "focusAreas": ["Álgebra, cálculo e estatística básica (exemplo)", "Metodologia e didática do ensino da matemática (exemplo)", "Prática pedagógica escolar e avaliação (exemplo)"]
+      "focusAreas": [
+        "Álgebra, cálculo e estatística básica (exemplo)",
+        "Metodologia e didática do ensino da matemática (exemplo)",
+        "Prática pedagógica escolar e avaliação (exemplo)"
+      ]
     },
     {
       "slug": "fizika",
@@ -273,7 +311,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Física na Faculdade de Educação (referência anúncio de 2022). Estuda mecânica, ótica, eletricidade e estratégias de ensino da física.",
-      "focusAreas": ["Mecânica clássica, termodinâmica e ondas (exemplo)", "Experimentação em laboratório de física escolar (exemplo)", "Didática da física e resolução de problemas (exemplo)"]
+      "focusAreas": [
+        "Mecânica clássica, termodinâmica e ondas (exemplo)",
+        "Experimentação em laboratório de física escolar (exemplo)",
+        "Didática da física e resolução de problemas (exemplo)"
+      ]
     },
     {
       "slug": "kimika",
@@ -281,7 +323,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Química na Faculdade de Educação (referência anúncio de 2022). Centra-se em química geral, práticas básicas de laboratório e ensino das ciências.",
-      "focusAreas": ["Química orgânica, inorgânica e analítica (exemplo)", "Segurança e prática em laboratório escolar (exemplo)", "Didática das ciências e avaliação prática (exemplo)"]
+      "focusAreas": [
+        "Química orgânica, inorgânica e analítica (exemplo)",
+        "Segurança e prática em laboratório escolar (exemplo)",
+        "Didática das ciências e avaliação prática (exemplo)"
+      ]
     },
     {
       "slug": "biolojia",
@@ -289,7 +335,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Biologia na Faculdade de Educação (referência anúncio de 2022). Estuda biologia celular, ecologia, biodiversidade e metodologia de ensino das ciências naturais.",
-      "focusAreas": ["Biologia celular, genética e ecologia (exemplo)", "Observação em laboratório e trabalho de campo (exemplo)", "Didática da biologia e educação ambiental (exemplo)"]
+      "focusAreas": [
+        "Biologia celular, genética e ecologia (exemplo)",
+        "Observação em laboratório e trabalho de campo (exemplo)",
+        "Didática da biologia e educação ambiental (exemplo)"
+      ]
     },
     {
       "slug": "lian-ingles",
@@ -297,7 +347,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Língua Inglesa na Faculdade de Educação (referência anúncio de 2022). Desenvolve competências de comunicação académica e ensino de Inglês.",
-      "focusAreas": ["Comunicação escrita e oral em língua inglesa (exemplo)", "Linguística aplicada e gramática pedagógica (exemplo)", "Metodologia de ensino de língua estrangeira (exemplo)"]
+      "focusAreas": [
+        "Comunicação escrita e oral em língua inglesa (exemplo)",
+        "Linguística aplicada e gramática pedagógica (exemplo)",
+        "Metodologia de ensino de língua estrangeira (exemplo)"
+      ]
     },
     {
       "slug": "lian-portuges",
@@ -305,7 +359,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Língua Portuguesa na Faculdade de Educação (referência anúncio de 2022). Foca o domínio da língua portuguesa, literatura e formação docente.",
-      "focusAreas": ["Gramática, redação e interpretação de texto (exemplo)", "Literatura e cultura em língua portuguesa (exemplo)", "Pedagogia e didática da língua portuguesa (exemplo)"]
+      "focusAreas": [
+        "Gramática, redação e interpretação de texto (exemplo)",
+        "Literatura e cultura em língua portuguesa (exemplo)",
+        "Pedagogia e didática da língua portuguesa (exemplo)"
+      ]
     },
     {
       "slug": "ekonomia-kontabilidade",
@@ -313,7 +371,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Economia e Contabilidade na Faculdade de Educação (referência anúncio de 2022). Abrange princípios económicos, contabilidade básica e educação financeira.",
-      "focusAreas": ["Princípios de microeconomia e macroeconomia (exemplo)", "Contabilidade básica e gestão financeira (exemplo)", "Metodologia de ensino de economia e contabilidade (exemplo)"]
+      "focusAreas": [
+        "Princípios de microeconomia e macroeconomia (exemplo)",
+        "Contabilidade básica e gestão financeira (exemplo)",
+        "Metodologia de ensino de economia e contabilidade (exemplo)"
+      ]
     },
     {
       "slug": "sosiolojia",
@@ -321,7 +383,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Sociologia na Faculdade de Educação (referência anúncio de 2022). Analisa dinâmicas sociais, educação e comunidade.",
-      "focusAreas": ["Teoria sociológica e mudança social (exemplo)", "Sociologia da educação e comunidade local (exemplo)", "Investigação social qualitativa e quantitativa (exemplo)"]
+      "focusAreas": [
+        "Teoria sociológica e mudança social (exemplo)",
+        "Sociologia da educação e comunidade local (exemplo)",
+        "Investigação social qualitativa e quantitativa (exemplo)"
+      ]
     },
     {
       "slug": "psikolojia",
@@ -329,7 +395,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Psicologia na Faculdade de Educação (referência anúncio de 2022). Introduz psicologia do desenvolvimento, aprendizagem e orientação escolar.",
-      "focusAreas": ["Psicologia do desenvolvimento e da aprendizagem (exemplo)", "Acompanhamento e orientação de estudantes (exemplo)", "Métodos de observação e investigação educacional (exemplo)"]
+      "focusAreas": [
+        "Psicologia do desenvolvimento e da aprendizagem (exemplo)",
+        "Acompanhamento e orientação de estudantes (exemplo)",
+        "Métodos de observação e investigação educacional (exemplo)"
+      ]
     },
     {
       "slug": "informatika",
@@ -337,7 +407,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Informática na Faculdade de Educação (referência anúncio de 2022). Introduz fundamentos de computação, redes, sistemas de informação e literacia digital.",
-      "focusAreas": ["Lógica de programação e sistemas de informação (exemplo)", "Redes de computadores e segurança básica (exemplo)", "Aplicação de tecnologias na educação (exemplo)"]
+      "focusAreas": [
+        "Lógica de programação e sistemas de informação (exemplo)",
+        "Redes de computadores e segurança básica (exemplo)",
+        "Aplicação de tecnologias na educação (exemplo)"
+      ]
     },
     {
       "slug": "enfermagem",
@@ -345,7 +419,11 @@
       "faculty": "health",
       "degree": "S1",
       "overview": "Página de exemplo para o curso de Enfermagem na Faculdade de Saúde (referência anúncio de 2022). Foca cuidados básicos de saúde, ética clínica e saúde comunitária.",
-      "focusAreas": ["Anatomia, fisiologia e cuidados básicos de enfermagem (exemplo)", "Prática em laboratório clínico e segurança do paciente (exemplo)", "Saúde pública e serviço à comunidade (exemplo)"]
+      "focusAreas": [
+        "Anatomia, fisiologia e cuidados básicos de enfermagem (exemplo)",
+        "Prática em laboratório clínico e segurança do paciente (exemplo)",
+        "Saúde pública e serviço à comunidade (exemplo)"
+      ]
     },
     {
       "slug": "parteira",
@@ -353,7 +431,11 @@
       "faculty": "health",
       "degree": "D3",
       "overview": "Página de exemplo para o curso de Parteira (D3) na Faculdade de Saúde (referência anúncio de 2022). Centra-se na saúde materno-infantil, acompanhamento clínico e saúde comunitária.",
-      "focusAreas": ["Cuidados de saúde materna e neonatal (exemplo)", "Prática clínica e segurança no parto (exemplo)", "Educação para a saúde familiar e comunitária (exemplo)"]
+      "focusAreas": [
+        "Cuidados de saúde materna e neonatal (exemplo)",
+        "Prática clínica e segurança no parto (exemplo)",
+        "Educação para a saúde familiar e comunitária (exemplo)"
+      ]
     },
     {
       "slug": "jestaun-edukasional",
@@ -361,7 +443,11 @@
       "faculty": "masters",
       "degree": "S2",
       "overview": "Página de exemplo para o programa de Mestrado (S2) em Gestão Educacional (referência anúncio de 2022). Foca liderança escolar, planeamento e gestão da qualidade educativa.",
-      "focusAreas": ["Liderança e gestão de instituições de ensino (exemplo)", "Planeamento estratégico e políticas educativas (exemplo)", "Avaliação da qualidade e investigação educacional (exemplo)"]
+      "focusAreas": [
+        "Liderança e gestão de instituições de ensino (exemplo)",
+        "Planeamento estratégico e políticas educativas (exemplo)",
+        "Avaliação da qualidade e investigação educacional (exemplo)"
+      ]
     },
     {
       "slug": "teknolojia-edukativa",
@@ -369,7 +455,292 @@
       "faculty": "masters",
       "degree": "S2",
       "overview": "Página de exemplo para o programa de Mestrado (S2) em Tecnologia Educativa (referência anúncio de 2022). Centra-se na integração de meios digitais e inovação pedagógica.",
-      "focusAreas": ["Desenho instrucional e recursos digitais de aprendizagem (exemplo)", "Sistemas de aprendizagem digital e avaliação (exemplo)", "Investigação sobre inovação tecnológica na educação (exemplo)"]
+      "focusAreas": [
+        "Desenho instrucional e recursos digitais de aprendizagem (exemplo)",
+        "Sistemas de aprendizagem digital e avaliação (exemplo)",
+        "Investigação sobre inovação tecnológica na educação (exemplo)"
+      ]
     }
-  ]
+  ],
+  "stitch": {
+    "welcomeLine": "Junte-se a nós e faça parte do futuro académico",
+    "contactTitle": "Contacto",
+    "contactPending": "Contactos oficiais em preparação",
+    "contacts": [
+      {
+        "label": "FALE CONNOSCO",
+        "value": "Disponível em breve"
+      },
+      {
+        "label": "EMAIL",
+        "value": "Em preparação"
+      },
+      {
+        "label": "LOCALIZAÇÃO",
+        "value": "Díli, Timor-Leste"
+      }
+    ],
+    "inDevelopment": "Em desenvolvimento"
+  },
+  "homeDesign": {
+    "copy": [
+      "Junte-se a nós e faça parte do sucesso académico",
+      "Instituto Superior Cristal",
+      "ISC — Campus de excelência",
+      "Fale connosco",
+      "+670 331 2480",
+      "O nosso email",
+      "admisi@isc-cristal.edu",
+      "A nossa localização",
+      "Rua Balide n.º 14, Díli",
+      "Início",
+      "Faculdades",
+      "Inscrições",
+      "Atividades",
+      "Avisos",
+      "Notícias",
+      "Portal do campus",
+      "Contacto",
+      "Procura informações sobre inscrições?",
+      "Bem-vindo ao nosso campus",
+      "O Instituto Superior Cristal forma gerações de profissionais de excelência em conhecimento científico, ética académica e liderança.",
+      "Saiba mais",
+      "Programas de negócios",
+      "Mais informações",
+      "Turismo e hotelaria",
+      "Tecnologia e design",
+      "Faculdades e departamentos",
+      "Faculdades e programas de estudo",
+      "Quatro faculdades acreditadas com currículos baseados na investigação aplicada e em parcerias com a indústria.",
+      "Faculdade de Ciências da Educação e Formação de Professores",
+      "Ensino de línguas, matemática e gestão da educação básica.",
+      "4 programas de estudo",
+      "Faculdade de Economia e Negócios",
+      "Administração de empresas, contabilidade financeira e empreendedorismo.",
+      "3 programas de estudo",
+      "Faculdade de Ciências da Saúde",
+      "Saúde pública, enfermagem clínica e obstetrícia.",
+      "Faculdade de Tecnologia e Informação",
+      "Sistemas de informação, engenharia de telecomunicações e engenharia de software.",
+      "2 programas de estudo",
+      "Mestrado em Administração de Empresas (MBA)",
+      "Prepara os estudantes em liderança estratégica, análise financeira e inovação empresarial para competir a nível global.",
+      "Ver programa",
+      "Gestão de Recursos Humanos",
+      "Foco no desenvolvimento de talentos, na cultura de trabalho colaborativa e na gestão organizacional moderna e sustentável.",
+      "Gestão de Telecomunicações e TI",
+      "Combina engenharia de infraestruturas de rede, sistemas de informação integrados e gestão de projetos de transformação digital.",
+      "Admissão de novos estudantes 2026/2027",
+      "Inscrições e vias de acesso",
+      "Siga três passos simples para ingressar no Instituto Superior Cristal pela via regular ou através de bolsas de mérito.",
+      "Preencha o formulário de inscrição online",
+      "Preencha os seus dados e escolha o programa de estudo pretendido no formulário ao lado.",
+      "Verificação dos documentos académicos",
+      "Entregue cópias do diploma, das classificações e uma fotografia no balcão de admissão ou no portal do campus.",
+      "Seleção e matrícula",
+      "Realize a prova de colocação e efetue a matrícula de acordo com o calendário de candidaturas.",
+      "Primeira fase (aberta)",
+      "12 jan. — 30 abr. 2026",
+      "Segunda fase",
+      "4 mai. — 15 ago. 2026",
+      "Formulário de inscrição rápida",
+      "A equipa de admissão ISC entrará em contacto no prazo máximo de 24 horas úteis após o envio do formulário.",
+      "Nome completo do candidato",
+      "Endereço de email",
+      "Número de WhatsApp / telefone",
+      "Faculdade / programa de estudo pretendido",
+      "Faculdade de Economia e Negócios — MBA",
+      "Enviar inscrição",
+      "Formulário gratuito na primeira fase",
+      "Demonstração concluída. Nenhuma inscrição foi enviada ou guardada.",
+      "Agenda e vida no campus",
+      "Próximas atividades no campus",
+      "Seminários científicos, iniciativas comunitárias e atividades estudantis do semestre em curso.",
+      "15 mai. 2026",
+      "Auditório ISC",
+      "Seminário Nacional de Inovação na Educação",
+      "Fórum de debate entre académicos e profissionais sobre a transformação da aprendizagem digital no ensino superior.",
+      "28 jun. 2026",
+      "Recinto principal",
+      "Cerimónia de graduação da XXIV turma",
+      "Cerimónia de graduação dos melhores finalistas de todas as faculdades, com o senado académico e as famílias.",
+      "10 jul. 2026",
+      "Centro do Estudante",
+      "Semana da Criatividade e dos Jovens Negócios",
+      "Exposição de projetos estudantis, concurso de planos de negócios e orientação profissional com parceiros da indústria local.",
+      "Quadro de informações",
+      "Avisos oficiais",
+      "Bolsas",
+      "22 dez. 2026",
+      "Abertura das bolsas de mérito académico do primeiro semestre de 2026/2027",
+      "Académico",
+      "18 dez. 2026",
+      "Calendário de inscrição em unidades curriculares e de orientação dos estudantes",
+      "Admissão",
+      "10 dez. 2026",
+      "Resultados da seleção de novos estudantes pela via das classificações escolares — fase inicial",
+      "Calendário",
+      "04 dez. 2026",
+      "Ajuste do horário dos serviços administrativos e da biblioteca no final do ano",
+      "Notícias e publicações",
+      "Últimas notícias do campus",
+      "21 dez. 2026 · Instalações",
+      "Inauguração da Biblioteca Digital Integrada ISC",
+      "O novo espaço de leitura oferece acesso a milhares de revistas internacionais e áreas de discussão colaborativa para a comunidade académica.",
+      "Ler notícia",
+      "14 dez. 2026 · Mérito",
+      "Estudantes de TI do ISC recebem prémio regional de investigação",
+      "A equipa de jovens investigadores desenvolveu um sistema de monitorização de redes de baixo consumo para escolas em zonas remotas.",
+      "Instituto Superior Cristal (ISC)",
+      "Rua Balide n.º 14, Díli · Tel.: +670 331 2480 · admisi@isc-cristal.edu",
+      "© 2026 Instituto Superior Cristal. Todos os direitos reservados.",
+      "Portal do estudante",
+      "Calendário académico",
+      "Biblioteca digital",
+      "Contactar o campus",
+      "Logótipo do Instituto Superior Cristal",
+      "Navegação principal",
+      "Imagem ilustrativa do edifício do campus",
+      "Imagem ilustrativa de estudantes de Administração de Empresas num jardim",
+      "Imagem ilustrativa de estudantes de Recursos Humanos numa discussão em sala de aula",
+      "Imagem ilustrativa de estudantes de Telecomunicações num laboratório de informática",
+      "Exemplo: Maria Freitas da Silva",
+      "nome@email.com",
+      "+670 772 0000",
+      "Imagem ilustrativa de um seminário de inovação na educação",
+      "Imagem ilustrativa de finalistas a celebrar a graduação",
+      "Imagem ilustrativa de estudantes numa semana de empreendedorismo",
+      "Imagem ilustrativa de estudantes numa biblioteca digital",
+      "Imagem ilustrativa de uma equipa de investigação em tecnologia",
+      "Emblema do Instituto Superior Cristal"
+    ],
+    "demoNotice": "Demonstração visual: todas as informações, datas, contactos e imagens abaixo são exemplos do design Stitch e aguardam confirmação. Não introduza dados pessoais reais.",
+    "formNote": "Formulário de demonstração. Os dados não são enviados nem guardados.",
+    "portalTitle": "Portal do campus — em desenvolvimento",
+    "close": "Fechar"
+  },
+  "facultyDesign": {
+    "breadcrumb": "Lista de faculdades",
+    "title": "Lista de faculdades e programas de estudo",
+    "intro": "Explore as quatro faculdades do Instituto Superior Cristal, com informações sobre graus académicos, duração dos estudos e acreditação oficial.",
+    "filterLabel": "Filtrar faculdades",
+    "all": "Todas as faculdades",
+    "count": "A apresentar {faculties} faculdades · {programs} programas de estudo",
+    "programsLabel": "Programas de estudo disponíveis",
+    "apply": "Inscrever-se nesta faculdade",
+    "deanLabel": "Decano",
+    "accreditationLabel": "Acreditação",
+    "quota": "Vagas em 2026: {count} estudantes",
+    "faculties": [
+      {
+        "id": "education",
+        "category": "Educação",
+        "title": "Faculdade de Ciências da Educação e Formação de Professores",
+        "icon": "menu_book",
+        "dean": "Dr. Sebastião Pereira, M.Pd.",
+        "accreditation": "A",
+        "description": "Forma professores profissionais, investigadores do currículo e gestores escolares capazes de se adaptar aos métodos de aprendizagem modernos.",
+        "quota": 180,
+        "programs": [
+          {
+            "name": "Ensino de Língua e Literatura",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Ensino de Matemática",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Formação de Professores do Ensino Básico",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Gestão da Educação",
+            "degree": "S2",
+            "semesters": 4
+          }
+        ]
+      },
+      {
+        "id": "business",
+        "category": "Economia e Negócios",
+        "title": "Faculdade de Economia e Negócios",
+        "icon": "account_balance",
+        "dean": "Dr. Helena Soares, M.B.A.",
+        "accreditation": "A",
+        "description": "Desenvolve líderes empresariais, analistas financeiros e jovens empreendedores através de estudos de caso da indústria e da incubadora de empresas do campus.",
+        "quota": 160,
+        "programs": [
+          {
+            "name": "Mestrado em Administração de Empresas (MBA)",
+            "degree": "S2",
+            "semesters": 4
+          },
+          {
+            "name": "Gestão de Recursos Humanos",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Contabilidade e Finanças Públicas",
+            "degree": "S1",
+            "semesters": 8
+          }
+        ]
+      },
+      {
+        "id": "health",
+        "category": "Ciências da Saúde",
+        "title": "Faculdade de Ciências da Saúde",
+        "icon": "medical_services",
+        "dean": "dr. Mateus Guterres, M.Kes.",
+        "accreditation": "B",
+        "description": "Apoiada por laboratórios de simulação clínica e parcerias com hospitais de referência para preparar profissionais de saúde competentes e humanistas.",
+        "quota": 140,
+        "programs": [
+          {
+            "name": "Ciências da Saúde Pública",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Enfermagem Clínica",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Obstetrícia Aplicada",
+            "degree": "D3",
+            "semesters": 6
+          }
+        ]
+      },
+      {
+        "id": "technology",
+        "category": "Tecnologia e TI",
+        "title": "Faculdade de Tecnologia e Informação",
+        "icon": "lan",
+        "dean": "Ir. António Ximenes, M.T.",
+        "accreditation": "B",
+        "description": "Foca-se na engenharia de software, nas redes de telecomunicações e na gestão de sistemas de informação para a transformação digital nacional.",
+        "quota": 120,
+        "programs": [
+          {
+            "name": "Gestão de Telecomunicações e TI",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Sistemas de Informação e Engenharia Web",
+            "degree": "S1",
+            "semesters": 8
+          }
+        ]
+      }
+    ],
+    "semesters": "sem."
+  }
 }

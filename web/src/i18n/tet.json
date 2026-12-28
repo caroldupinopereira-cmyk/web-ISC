@@ -1,10 +1,28 @@
 {
   "editor": {
-    "newTitle": "Kria notísia ka avizu", "editTitle": "Altera publikasaun", "deleteTitle": "Apaga publikasaun",
-    "new": "Publikasaun foun", "edit": "Altera", "delete": "Apaga", "save": "Rai", "cancel": "Kansela", "back": "Fila ba painél",
-    "language": "Lian konteúdu", "kind": "Tipu", "tet": "Tetun", "pt": "Português", "news": "Notísia", "announcement": "Avizu",
-    "title": "Títulu", "slug": "Enderesu publikasaun (slug)", "summary": "Rezumu", "body": "Konteúdu", "status": "Estadu",
-    "draft": "Esbosu", "published": "Publika ona", "pending": "Hein lai…",
+    "newTitle": "Kria notísia ka avizu",
+    "editTitle": "Altera publikasaun",
+    "deleteTitle": "Apaga publikasaun",
+    "new": "Publikasaun foun",
+    "edit": "Altera",
+    "delete": "Apaga",
+    "save": "Rai",
+    "cancel": "Kansela",
+    "back": "Fila ba painél",
+    "language": "Lian konteúdu",
+    "kind": "Tipu",
+    "tet": "Tetun",
+    "pt": "Português",
+    "news": "Notísia",
+    "announcement": "Avizu",
+    "title": "Títulu",
+    "slug": "Enderesu publikasaun (slug)",
+    "summary": "Rezumu",
+    "body": "Konteúdu",
+    "status": "Estadu",
+    "draft": "Esbosu",
+    "published": "Publika ona",
+    "pending": "Hein lai…",
     "slugHelp": "Uza letra ki'ik sem asentu, númeru no hífen. Ezemplu: noticia-ezemplu. Enderesu tenke úniku iha kada lian; uza slug hanesan ba tradusaun sira. Altera slug muda enderesu públiku.",
     "bodyHelp": "Testu simples, la uza HTML. Separa parágrafu ho liña mamuk. Máximu: karáter 50 000.",
     "publicationHelp": "Esbosu la públiku. Data define iha publikasaun dahuluk no rai nafatin bainhira altera; data futuru ne'ebé iha ona la muda.",
@@ -12,8 +30,16 @@
     "deleteWarning": "Operasaun ida-ne'e apaga publikasaun iha lian ida-ne'e. La bele anula iha painél; tradusaun seluk la apaga.",
     "confirmDelete": "Ha'u konfirma atu apaga publikasaun ida-ne'e.",
     "deleteAlsoTranslation": "Apaga mós tradusaun iha lian seluk",
-    "empty": "Seidauk iha notísia ka avizu.", "previous": "Anterior", "next": "Tuirmai", "listTitle": "Notísia no avizu", "page": "Pájina",
-    "notices": { "created": "Publikasaun kria ona.", "saved": "Alterasaun rai ona.", "deleted": "Publikasaun apaga ona." },
+    "empty": "Seidauk iha notísia ka avizu.",
+    "previous": "Anterior",
+    "next": "Tuirmai",
+    "listTitle": "Notísia no avizu",
+    "page": "Pájina",
+    "notices": {
+      "created": "Publikasaun kria ona.",
+      "saved": "Alterasaun rai ona.",
+      "deleted": "Publikasaun apaga ona."
+    },
     "errors": {
       "invalid": "Verifika kampu: títulu to'o karáter 200, rezumu 500, konteúdu 50 000, lian, tipu no enderesu válidu.",
       "duplicate": "Iha ona publikasaun ho enderesu ida-ne'e iha lian ida-ne'e. Hili slug seluk.",
@@ -59,12 +85,6 @@
     "infoTitle": "Informasaun",
     "accessTitle": "Admisaun no Asesu"
   },
-  "portal": {
-    "button": "Portal Estudante",
-    "title": "Portal Estudante (Faze 3)",
-    "description": "Funsaun asesu estudante (KRS, nota no pagamentu) seidauk loke iha protótipu Faze 1 ne'e no sei prepara iha Faze 3 depois aprovasaun husi ISC.",
-    "close": "Taka"
-  },
   "skipLink": "Ba konteúdu prinsipál",
   "home": "Pájina inisiál",
   "profile": "Perfil",
@@ -93,8 +113,24 @@
     "locationLabel": "Fatin",
     "organizerLabel": "Organizadór",
     "items": [
-      { "slug": "contoh-diskusi-mahasiswa", "title": "Ezemplu diskusaun estudante", "summary": "Ezemplu pájina atividade atu fahe ideia entre estudante.", "body": ["Konteúdu ida-ne'e demonstra pájina atividade asosiasaun estudante. La iha eventu reál ne'ebé anunsia iha ne'e.", "Tema, data, fatin no organizadór: in the development. Konfirma informasaun ho ISC antes partisipa."] },
-      { "slug": "contoh-kegiatan-komunitas", "title": "Ezemplu atividade komunidade", "summary": "Ezemplu pájina atividade estudante ho komunidade.", "body": ["Pájina ida-ne'e ba demonstrasaun de'it, la'ós relatóriu atividade ne'ebé akontese ona.", "Objetivu, partisipante, data no fatin: in the development. Informasaun ofisiál hein konfirmasaun husi ISC."] }
+      {
+        "slug": "contoh-diskusi-mahasiswa",
+        "title": "Ezemplu diskusaun estudante",
+        "summary": "Ezemplu pájina atividade atu fahe ideia entre estudante.",
+        "body": [
+          "Konteúdu ida-ne'e demonstra pájina atividade asosiasaun estudante. La iha eventu reál ne'ebé anunsia iha ne'e.",
+          "Tema, data, fatin no organizadór: in the development. Konfirma informasaun ho ISC antes partisipa."
+        ]
+      },
+      {
+        "slug": "contoh-kegiatan-komunitas",
+        "title": "Ezemplu atividade komunidade",
+        "summary": "Ezemplu pájina atividade estudante ho komunidade.",
+        "body": [
+          "Pájina ida-ne'e ba demonstrasaun de'it, la'ós relatóriu atividade ne'ebé akontese ona.",
+          "Objetivu, partisipante, data no fatin: in the development. Informasaun ofisiál hein konfirmasaun husi ISC."
+        ]
+      }
     ]
   },
   "announcementsLabel": "Avizu",
@@ -108,8 +144,24 @@
     "dateLabel": "Data publikasaun",
     "datePlaceholder": "in the development",
     "items": [
-      { "slug": "contoh-pengumuman-akademik", "title": "Ezemplu avizu akadémiku", "summary": "Ezemplu atu hatudu informasaun akadémika iha protótipu.", "body": ["Pájina ida-ne'e demonstra oinsá atu publika avizu iha Tetun no Portugés.", "Data, rekizitu no instrusaun ofisiál: in the development. Konfirma informasaun ho ISC antes halo asaun."] },
-      { "slug": "contoh-informasi-pendaftaran", "title": "Ezemplu avizu inscrisaun", "summary": "Ezemplu avizu inscrisaun, la'ós abertura kandidatura reál.", "body": ["Avizu ida-ne'e la deklara katak kandidatura loke no la hatudu prazu reál.", "Kalendáriu, propina no kanál ofisiál kandidatura: in the development. Hein konfirmasaun husi ISC."] }
+      {
+        "slug": "contoh-pengumuman-akademik",
+        "title": "Ezemplu avizu akadémiku",
+        "summary": "Ezemplu atu hatudu informasaun akadémika iha protótipu.",
+        "body": [
+          "Pájina ida-ne'e demonstra oinsá atu publika avizu iha Tetun no Portugés.",
+          "Data, rekizitu no instrusaun ofisiál: in the development. Konfirma informasaun ho ISC antes halo asaun."
+        ]
+      },
+      {
+        "slug": "contoh-informasi-pendaftaran",
+        "title": "Ezemplu avizu inscrisaun",
+        "summary": "Ezemplu avizu inscrisaun, la'ós abertura kandidatura reál.",
+        "body": [
+          "Avizu ida-ne'e la deklara katak kandidatura loke no la hatudu prazu reál.",
+          "Kalendáriu, propina no kanál ofisiál kandidatura: in the development. Hein konfirmasaun husi ISC."
+        ]
+      }
     ]
   },
   "newsLabel": "Notísia",
@@ -123,8 +175,24 @@
     "dateLabel": "Data publikasaun",
     "datePlaceholder": "in the development",
     "items": [
-      { "slug": "contoh-berita-kampus", "title": "Ezemplu notísia kampus", "summary": "Ezemplu badak atu hatudu notísia iha protótipu.", "body": ["Testu ida-ne'e konteúdu demonstrasaun ba pájina notísia.", "Títulu, data no konteúdu ofisiál sei hatama depois konfirmasaun no aprovasaun husi ISC."] },
-      { "slug": "contoh-informasi-akademik", "title": "Ezemplu informasaun akadémika", "summary": "Ezemplu pájina informasaun ba komunidade akadémika.", "body": ["Pájina ida-ne'e hatudu oinsá atu lee notísia iha Tetun no Portugés.", "La iha kalendáriu, propina ka instrusaun ofisiál iha ezemplu ida-ne'e. Informasaun sira-ne'e hein konfirmasaun husi ISC."] }
+      {
+        "slug": "contoh-berita-kampus",
+        "title": "Ezemplu notísia kampus",
+        "summary": "Ezemplu badak atu hatudu notísia iha protótipu.",
+        "body": [
+          "Testu ida-ne'e konteúdu demonstrasaun ba pájina notísia.",
+          "Títulu, data no konteúdu ofisiál sei hatama depois konfirmasaun no aprovasaun husi ISC."
+        ]
+      },
+      {
+        "slug": "contoh-informasi-akademik",
+        "title": "Ezemplu informasaun akadémika",
+        "summary": "Ezemplu pájina informasaun ba komunidade akadémika.",
+        "body": [
+          "Pájina ida-ne'e hatudu oinsá atu lee notísia iha Tetun no Portugés.",
+          "La iha kalendáriu, propina ka instrusaun ofisiál iha ezemplu ida-ne'e. Informasaun sira-ne'e hein konfirmasaun husi ISC."
+        ]
+      }
     ]
   },
   "footerNote": "Protótipu ho konteúdu demonstrasaun no rezumu arkivu ne'ebé presiza konfirmasaun.",
@@ -144,59 +212,7 @@
   },
   "location": "Dili, Timor-Leste",
   "homeContent": {
-    "eyebrow": "Instituto Superior Cristal · Dili",
-    "mottoLabel": "Ami nia lema",
-    "exploreTitle": "Koñese ISC",
-    "exploreIntro": "Haree perfil instituisaun, área estudu iha arkivu no informasaun admisaun ne'ebé presiza konfirmasaun.",
-    "profileDescription": "Istória, vizaun, misaun no identidade, rezume husi materiál 2017.",
-    "programsDescription": "Haree área edukasaun no saúde ne'ebé temi iha arkivu 2017.",
-    "admissionsDescription": "Haree informasaun ne'ebé presiza konfirma antes kandidatura.",
-    "admissionsLink": "Informasaun admisaun",
-    "areasTitle": "Área formasaun iha arkivu 2017",
-    "educationSummary": "Arkivu inklui área hanesan Matemátika, lian, siénsia no Teknolojia Informasaun.",
-    "healthSummary": "Arkivu temi Enfermagem. Oferta no grau atuál hein konfirmasaun.",
-    "admissionsTitle": "Hakarak estuda iha ISC?",
-    "admissionsSummary": "Data, propina, rekizitu no kanál ofisiál kandidatura: in the development. Konfirma dadus sira-ne'e ho ISC antes kandidatura.",
-    "latestNewsTitle": "Notísia foun",
-    "latestNewsAll": "Haree notísia hotu",
-    "latestAnnouncementsTitle": "Avizu foun",
-    "latestAnnouncementsAll": "Haree avizu hotu",
-    "educationCountLabel": "10 kursu (S1) · referénsia 2022",
-    "healthCountLabel": "2 kursu (S1/D3) · referénsia 2022",
-    "heroPillars": "EDUKASAUN · SIÉNSIA SAÚDE · DILI, TIMOR-LESTE",
-    "rectorTitle": "Mensajen husi Reitór",
-    "rectorMessage": "in the development (mensajen ofisiál husi Reitór ISC)",
-    "agendaTitle": "Ajenda",
-    "agendaAll": "Haree ajenda hotu",
-    "statProgramsValue": "14",
-    "statProgramsLabel": "Kursu (ref. 2022)",
-    "statFacultiesValue": "3",
-    "statFacultiesLabel": "Fakuldade / Grau",
-    "statStudentsValue": "in the development",
-    "statStudentsLabel": "Estudante ativu",
-    "quickAdmissionsSub": "Hahú informasaun kandidatura",
-    "quickProgramsSub": "Haree área estudu sira",
-    "quickProfileSub": "Istória, vizaun no misaun",
-    "quickNewsSub": "Informasaun foun kampús",
-    "mastersCountLabel": "2 kursu (S2) · referénsia 2022",
-    "mastersSummary": "Programa mestradu iha Jestaun Edukasionál no Teknolojia Edukativa (referénsia 2022).",
-    "facultyLabel": "Fakuldade / Grau",
-    "exploreFaculty": "Haree kursu",
-    "campusEyebrow": "KAMPÚS NO IDENTIDADE",
-    "campusHighlightTitle": "Dili",
-    "campusHighlightSub": "Balide, Dili, Timor-Leste",
-    "campusPillars": [
-      { "num": "01", "title": "Vizaun instituisaun", "desc": "Referénsia iha edukasaun, siénsia, teknolojia no arte" },
-      { "num": "02", "title": "Atividade estudante", "desc": "Diskusaun no envolvimentu komunidade akadémika" },
-      { "num": "03", "title": "Identidade no kór", "desc": "Azul, amarelu no metan hanesan símbolu protótipu" }
-    ],
-    "admissionsEyebrow": "ADMISAUN",
-    "admissionsDeadlineLabel": "KALENDÁRIU NO PROPINA",
-    "admissionsTabEducation": "Edukasaun (S1)",
-    "admissionsTabHealth": "Saúde (S1/D3)",
-    "admissionsTabMasters": "Mestradu (S2)",
-    "admissionsTabNote": "Rekizitu no prazu ofisiál: in the development.",
-    "newsEyebrow": "NOTÍSIA NO AVIZU"
+    "eyebrow": "Instituto Superior Cristal · Dili"
   },
   "content": {
     "archiveLabel": "Referénsia istórika · 13 Novembru 2017",
@@ -213,7 +229,11 @@
     "visionTitle": "Vizaun · rezumu arkivu",
     "vision": "Valoriza ema nia dignidade no sai referénsia iha edukasaun, siénsia, teknolojia no arte.",
     "missionTitle": "Misaun · rezumu arkivu",
-    "missions": ["Habelar asesu ba ensinu superiór ho igualdade.", "Hadi'a kualidade ensinu, peskiza no servisu ba komunidade.", "Haforsa organizasaun, transparénsia no governasaun instituisaun."],
+    "missions": [
+      "Habelar asesu ba ensinu superiór ho igualdade.",
+      "Hadi'a kualidade ensinu, peskiza no servisu ba komunidade.",
+      "Haforsa organizasaun, transparénsia no governasaun instituisaun."
+    ],
     "identityTitle": "Identidade no kór · rezumu arkivu",
     "identity": "Testu liga kór azul ho esperansa no konfiansa ba futuru, amarelu ho rikeza no metan ho objetivu atu atinji.",
     "colorBlue": "Azul",
@@ -223,9 +243,23 @@
     "leadershipNote": "Lideransa atuál no akreditasaun atuál: in the development. Naran no referénsia husi 2017 la konfirma situasaun atuál.",
     "programsNotice": "Lista bazeia ba anúnsiu 2022; presiza konfirma ho ISC.",
     "educationTitle": "Fakuldade Edukasaun (S1)",
-    "educationPrograms": ["Matemátika", "Fízika", "Kímika", "Biolojia", "Lian Inglés", "Lian Portugés", "Ekonomia no Kontabilidade", "Sosiolojia", "Psikolojia", "Informátika"],
+    "educationPrograms": [
+      "Matemátika",
+      "Fízika",
+      "Kímika",
+      "Biolojia",
+      "Lian Inglés",
+      "Lian Portugés",
+      "Ekonomia no Kontabilidade",
+      "Sosiolojia",
+      "Psikolojia",
+      "Informátika"
+    ],
     "healthTitle": "Fakuldade Saúde",
-    "healthPrograms": ["Enfermagem", "Parteira"],
+    "healthPrograms": [
+      "Enfermagem",
+      "Parteira"
+    ],
     "mastersTitle": "Mestradu (S2)",
     "degreeNote": "Lista bazeia ba anúnsiu 2022: S1 ba Fakuldade Edukasaun, S1/D3 ba Fakuldade Saúde, no S2 ba Mestradu. Informasaun atuál hein konfirmasaun husi ISC.",
     "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: in the development. Labele uza informasaun arkivu 2017 ba kandidatura atuál.",
@@ -265,7 +299,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Matemátika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Prepara estudante ho baze lójika, kálkulu no metodolojia hanorin matemátika.",
-      "focusAreas": ["Álgebra, kálkulu no estatístika bázika (ezemplu)", "Metodolojia no didátika hanorin matemátika (ezemplu)", "Prátika hanorin iha eskola no avaliasaun aprendizajen (ezemplu)"]
+      "focusAreas": [
+        "Álgebra, kálkulu no estatístika bázika (ezemplu)",
+        "Metodolojia no didátika hanorin matemátika (ezemplu)",
+        "Prátika hanorin iha eskola no avaliasaun aprendizajen (ezemplu)"
+      ]
     },
     {
       "slug": "fizika",
@@ -273,7 +311,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Fízika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Estuda konseitu mekánika, ótika, eletrisidade no oinsá hanorin fízika.",
-      "focusAreas": ["Mekánika klásika, termodinámika no ondas (ezemplu)", "Esperimentasaun laboratóriu fízika eskolár (ezemplu)", "Didátika fízika no rezolusaun problema (ezemplu)"]
+      "focusAreas": [
+        "Mekánika klásika, termodinámika no ondas (ezemplu)",
+        "Esperimentasaun laboratóriu fízika eskolár (ezemplu)",
+        "Didátika fízika no rezolusaun problema (ezemplu)"
+      ]
     },
     {
       "slug": "kimika",
@@ -281,7 +323,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Kímika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Foka ba kímika jerál, prátika laboratóriu bázika no jestaun aprendizajen siénsia.",
-      "focusAreas": ["Kímika orgánika, inorgánika no analítika (ezemplu)", "Seguransa no prátika laboratóriu eskola (ezemplu)", "Didátika siénsia no avaliasaun prátika (ezemplu)"]
+      "focusAreas": [
+        "Kímika orgánika, inorgánika no analítika (ezemplu)",
+        "Seguransa no prátika laboratóriu eskola (ezemplu)",
+        "Didátika siénsia no avaliasaun prátika (ezemplu)"
+      ]
     },
     {
       "slug": "biolojia",
@@ -289,7 +335,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Biolojia iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Estuda biolojia selulár, ekolojia, biodiversidade no metodolojia hanorin siénsia naturál.",
-      "focusAreas": ["Biolojia selulár, jenétika no ekolojia (ezemplu)", "Observasaun laboratóriu no kampu (ezemplu)", "Didátika biolojia no edukasaun ambientál (ezemplu)"]
+      "focusAreas": [
+        "Biolojia selulár, jenétika no ekolojia (ezemplu)",
+        "Observasaun laboratóriu no kampu (ezemplu)",
+        "Didátika biolojia no edukasaun ambientál (ezemplu)"
+      ]
     },
     {
       "slug": "lian-ingles",
@@ -297,7 +347,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Lian Inglés iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Dezenvolve kompeténsia komunikasaun akadémika no téknika hanorin lian Inglés.",
-      "focusAreas": ["Komunikasaun eskrita no orál iha lian Inglés (ezemplu)", "Linguístika aplikada no gramátika pedagojika (ezemplu)", "Metodolojia hanorin lian estranjeira (ezemplu)"]
+      "focusAreas": [
+        "Komunikasaun eskrita no orál iha lian Inglés (ezemplu)",
+        "Linguístika aplikada no gramátika pedagojika (ezemplu)",
+        "Metodolojia hanorin lian estranjeira (ezemplu)"
+      ]
     },
     {
       "slug": "lian-portuges",
@@ -305,7 +359,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Lian Portugés iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Foka ba domíniu lian Portugés, literatura no preparasaun profesór.",
-      "focusAreas": ["Gramátika, redasaun no interpretasaun testu (ezemplu)", "Literatura no kultura lian Portugés (ezemplu)", "Pedagojia no didátika lian Portugés (ezemplu)"]
+      "focusAreas": [
+        "Gramátika, redasaun no interpretasaun testu (ezemplu)",
+        "Literatura no kultura lian Portugés (ezemplu)",
+        "Pedagojia no didátika lian Portugés (ezemplu)"
+      ]
     },
     {
       "slug": "ekonomia-kontabilidade",
@@ -313,7 +371,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Ekonomia no Kontabilidade iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Kobre prinsípiu ekonomia, kontabilidade bázika no edukasaun ekonómika.",
-      "focusAreas": ["Prinsípiu mikroekonomia no makroekonomia (ezemplu)", "Kontabilidade bázika no jestaun finanseira (ezemplu)", "Metodolojia hanorin ekonomia no kontabilidade (ezemplu)"]
+      "focusAreas": [
+        "Prinsípiu mikroekonomia no makroekonomia (ezemplu)",
+        "Kontabilidade bázika no jestaun finanseira (ezemplu)",
+        "Metodolojia hanorin ekonomia no kontabilidade (ezemplu)"
+      ]
     },
     {
       "slug": "sosiolojia",
@@ -321,7 +383,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Sosiolojia iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Analiza dinámika sosiál, edukasaun no komunidade.",
-      "focusAreas": ["Teoria sosiolójika no mudansa sosiál (ezemplu)", "Sosiolojia edukasaun no komunidade lokál (ezemplu)", "Peskiza sosiál kualitativa no kuantitativa (ezemplu)"]
+      "focusAreas": [
+        "Teoria sosiolójika no mudansa sosiál (ezemplu)",
+        "Sosiolojia edukasaun no komunidade lokál (ezemplu)",
+        "Peskiza sosiál kualitativa no kuantitativa (ezemplu)"
+      ]
     },
     {
       "slug": "psikolojia",
@@ -329,7 +395,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Psikolojia iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Introdús psikolojia dezenvolvimentu, aprendizajen no orientasaun eskolár.",
-      "focusAreas": ["Psikolojia dezenvolvimentu no aprendizajen (ezemplu)", "Akompañamentu no orientasaun estudante (ezemplu)", "Métodu observasaun no peskiza edukasionál (ezemplu)"]
+      "focusAreas": [
+        "Psikolojia dezenvolvimentu no aprendizajen (ezemplu)",
+        "Akompañamentu no orientasaun estudante (ezemplu)",
+        "Métodu observasaun no peskiza edukasionál (ezemplu)"
+      ]
     },
     {
       "slug": "informatika",
@@ -337,7 +407,11 @@
       "faculty": "education",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Informátika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Introdús fundamentu komputasaun, rede, sistema informasaun no literasia dijitál.",
-      "focusAreas": ["Lójika programasaun no sistema informasaun (ezemplu)", "Rede komputadór no seguransa bázika (ezemplu)", "Aplikasaun teknolojia iha edukasaun (ezemplu)"]
+      "focusAreas": [
+        "Lójika programasaun no sistema informasaun (ezemplu)",
+        "Rede komputadór no seguransa bázika (ezemplu)",
+        "Aplikasaun teknolojia iha edukasaun (ezemplu)"
+      ]
     },
     {
       "slug": "enfermagem",
@@ -345,7 +419,11 @@
       "faculty": "health",
       "degree": "S1",
       "overview": "Ezemplu pájina ba kursu Enfermagem iha Fakuldade Saúde (referénsia anúnsiu 2022). Foka ba kuidadu saúde bázika, étika klínika no saúde komunidade.",
-      "focusAreas": ["Anatomia, fiziolojia no kuidadu enfermagem bázika (ezemplu)", "Prátika laboratóriu klíniku no seguransa pasiente (ezemplu)", "Saúde públika no servisu ba komunidade (ezemplu)"]
+      "focusAreas": [
+        "Anatomia, fiziolojia no kuidadu enfermagem bázika (ezemplu)",
+        "Prátika laboratóriu klíniku no seguransa pasiente (ezemplu)",
+        "Saúde públika no servisu ba komunidade (ezemplu)"
+      ]
     },
     {
       "slug": "parteira",
@@ -353,7 +431,11 @@
       "faculty": "health",
       "degree": "D3",
       "overview": "Ezemplu pájina ba kursu Parteira (D3) iha Fakuldade Saúde (referénsia anúnsiu 2022). Foka ba saúde inan no oan, akompañamentu klíniku no saúde komunitária.",
-      "focusAreas": ["Kuidadu saúde inan no bebé (ezemplu)", "Prátika klínika no seguransa partu (ezemplu)", "Edukasaun saúde família no komunidade (ezemplu)"]
+      "focusAreas": [
+        "Kuidadu saúde inan no bebé (ezemplu)",
+        "Prátika klínika no seguransa partu (ezemplu)",
+        "Edukasaun saúde família no komunidade (ezemplu)"
+      ]
     },
     {
       "slug": "jestaun-edukasional",
@@ -361,7 +443,11 @@
       "faculty": "masters",
       "degree": "S2",
       "overview": "Ezemplu pájina ba programa Mestradu (S2) iha Jestaun Edukasionál (referénsia anúnsiu 2022). Foka ba lideransa eskolár, planeamentu no jestaun kualidade edukasaun.",
-      "focusAreas": ["Lideransa no jestaun instituisaun edukasaun (ezemplu)", "Planeamentu estratéjiku no polítika edukasionál (ezemplu)", "Avaliasaun kualidade no peskiza edukasionál (ezemplu)"]
+      "focusAreas": [
+        "Lideransa no jestaun instituisaun edukasaun (ezemplu)",
+        "Planeamentu estratéjiku no polítika edukasionál (ezemplu)",
+        "Avaliasaun kualidade no peskiza edukasionál (ezemplu)"
+      ]
     },
     {
       "slug": "teknolojia-edukativa",
@@ -369,7 +455,292 @@
       "faculty": "masters",
       "degree": "S2",
       "overview": "Ezemplu pájina ba programa Mestradu (S2) iha Teknolojia Edukativa (referénsia anúnsiu 2022). Foka ba integrasaun meiu dijitál no inovasaun metodolojia aprendizajen.",
-      "focusAreas": ["Dezain instruksionál no mídia aprendizajen (ezemplu)", "Sistema aprendizajen dijitál no avaliasaun (ezemplu)", "Peskiza inovasaun teknolojia iha edukasaun (ezemplu)"]
+      "focusAreas": [
+        "Dezain instruksionál no mídia aprendizajen (ezemplu)",
+        "Sistema aprendizajen dijitál no avaliasaun (ezemplu)",
+        "Peskiza inovasaun teknolojia iha edukasaun (ezemplu)"
+      ]
     }
-  ]
+  ],
+  "stitch": {
+    "welcomeLine": "Mai hamutuk ho ami no sai parte husi futuru akadémiku",
+    "contactTitle": "Kontaktu",
+    "contactPending": "Kontaktu ofisiál sei prepara",
+    "contacts": [
+      {
+        "label": "KONTAKTA AMI",
+        "value": "Sei disponivel iha tempu badak"
+      },
+      {
+        "label": "EMAIL",
+        "value": "Sei prepara"
+      },
+      {
+        "label": "FATIN",
+        "value": "Díli, Timor-Leste"
+      }
+    ],
+    "inDevelopment": "Sei dezenvolve hela"
+  },
+  "homeDesign": {
+    "copy": [
+      "Mai hamutuk ho ami no sai parte husi susesu akadémiku",
+      "Instituto Superior Cristal",
+      "ISC — Kampus exelénsia",
+      "Kontakta ami",
+      "+670 331 2480",
+      "Ami nia email",
+      "admisi@isc-cristal.edu",
+      "Ami nia fatin",
+      "Rua Balide n.º 14, Díli",
+      "Pájina inisiál",
+      "Fakuldade",
+      "Inskrisaun",
+      "Atividade",
+      "Avizu",
+      "Notísia",
+      "Portal kampus",
+      "Kontaktu",
+      "Presiza informasaun kona-ba inskrisaun?",
+      "Benvindu mai ami nia kampus",
+      "Instituto Superior Cristal forma jerasaun profisionál ne'ebé exelente iha siénsia, étika akadémika no lideransa.",
+      "Haree liután",
+      "Programa negósiu",
+      "Informasaun liután",
+      "Turizmu no hotelaria",
+      "Teknolojia no dezeñu",
+      "Fakuldade no departamentu",
+      "Fakuldade no programa estudu",
+      "Fakuldade akreditada haat ho kurríkulu bazeia ba peskiza aplikada no parseria ho indústria.",
+      "Fakuldade Siénsia Edukasaun no Formasaun Profesór",
+      "Ensinu lian, matemátika no jestaun edukasaun bázika.",
+      "Programa estudu 4",
+      "Fakuldade Ekonomia no Negósiu",
+      "Administrasaun negósiu, kontabilidade finanseira no empreendedorizmu.",
+      "Programa estudu 3",
+      "Fakuldade Siénsia Saúde",
+      "Saúde públika, enfermagem klínika no obstetrísia.",
+      "Fakuldade Teknolojia no Informasaun",
+      "Sistema informasaun, enjenharia telekomunikasaun no enjenharia software.",
+      "Programa estudu 2",
+      "Mestradu Administrasaun Negósiu (MBA)",
+      "Prepara estudante iha lideransa estratéjika, análize finanseira no inovasaun negósiu atu kompete iha nível globál.",
+      "Haree programa",
+      "Jestaun Rekursu Umanu",
+      "Foku ba dezenvolvimentu talentu, kultura servisu kolaborativu no jestaun organizasaun moderna no sustentável.",
+      "Jestaun Telekomunikasaun no TI",
+      "Kombina enjenharia infraestrutura rede, sistema informasaun integradu no jestaun projetu transformasaun dijitál.",
+      "Admisaun estudante foun 2026/2027",
+      "Inskrisaun no dalan asesu",
+      "Tuir pasu simples tolu atu tama Instituto Superior Cristal liuhusi dalan regulár ka bolsa méritu.",
+      "Prenxe formuláriu inskrisaun online",
+      "Prenxe ita nia dadus no hili programa estudu ne'ebé ita hakarak iha formuláriu iha sorin.",
+      "Verifika dokumentu akadémiku",
+      "Entrega kópia diploma, nota eskola no fotografia iha balkaun admisaun ka portal kampus.",
+      "Selesaun no matríkula",
+      "Tuir ezame kolokasaun no halo matríkula tuir kalendáriu faze inskrisaun.",
+      "Faze I (loke)",
+      "12 jan. — 30 abr. 2026",
+      "Faze II",
+      "4 mai. — 15 ago. 2026",
+      "Formuláriu inskrisaun lalais",
+      "Ekipa admisaun ISC sei kontaktu ita iha oras servisu 24 nia laran depois haruka formuláriu.",
+      "Naran kompletu kandidatu",
+      "Enderesu email",
+      "Númeru WhatsApp / telefone",
+      "Fakuldade / programa estudu ne'ebé hili",
+      "Fakuldade Ekonomia no Negósiu — MBA",
+      "Haruka inskrisaun",
+      "Formuláriu gratuita iha faze I",
+      "Demonstrasaun remata. La iha inskrisaun ne'ebé haruka ka rai.",
+      "Ajenda no moris iha kampus",
+      "Atividade kampus tuirmai",
+      "Semináriu sientífiku, servisu komunidade no atividade estudante iha semestre atuál.",
+      "15 mai. 2026",
+      "Auditóriu ISC",
+      "Semináriu Nasionál Inovasaun Edukasaun",
+      "Fórum diskusaun entre akadémiku no profisionál kona-ba transformasaun aprendizajen dijitál iha ensinu superiór.",
+      "28 jun. 2026",
+      "Resintu prinsipál",
+      "Serimónia graduasaun turma XXIV",
+      "Serimónia graduasaun ba finalista di'ak liu husi fakuldade hotu, hamutuk ho senadu akadémiku no família.",
+      "10 jul. 2026",
+      "Sentru Estudante",
+      "Semana Kriatividade no Negósiu Joventude",
+      "Ekspozisaun projetu estudante, kompetisaun planu negósiu no orientasaun karreira ho parseiru indústria lokál.",
+      "Painél informasaun",
+      "Avizu ofisiál",
+      "Bolsa",
+      "22 dez. 2026",
+      "Abertura bolsa méritu akadémiku ba semestre dahuluk 2026/2027",
+      "Akadémiku",
+      "18 dez. 2026",
+      "Kalendáriu inskrisaun unidade kurrikulár no orientasaun estudante ativu",
+      "Admisaun",
+      "10 dez. 2026",
+      "Rezultadu selesaun estudante foun liuhusi nota eskola — faze inisiál",
+      "Kalendáriu",
+      "04 dez. 2026",
+      "Ajustamentu oras servisu administrasaun no biblioteka iha finál tinan",
+      "Notísia no publikasaun",
+      "Notísia kampus foun",
+      "21 dez. 2026 · Fasilidade",
+      "Inaugurasaun Biblioteka Dijitál Integrada ISC",
+      "Fatin leitura foun fó asesu ba revista internasionál rihun ba rihun no área diskusaun kolaborativa ba komunidade akadémika.",
+      "Lee notísia",
+      "14 dez. 2026 · Méritu",
+      "Estudante TI ISC simu prémiu rejionál peskiza",
+      "Ekipa peskizadór joven dezenvolve sistema monitorizasaun rede ho konsumu enerjia ki'ik ba eskola iha área remota.",
+      "Instituto Superior Cristal (ISC)",
+      "Rua Balide n.º 14, Díli · Tel.: +670 331 2480 · admisi@isc-cristal.edu",
+      "© 2026 Instituto Superior Cristal. Direitu hotu rezervadu.",
+      "Portal estudante",
+      "Kalendáriu akadémiku",
+      "Biblioteka dijitál",
+      "Kontakta kampus",
+      "Logótipu Instituto Superior Cristal",
+      "Navegasaun prinsipál",
+      "Imajen ilustrativa edifísiu kampus",
+      "Imajen ilustrativa estudante Administrasaun Negósiu iha jardim",
+      "Imajen ilustrativa estudante Rekursu Umanu diskute iha sala aula",
+      "Imajen ilustrativa estudante Telekomunikasaun iha laboratóriu informátika",
+      "Ezemplu: Maria Freitas da Silva",
+      "naran@email.com",
+      "+670 772 0000",
+      "Imajen ilustrativa semináriu inovasaun edukasaun",
+      "Imajen ilustrativa finalista selebra graduasaun",
+      "Imajen ilustrativa estudante iha semana empreendedorizmu",
+      "Imajen ilustrativa estudante iha biblioteka dijitál",
+      "Imajen ilustrativa ekipa peskiza teknolojia",
+      "Emblema Instituto Superior Cristal"
+    ],
+    "demoNotice": "Demonstrasaun vizuál: informasaun, data, kontaktu no imajen iha kraik ezemplu husi dezeñu Stitch no hein konfirmasaun. Labele hatama dadus pesoál reál.",
+    "formNote": "Formuláriu demonstrasaun. Dadus la haruka no la rai.",
+    "portalTitle": "Portal kampus — sei dezenvolve hela",
+    "close": "Taka"
+  },
+  "facultyDesign": {
+    "breadcrumb": "Lista fakuldade",
+    "title": "Lista fakuldade no programa estudu",
+    "intro": "Haree fakuldade haat iha Instituto Superior Cristal ho informasaun kona-ba grau akadémiku, durasaun estudu no estadu akreditasaun ofisiál.",
+    "filterLabel": "Filtra fakuldade",
+    "all": "Fakuldade hotu",
+    "count": "Hatudu fakuldade {faculties} · programa estudu {programs}",
+    "programsLabel": "Programa estudu disponivel",
+    "apply": "Inskreve iha fakuldade ida-ne'e",
+    "deanLabel": "Dekanu",
+    "accreditationLabel": "Akreditasaun",
+    "quota": "Vaga iha 2026: estudante {count}",
+    "faculties": [
+      {
+        "id": "education",
+        "category": "Edukasaun",
+        "title": "Fakuldade Siénsia Edukasaun no Formasaun Profesór",
+        "icon": "menu_book",
+        "dean": "Dr. Sebastião Pereira, M.Pd.",
+        "accreditation": "A",
+        "description": "Forma profesór profisionál, peskizadór kurríkulu no jestór eskola ne'ebé bele adapta ba métodu aprendizajen modernu.",
+        "quota": 180,
+        "programs": [
+          {
+            "name": "Ensinu Lian no Literatura",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Ensinu Matemátika",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Formasaun Profesór Ensinu Báziku",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Jestaun Edukasaun",
+            "degree": "S2",
+            "semesters": 4
+          }
+        ]
+      },
+      {
+        "id": "business",
+        "category": "Ekonomia no Negósiu",
+        "title": "Fakuldade Ekonomia no Negósiu",
+        "icon": "account_balance",
+        "dean": "Dr. Helena Soares, M.B.A.",
+        "accreditation": "A",
+        "description": "Dezenvolve líder negósiu, analista finanseiru no empreendedór joven liuhusi estudu kazu indústria no inkubadora negósiu kampus.",
+        "quota": 160,
+        "programs": [
+          {
+            "name": "Mestradu Administrasaun Negósiu (MBA)",
+            "degree": "S2",
+            "semesters": 4
+          },
+          {
+            "name": "Jestaun Rekursu Umanu",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Kontabilidade no Finansa Públika",
+            "degree": "S1",
+            "semesters": 8
+          }
+        ]
+      },
+      {
+        "id": "health",
+        "category": "Siénsia Saúde",
+        "title": "Fakuldade Siénsia Saúde",
+        "icon": "medical_services",
+        "dean": "dr. Mateus Guterres, M.Kes.",
+        "accreditation": "B",
+        "description": "Hetan apoiu husi laboratóriu simulasaun klínika no parseria ho ospitál referénsia atu prepara profisionál saúde kompetente no umanista.",
+        "quota": 140,
+        "programs": [
+          {
+            "name": "Siénsia Saúde Públika",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Enfermagem Klínika",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Obstetrísia Aplikada",
+            "degree": "D3",
+            "semesters": 6
+          }
+        ]
+      },
+      {
+        "id": "technology",
+        "category": "Teknolojia no TI",
+        "title": "Fakuldade Teknolojia no Informasaun",
+        "icon": "lan",
+        "dean": "Ir. António Ximenes, M.T.",
+        "accreditation": "B",
+        "description": "Foku ba enjenharia software, rede telekomunikasaun no jestaun sistema informasaun ba transformasaun dijitál nasionál.",
+        "quota": 120,
+        "programs": [
+          {
+            "name": "Jestaun Telekomunikasaun no TI",
+            "degree": "S1",
+            "semesters": 8
+          },
+          {
+            "name": "Sistema Informasaun no Enjenharia Web",
+            "degree": "S1",
+            "semesters": 8
+          }
+        ]
+      }
+    ],
+    "semesters": "sem."
+  }
 }
