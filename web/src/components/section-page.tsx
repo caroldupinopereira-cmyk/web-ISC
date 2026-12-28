@@ -1,12 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFrame } from "@/components/site-frame";
 import { dictionaries, isLocale } from "@/i18n/config";
 import { navigation, type Section } from "@/i18n/navigation";
-
-function getEducationDegree(program: string) {
-  return program === "Kooperativizmu" || program === "Cooperativismo" ? "D3" : "S1";
-}
+import { getPrograms } from "@/lib/programs";
 
 export async function SectionPage({ params, section }: {
   params: Promise<{ locale: string }>;
@@ -16,6 +14,9 @@ export async function SectionPage({ params, section }: {
   if (!isLocale(locale)) notFound();
   const text = dictionaries[locale];
   const item = navigation.find((entry) => entry.path === section)!;
+  const programs = getPrograms(locale);
+  const educationPrograms = programs.filter((program) => program.faculty === "education");
+  const healthPrograms = programs.filter((program) => program.faculty === "health");
 
   return (
     <SiteFrame locale={locale} section={section}>
@@ -165,12 +166,20 @@ export async function SectionPage({ params, section }: {
                     </span>
                   </div>
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {text.content.educationPrograms.map((program) => (
-                      <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
-                        <span className="font-medium text-slate-900">{program}</span>
-                        <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
-                          {getEducationDegree(program)}
-                        </span>
+                    {educationPrograms.map((program) => (
+                      <li key={program.slug}>
+                        <Link
+                          href={`/${locale}/program-studi/${program.slug}`}
+                          className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 transition hover:border-[#1b4f72] hover:bg-[#e6f2f8]/60"
+                        >
+                          <span className="font-medium text-slate-900">{program.name}</span>
+                          <span className="flex shrink-0 items-center gap-2">
+                            <span className="rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
+                              {program.degree}
+                            </span>
+                            <span aria-hidden="true" className="text-sm text-[#1b4f72]">→</span>
+                          </span>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -197,12 +206,20 @@ export async function SectionPage({ params, section }: {
                     </span>
                   </div>
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {text.content.healthPrograms.map((program) => (
-                      <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
-                        <span className="font-medium text-slate-900">{program}</span>
-                        <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
-                          D3 / S1
-                        </span>
+                    {healthPrograms.map((program) => (
+                      <li key={program.slug}>
+                        <Link
+                          href={`/${locale}/program-studi/${program.slug}`}
+                          className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 transition hover:border-[#1b4f72] hover:bg-[#e6f2f8]/60"
+                        >
+                          <span className="font-medium text-slate-900">{program.name}</span>
+                          <span className="flex shrink-0 items-center gap-2">
+                            <span className="rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
+                              {program.degree}
+                            </span>
+                            <span aria-hidden="true" className="text-sm text-[#1b4f72]">→</span>
+                          </span>
+                        </Link>
                       </li>
                     ))}
                   </ul>

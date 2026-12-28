@@ -190,5 +190,116 @@
     ],
     "admissionsFutureTitle": "Plano de continuidade (Fase 2)",
     "admissionsFutureNote": "O formulário de candidatura online e o envio de documentos ainda não estão ativos neste protótipo da Fase 1 e ficam previstos para uma etapa posterior após autorização do ISC."
-  }
+  },
+  "programDetails": {
+    "back": "Voltar à lista de programas",
+    "demoBadge": "Exemplo de protótipo · arquivo 2017",
+    "degreeLabel": "Grau no arquivo de 2017",
+    "facultyLabel": "Área",
+    "overviewTitle": "Descrição geral (exemplo de protótipo)",
+    "focusTitle": "Exemplos de foco de aprendizagem",
+    "officialInfoTitle": "Informação oficial a confirmar",
+    "accreditationLabel": "Acreditação atual",
+    "curriculumLabel": "Currículo e plano de estudos oficial",
+    "headLabel": "Coordenação do curso",
+    "admissionsCta": "Ver informação de admissão"
+  },
+  "programItems": [
+    {
+      "slug": "matematika",
+      "name": "Matemática",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Matemática na área de formação de professores (arquivo de 2017). Prepara os estudantes com base em lógica, cálculo e metodologia de ensino.",
+      "focusAreas": ["Álgebra, cálculo e estatística básica (exemplo)", "Metodologia e didática do ensino da matemática (exemplo)", "Prática pedagógica escolar e avaliação (exemplo)"]
+    },
+    {
+      "slug": "kimika",
+      "name": "Química",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Química na área de educação (arquivo de 2017). Centra-se em química geral, práticas básicas de laboratório e ensino das ciências.",
+      "focusAreas": ["Química orgânica, inorgânica e analítica (exemplo)", "Segurança e prática em laboratório escolar (exemplo)", "Didática das ciências e avaliação prática (exemplo)"]
+    },
+    {
+      "slug": "ekonomia-kontabilidade",
+      "name": "Economia e Contabilidade",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Economia e Contabilidade (arquivo de 2017). Abrange princípios económicos, contabilidade básica e educação financeira.",
+      "focusAreas": ["Princípios de microeconomia e macroeconomia (exemplo)", "Contabilidade básica e gestão financeira (exemplo)", "Metodologia de ensino de economia e contabilidade (exemplo)"]
+    },
+    {
+      "slug": "ingles",
+      "name": "Inglês",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Língua Inglesa na área de educação (arquivo de 2017). Desenvolve competências de comunicação académica e ensino de Inglês.",
+      "focusAreas": ["Comunicação escrita e oral em língua inglesa (exemplo)", "Linguística aplicada e gramática pedagógica (exemplo)", "Metodologia de ensino de língua estrangeira (exemplo)"]
+    },
+    {
+      "slug": "fizika",
+      "name": "Física",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Física na área de educação (arquivo de 2017). Estuda mecânica, ótica, eletricidade e estratégias de ensino da física.",
+      "focusAreas": ["Mecânica clássica, termodinâmica e ondas (exemplo)", "Experimentação em laboratório de física escolar (exemplo)", "Didática da física e resolução de problemas (exemplo)"]
+    },
+    {
+      "slug": "portuges",
+      "name": "Português",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Língua Portuguesa (arquivo de 2017). Foca o domínio da língua portuguesa, literatura e formação docente.",
+      "focusAreas": ["Gramática, redação e interpretação de texto (exemplo)", "Literatura e cultura em língua portuguesa (exemplo)", "Pedagogia e didática da língua portuguesa (exemplo)"]
+    },
+    {
+      "slug": "psikolojia",
+      "name": "Psicologia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Psicologia na área de educação (arquivo de 2017). Introduz psicologia do desenvolvimento, aprendizagem e orientação escolar.",
+      "focusAreas": ["Psicologia do desenvolvimento e da aprendizagem (exemplo)", "Acompanhamento e orientação de estudantes (exemplo)", "Métodos de observação e investigação educacional (exemplo)"]
+    },
+    {
+      "slug": "sosiolojia",
+      "name": "Sociologia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Sociologia (arquivo de 2017). Analisa dinâmicas sociais, educação e comunidade para apoiar a formação académica e social.",
+      "focusAreas": ["Teoria sociológica e mudança social (exemplo)", "Sociologia da educação e comunidade local (exemplo)", "Investigação social qualitativa e quantitativa (exemplo)"]
+    },
+    {
+      "slug": "biolojia",
+      "name": "Biologia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Biologia (arquivo de 2017). Estuda biologia celular, ecologia, biodiversidade e metodologia de ensino das ciências naturais.",
+      "focusAreas": ["Biologia celular, genética e ecologia (exemplo)", "Observação em laboratório e trabalho de campo (exemplo)", "Didática da biologia e educação ambiental (exemplo)"]
+    },
+    {
+      "slug": "kooperativizmu",
+      "name": "Cooperativismo",
+      "faculty": "education",
+      "degree": "D3",
+      "overview": "Página de exemplo para o curso de Cooperativismo com grau D3 no arquivo de 2017. Centra-se na gestão cooperativa, economia solidária e organização comunitária.",
+      "focusAreas": ["Princípios e governação de cooperativas (exemplo)", "Administração e contabilidade cooperativa (exemplo)", "Desenvolvimento de empreendedorismo comunitário (exemplo)"]
+    },
+    {
+      "slug": "teknolojia-informasaun",
+      "name": "Tecnologias de Informação",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Tecnologias de Informação (arquivo de 2017). Introduz fundamentos de computação, redes, sistemas de informação e literacia digital.",
+      "focusAreas": ["Lógica de programação e sistemas de informação (exemplo)", "Redes de computadores e segurança básica (exemplo)", "Aplicação de tecnologias na educação (exemplo)"]
+    },
+    {
+      "slug": "enfermagem",
+      "name": "Enfermagem",
+      "faculty": "health",
+      "degree": "D3 / S1",
+      "overview": "Página de exemplo para o curso de Enfermagem na área das ciências da saúde (o arquivo de 2017 indica D3/S1). Foca cuidados básicos de saúde, ética clínica e saúde comunitária.",
+      "focusAreas": ["Anatomia, fisiologia e cuidados básicos de enfermagem (exemplo)", "Prática em laboratório clínico e segurança do paciente (exemplo)", "Saúde pública e serviço à comunidade (exemplo)"]
+    }
+  ]
 }

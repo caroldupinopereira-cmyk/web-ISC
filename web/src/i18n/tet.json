@@ -190,5 +190,116 @@
     ],
     "admissionsFutureTitle": "Planu ba oin (Faze 2)",
     "admissionsFutureNote": "Formuláriu kandidatura online no haruka dokumentu seidauk loke iha protótipu Faze 1 ne'e no sei prepara iha faze tuirmai depois aprovasaun husi ISC."
-  }
+  },
+  "programDetails": {
+    "back": "Fila ba lista programa estudu",
+    "demoBadge": "Ezemplu protótipu · arkivu 2017",
+    "degreeLabel": "Grau iha arkivu 2017",
+    "facultyLabel": "Área",
+    "overviewTitle": "Deskrisaun jerál (ezemplu protótipu)",
+    "focusTitle": "Ezemplu foku aprendizajen",
+    "officialInfoTitle": "Informasaun ofisiál ne'ebé presiza konfirmasaun",
+    "accreditationLabel": "Akreditasaun atuál",
+    "curriculumLabel": "Kurríkulu no planu estudu ofisiál",
+    "headLabel": "Kordenasaun programa estudu",
+    "admissionsCta": "Haree informasaun admisaun"
+  },
+  "programItems": [
+    {
+      "slug": "matematika",
+      "name": "Matemátika",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Matemátika iha área formasaun profesór (arkivu 2017). Prepara estudante ho baze lójika, kálkulu no metodolojia hanorin matemátika.",
+      "focusAreas": ["Álgebra, kálkulu no estatístika bázika (ezemplu)", "Metodolojia no didátika hanorin matemátika (ezemplu)", "Prátika hanorin iha eskola no avaliasaun aprendizajen (ezemplu)"]
+    },
+    {
+      "slug": "kimika",
+      "name": "Kímika",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Kímika iha área edukasaun (arkivu 2017). Foka ba kímika jerál, prátika laboratóriu bázika no jestaun aprendizajen siénsia.",
+      "focusAreas": ["Kímika orgánika, inorgánika no analítika (ezemplu)", "Seguransa no prátika laboratóriu eskola (ezemplu)", "Didátika siénsia no avaliasaun prátika (ezemplu)"]
+    },
+    {
+      "slug": "ekonomia-kontabilidade",
+      "name": "Ekonomia no Kontabilidade",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Ekonomia no Kontabilidade (arkivu 2017). Kobre prinsípiu ekonomia, kontabilidade bázika no edukasaun ekonómika.",
+      "focusAreas": ["Prinsípiu mikroekonomia no makroekonomia (ezemplu)", "Kontabilidade bázika no jestaun finanseira (ezemplu)", "Metodolojia hanorin ekonomia no kontabilidade (ezemplu)"]
+    },
+    {
+      "slug": "ingles",
+      "name": "Inglés",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Lian Inglés iha área edukasaun (arkivu 2017). Dezenvolve kompeténsia komunikasaun akadémika no téknika hanorin lian Inglés.",
+      "focusAreas": ["Komunikasaun eskrita no orál iha lian Inglés (ezemplu)", "Linguístika aplikada no gramátika pedagojika (ezemplu)", "Metodolojia hanorin lian estranjeira (ezemplu)"]
+    },
+    {
+      "slug": "fizika",
+      "name": "Fízika",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Fízika iha área edukasaun (arkivu 2017). Estuda konseitu mekánika, ótika, eletrisidade no oinsá hanorin fízika ho klaru.",
+      "focusAreas": ["Mekánika klásika, termodinámika no ondas (ezemplu)", "Esperimentasaun laboratóriu fízika eskolár (ezemplu)", "Didátika fízika no rezolusaun problema (ezemplu)"]
+    },
+    {
+      "slug": "portuges",
+      "name": "Portugés",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Lian Portugés (arkivu 2017). Foka ba domíniu lian Portugés, literatura no preparasaun profesór lian ofisiál.",
+      "focusAreas": ["Gramátika, redasaun no interpretasaun testu (ezemplu)", "Literatura no kultura lian Portugés (ezemplu)", "Pedagojia no didátika lian Portugés (ezemplu)"]
+    },
+    {
+      "slug": "psikolojia",
+      "name": "Psikolojia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Psikolojia iha área edukasaun (arkivu 2017). Introdús psikolojia dezenvolvimentu, aprendizajen no orientasaun eskolár.",
+      "focusAreas": ["Psikolojia dezenvolvimentu no aprendizajen (ezemplu)", "Akompañamentu no orientasaun estudante (ezemplu)", "Métodu observasaun no peskiza edukasionál (ezemplu)"]
+    },
+    {
+      "slug": "sosiolojia",
+      "name": "Sosiolojia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Sosiolojia (arkivu 2017). Analiza dinámika sosiál, edukasaun no komunidade atu apoia formasaun akadémika no sosiál.",
+      "focusAreas": ["Teoria sosiolójika no mudansa sosiál (ezemplu)", "Sosiolojia edukasaun no komunidade lokál (ezemplu)", "Peskiza sosiál kualitativa no kuantitativa (ezemplu)"]
+    },
+    {
+      "slug": "biolojia",
+      "name": "Biolojia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Biolojia (arkivu 2017). Estuda biolojia selulár, ekolojia, biodiversidade no metodolojia hanorin siénsia naturál.",
+      "focusAreas": ["Biolojia selulár, jenétika no ekolojia (ezemplu)", "Observasaun laboratóriu no kampu (ezemplu)", "Didátika biolojia no edukasaun ambientál (ezemplu)"]
+    },
+    {
+      "slug": "kooperativizmu",
+      "name": "Kooperativizmu",
+      "faculty": "education",
+      "degree": "D3",
+      "overview": "Ezemplu pájina ba programa estudu Kooperativizmu ho grau D3 iha arkivu 2017. Foka ba jestaun kooperativa, ekonomia solidária no organizasaun komunidade.",
+      "focusAreas": ["Prinsípiu no governasaun kooperativa (ezemplu)", "Administrasaun no kontabilidade kooperativa (ezemplu)", "Dezenvolvimentu empreendedorizmu komunitáriu (ezemplu)"]
+    },
+    {
+      "slug": "teknolojia-informasaun",
+      "name": "Teknolojia Informasaun",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba programa estudu Teknolojia Informasaun (arkivu 2017). Introdús fundamentu komputasaun, rede, sistema informasaun no literasia dijitál.",
+      "focusAreas": ["Lójika programasaun no sistema informasaun (ezemplu)", "Rede komputadór no seguransa bázika (ezemplu)", "Aplikasaun teknolojia iha edukasaun (ezemplu)"]
+    },
+    {
+      "slug": "enfermagem",
+      "name": "Enfermagem",
+      "faculty": "health",
+      "degree": "D3 / S1",
+      "overview": "Ezemplu pájina ba programa estudu Enfermagem iha área siénsia saúde (arkivu 2017 hatudu D3/S1). Foka ba kuidadu saúde bázika, étika klínika no saúde komunidade.",
+      "focusAreas": ["Anatomia, fiziolojia no kuidadu enfermagem bázika (ezemplu)", "Prátika laboratóriu klíniku no seguransa pasiente (ezemplu)", "Saúde públika no servisu ba komunidade (ezemplu)"]
+    }
+  ]
 }
