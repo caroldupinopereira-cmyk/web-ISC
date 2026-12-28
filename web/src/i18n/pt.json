@@ -100,6 +100,113 @@
     "listLimit": "São apresentadas até 50 das publicações mais recentes."
   },
   "activitiesLabel": "Atividades estudantis",
+  "activitiesPage": {
+    "countPrefix": "A mostrar",
+    "countSuffix": "atividades",
+    "filterAll": "Todas",
+    "filterSeminar": "Seminários e Académico",
+    "filterStudent": "Estudantil",
+    "filterCeremony": "Cerimónias",
+    "filterCommunity": "Serviço Comunitário",
+    "emptyFilter": "Ainda não existem atividades nesta categoria.",
+    "categoriesTitle": "Categorias de Atividades",
+    "unitsTitle": "Núcleos Estudantis",
+    "units": [
+      { "name": "Comunidade de Investigação e Debate", "tag": "Académico" },
+      { "name": "Clube de Robótica e Redes de TI", "tag": "Tecnologia" },
+      { "name": "Coro Cristal", "tag": "Arte e Cultura" },
+      { "name": "Voluntários de Saúde Comunitária", "tag": "Social" }
+    ],
+    "submitBoxTitle": "Propor Agenda do Campus",
+    "submitBoxDesc": "Associações estudantis e parceiros podem propor eventos ou colaboração (in the development).",
+    "submitBoxCta": "Contactar Assuntos Estudantis",
+    "stitchItems": [
+      {
+        "slug": "seminariu-nasional-inovasaun-kurrikulu",
+        "title": "Seminário Nacional sobre Inovação Curricular Digital",
+        "summary": "Exemplo de painel de debate entre educadores e especialistas em tecnologia (exemplo de protótipo).",
+        "category": "seminar",
+        "dateText": "12 Jan 2027",
+        "metaLine": "09:00 – 12:30 WITL · Auditório Principal ISC (Exemplo)",
+        "organizer": "Aberto ao Público",
+        "imageSrc": "/images/stitch/activity-1.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a página de atividades do campus, não é um convite oficial do ISC.",
+          "Horário, local e inscrição oficial: in the development."
+        ]
+      },
+      {
+        "slug": "semana-kreatividade-expo-empreendedorizmu",
+        "title": "Semana de Criatividade e Expo de Empreendedorismo Jovem",
+        "summary": "Exemplo de mostra de inovação estudantil e debate académico intercursos (exemplo de protótipo).",
+        "category": "student",
+        "dateText": "04 Fev 2027",
+        "metaLine": "08:30 – 16:00 WITL · Campo Central (Exemplo)",
+        "organizer": "Associação de Estudantes (Exemplo)",
+        "imageSrc": "/images/stitch/activity-2.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de atividades estudantis.",
+          "Horário e programa oficial: in the development."
+        ]
+      },
+      {
+        "slug": "sesaun-nakloke-simu-estudante-foun",
+        "title": "Sessão Solene de Abertura e Receção aos Novos Estudantes",
+        "summary": "Exemplo de cerimónia de acolhimento e apresentação das direções de faculdade (exemplo de protótipo).",
+        "category": "ceremony",
+        "dateText": "18 Fev 2027",
+        "metaLine": "08:00 – 11:30 WITL · Salão Multiusos ISC (Exemplo)",
+        "organizer": "Novos Estudantes (Exemplo)",
+        "imageSrc": "/images/stitch/activity-3.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de cerimónias.",
+          "Data e agenda oficial: in the development."
+        ]
+      },
+      {
+        "slug": "ofisina-seguransa-siber-rede-kampus",
+        "title": "Oficina de Cibersegurança e Redes de Campus",
+        "summary": "Exemplo de formação técnica sobre redes e segurança de sistemas (exemplo de protótipo).",
+        "category": "seminar",
+        "dateText": "26 Fev 2027",
+        "metaLine": "13:30 – 16:30 WITL · Lab. Redes de TI (Exemplo)",
+        "organizer": "Limite 40 lugares (Exemplo)",
+        "imageSrc": "/images/stitch/activity-4.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de seminários.",
+          "Detalhes e formadores oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "klinika-hakerek-artigu-sientifiku",
+        "title": "Clínica de Redação de Artigos Científicos e Monografias",
+        "summary": "Exemplo de apoio em metodologia de investigação e gestão bibliográfica (exemplo de protótipo).",
+        "category": "seminar",
+        "dateText": "08 Mar 2027",
+        "metaLine": "10:00 – 13:00 WITL · Biblioteca Central (Exemplo)",
+        "organizer": "Estudantes Finalistas (Exemplo)",
+        "imageSrc": "/images/stitch/activity-5.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de seminários.",
+          "Horário e inscrição oficial: in the development."
+        ]
+      },
+      {
+        "slug": "asaun-sosial-servisu-saude-komunidade",
+        "title": "Ação Social e Serviços de Saúde Comunitária",
+        "summary": "Exemplo de programa de extensão comunitária por docentes e estudantes de saúde (exemplo de protótipo).",
+        "category": "community",
+        "dateText": "19 Mar 2027",
+        "metaLine": "07:30 – 13:00 WITL · Centro Comunitário Balide (Exemplo)",
+        "organizer": "LPPM e Fac. de Saúde (Exemplo)",
+        "imageSrc": "/images/stitch/activity-1.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de serviço comunitário.",
+          "Local e data oficial: in the development."
+        ]
+      }
+    ]
+  },
   "activities": {
     "heading": "Atividades das associações de estudantes",
     "intro": "Exemplos de atividades estudantis para demonstrar o protótipo.",
@@ -134,6 +241,104 @@
     ]
   },
   "announcementsLabel": "Avisos",
+  "announcementsPage": {
+    "countPrefix": "A mostrar",
+    "countSuffix": "avisos",
+    "filterAll": "Todos os avisos",
+    "filterAcademic": "Académico",
+    "filterScholarship": "Bolsas",
+    "filterAdmission": "Admissão",
+    "filterCalendar": "Calendário",
+    "emptyFilter": "Ainda não existem avisos nesta categoria.",
+    "featuredTag": "Importante",
+    "categoriesTitle": "Categorias de Avisos",
+    "deadlinesTitle": "Prazos Académicos Próximos",
+    "archiveTitle": "Arquivo de Circulares",
+    "deadlines": [
+      { "date": "12 JAN 2027", "title": "Abertura de Admissões Fase I (Exemplo)" },
+      { "date": "19 JAN 2027", "title": "Data Limite de Inscrição (Exemplo)" },
+      { "date": "30 JAN 2027", "title": "Fecho de Candidaturas a Bolsas (Exemplo)" }
+    ],
+    "archiveRows": [
+      { "label": "Semestre Ímpar 2026/2027", "value": "in the development" },
+      { "label": "Semestre Par 2025/2026", "value": "in the development" },
+      { "label": "Calendário Académico 2026", "value": "in the development" }
+    ],
+    "stitchItems": [
+      {
+        "slug": "bolsa-meritu-akademiku-2026-2027",
+        "title": "Abertura de Bolsas de Mérito Académico Semestre Ímpar 2026/2027",
+        "summary": "Exemplo de aviso sobre oportunidades de bolsas para candidatos e estudantes ativos (exemplo de protótipo).",
+        "category": "scholarship",
+        "refCode": "No. 048/ISC-REK/XII/2026 (Exemplo)",
+        "dateText": "22 Dez 2026",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para o quadro de avisos, não é uma circular oficial do ISC.",
+          "Critérios, datas e documentos oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "orariu-priense-krs-estudante-ativu",
+        "title": "Calendário de Inscrição em Disciplinas e Orientação Académica",
+        "summary": "Exemplo de aviso sobre o processo de inscrição e acompanhamento docente (exemplo de protótipo).",
+        "category": "academic",
+        "refCode": "No. 045/BAAK/XII/2026 (Exemplo)",
+        "dateText": "18 Dez 2026",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria académica.",
+          "Horários e instruções oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "rezultadu-selesaun-estudante-foun-etapa-dahuluk",
+        "title": "Resultados da Seleção de Novos Estudantes — Fase Inicial",
+        "summary": "Exemplo de aviso para candidatos selecionados realizarem matrícula e verificação documental (exemplo de protótipo).",
+        "category": "admission",
+        "refCode": "No. 041/PMB/XII/2026 (Exemplo)",
+        "dateText": "10 Dez 2026",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de admissão.",
+          "Lista nominal e prazos oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "ajustamentu-oras-servisu-administrasaun-tinan-ikus",
+        "title": "Ajuste do Horário dos Serviços Administrativos e Biblioteca",
+        "summary": "Exemplo de aviso sobre o horário de atendimento no período festivo (exemplo de protótipo).",
+        "category": "calendar",
+        "refCode": "No. 039/UMUM/XII/2026 (Exemplo)",
+        "dateText": "04 Dez 2026",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de calendário.",
+          "Horário oficial: in the development."
+        ]
+      },
+      {
+        "slug": "rejistu-yudisium-verifikasaun-nota-finál",
+        "title": "Inscrição para Cerimónia de Conclusão e Verificação de Notas",
+        "summary": "Exemplo de aviso para estudantes finalistas entregarem declarações académicas (exemplo de protótipo).",
+        "category": "academic",
+        "refCode": "No. 036/BAAK/XI/2026 (Exemplo)",
+        "dateText": "28 Nov 2026",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria académica.",
+          "Requisitos oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "gias-submisaun-proposta-hibah-peskiza-2026",
+        "title": "Normas para Submissão de Projetos de Investigação Estudantil 2026",
+        "summary": "Exemplo de aviso de convite a grupos de estudantes para apresentarem propostas de investigação (exemplo de protótipo).",
+        "category": "academic",
+        "refCode": "No. 032/LPPM/XI/2026 (Exemplo)",
+        "dateText": "19 Nov 2026",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria académica.",
+          "Formulários e prazos oficiais: in the development."
+        ]
+      }
+    ]
+  },
   "announcements": {
     "heading": "Avisos do campus",
     "intro": "Exemplos de avisos para demonstrar o protótipo.",
@@ -180,7 +385,86 @@
     "filterResearch": "Investigação e Inovação",
     "filterCampus": "Campus",
     "filterCooperation": "Cooperação",
-    "emptyFilter": "Ainda não existem notícias nesta categoria."
+    "emptyFilter": "Ainda não existem notícias nesta categoria.",
+    "stitchItems": [
+      {
+        "slug": "inaugurasaun-biblioteka-dijital-2026",
+        "title": "Inauguração da Biblioteca Digital e Centro de Investigação Integrado ISC 2026",
+        "summary": "O Instituto Superior Cristal apresenta as instalações de biblioteca digital e investigação (exemplo de protótipo).",
+        "category": "campus",
+        "dateText": "24 de dezembro de 2026",
+        "imageSrc": "/images/stitch/news-1.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a página de notícias do campus, não é um comunicado oficial do ISC.",
+          "Instalações, capacidade e dados oficiais: in the development. A informação oficial aguarda confirmação pelo ISC."
+        ]
+      },
+      {
+        "slug": "ekipa-ti-isc-inovasaun-rede-kampus",
+        "title": "Equipa de Estudantes de TI do ISC Vence Prémio de Inovação em Redes",
+        "summary": "Exemplo de notícia de mérito estudantil na área das tecnologias de informação (exemplo de protótipo).",
+        "category": "achievement",
+        "dateText": "19 de dezembro de 2026",
+        "imageSrc": "/images/stitch/news-2.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para ilustrar a categoria de mérito estudantil.",
+          "Nomes da equipa, competição e dados oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "simpoziu-nasionál-kurrikulu-dijital",
+        "title": "Simpósio Nacional Debate Transformação do Currículo Digital",
+        "summary": "Académicos e profissionais de educação reúnem-se para discutir padrões de ensino (exemplo de protótipo).",
+        "category": "research",
+        "dateText": "14 de dezembro de 2026",
+        "imageSrc": "/images/stitch/news-3.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de investigação e inovação.",
+          "Oradores, resultados e documentos oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "fakuldade-ekonomia-kooperasaun-estajiu",
+        "title": "Faculdade de Economia Estabelece Parceria de Estágios com 18 Empresas",
+        "summary": "Programa de estágios estruturados para ampliar oportunidades práticas aos estudantes (exemplo de protótipo).",
+        "category": "cooperation",
+        "dateText": "09 de dezembro de 2026",
+        "imageSrc": "/images/stitch/news-4.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de cooperação.",
+          "Lista de empresas e acordos oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "graduasaun-xxiv-lisensiatura-mestradu",
+        "title": "Cerimónia XXIV Forma 640 Licenciados e Mestres",
+        "summary": "Cerimónia académica de graduação e compromisso de serviço à comunidade (exemplo de protótipo).",
+        "category": "campus",
+        "dateText": "02 de dezembro de 2026",
+        "imageSrc": "/images/stitch/news-5.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de notícias do campus.",
+          "Número de graduados e dados oficiais: in the development."
+        ]
+      },
+      {
+        "slug": "sentru-estudu-sdm-peskiza-lideransa",
+        "title": "Centro de Estudos Lança Investigação sobre Liderança no Setor Público",
+        "summary": "Estudo sobre necessidades de gestão para educadores e administradores (exemplo de protótipo).",
+        "category": "research",
+        "dateText": "27 de novembro de 2026",
+        "imageSrc": "/images/stitch/news-6.jpg",
+        "body": [
+          "Este conteúdo é um exemplo de protótipo para a categoria de investigação e inovação.",
+          "Relatório e dados oficiais: in the development."
+        ]
+      }
+    ],
+    "stitchAgenda": [
+      { "slug": "contoh-diskusi-mahasiswa", "dateText": "12 de janeiro de 2027 · 09:00", "title": "Orientação Académica de Novos Estudantes (Exemplo)" },
+      { "slug": "contoh-kegiatan-komunitas", "dateText": "22 de janeiro de 2027 · 13:30", "title": "Oficina de Redação Científica (Exemplo)" },
+      { "slug": "contoh-diskusi-mahasiswa", "dateText": "04 de fevereiro de 2027 · 08:30", "title": "Semana de Criatividade e Inovação (Exemplo)" }
+    ]
   },
   "news": {
     "heading": "Notícias do campus",

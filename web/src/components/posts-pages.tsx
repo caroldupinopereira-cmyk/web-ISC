@@ -6,6 +6,8 @@ import { dictionaries, isLocale, locales, type Locale } from "@/i18n/config";
 import { getNewsDemoImage } from "@/lib/demo-images";
 import { getPosts } from "@/lib/posts";
 import type { Collection } from "@/lib/posts-api";
+import { ActivitiesBrowser, type ActivityCardItem, type ActivityCategory } from "./activities-browser";
+import { AnnouncementsBrowser, type AnnouncementCardItem, type AnnouncementCategory } from "./announcements-browser";
 import { NewsBrowser, type NewsCardItem, type NewsCategory } from "./news-browser";
 import { SiteFrame } from "./site-frame";
 import { StitchPublicFrame } from "./stitch-public-frame";
@@ -52,11 +54,17 @@ async function NewsListStitch({ locale }: { locale: Locale }) {
     getPosts(locale, "news"),
     getPosts(locale, "activities"),
   ]);
-  const popular = result.posts.slice(0, 3);
-  const agenda = activitiesResult.posts.slice(0, 3);
-  const noticeText = result.source === "error" ? state.error : result.source === "supabase" ? state.databaseNotice : state.demoNotice;
+  const stitchCards: NewsCardItem[] = pageText.stitchItems.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    summary: item.summary,
+    dateText: item.dateText,
+    imageSrc: item.imageSrc,
+    imageAlt: dict.images.diliAlt,
+    category: item.category as NewsCategory,
+  }));
 
-  const cards: NewsCardItem[] = result.posts.map((post) => {
+  const dbCards: NewsCardItem[] = result.posts.map((post) => {
     const img = getNewsDemoImage(locale, post.slug);
     return {
       slug: post.slug,
@@ -69,6 +77,21 @@ async function NewsListStitch({ locale }: { locale: Locale }) {
     };
   });
 
+  const dbSlugs = new Set(dbCards.map((c) => c.slug));
+  const cards: NewsCardItem[] = [
+    ...dbCards,
+    ...stitchCards.filter((c) => !dbSlugs.has(c.slug)),
+  ];
+  const popular = cards.slice(0, 3);
+  const agenda = activitiesResult.posts.length >= 3
+    ? activitiesResult.posts.slice(0, 3).map((item) => ({
+        slug: item.slug,
+        dateText: formatPostDate(locale, item.publishedAt, dict.activities.datePlaceholder),
+        title: item.title,
+      }))
+    : pageText.stitchAgenda;
+  const noticeText = result.source === "error" ? state.error : result.source === "supabase" ? state.databaseNotice : state.demoNotice;
+
   const sidebar = (
     <>
       <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg">
@@ -80,7 +103,7 @@ async function NewsListStitch({ locale }: { locale: Locale }) {
           {popular.map((item, idx) => (
             <li key={item.slug} className="py-gutter-sm first:pt-0 last:pb-0">
               <p className="font-label text-label-sm text-light-primary tabular-nums">
-                {String(idx + 1).padStart(2, "0")} · {formatPostDate(locale, item.publishedAt, text.datePlaceholder)}
+                {String(idx + 1).padStart(2, "0")} · {item.dateText}
               </p>
               <Link href={`/${locale}/berita/${item.slug}`} className="mt-1 block font-body text-body-md font-medium text-light-on-surface hover:text-light-primary hover:underline">
                 {item.title}
@@ -96,10 +119,10 @@ async function NewsListStitch({ locale }: { locale: Locale }) {
           {pageText.agendaTitle}
         </h2>
         <ul className="mt-gutter-md divide-y divide-light-outline-variant">
-          {agenda.map((item) => (
-            <li key={item.slug} className="py-gutter-sm first:pt-0 last:pb-0">
+          {agenda.map((item, idx) => (
+            <li key={`${item.slug}-${idx}`} className="py-gutter-sm first:pt-0 last:pb-0">
               <p className="font-label text-label-sm text-light-primary">
-                {formatPostDate(locale, item.publishedAt, dict.activities.datePlaceholder)}
+                {item.dateText}
               </p>
               <Link href={`/${locale}/kegiatan/${item.slug}`} className="mt-1 block font-body text-body-md font-medium text-light-on-surface hover:text-light-primary hover:underline">
                 {item.title}
@@ -182,46 +205,190 @@ async function NewsListStitch({ locale }: { locale: Locale }) {
   );
 }
 
+function inferAnnouncementCategory(slug: string, title: string): AnnouncementCategory {
+  const source = `${slug} ${title}`.toLowerCase();
+  if (/(bolsa|beasiswa)/.test(source)) return "scholarship";
+  if (/(admisaun|admiss|pendaftaran|inscrisaun|seleksi|selesaun)/.test(source)) return "admission";
+  if (/(kalend|oráriu|horári|feriadu)/.test(source)) return "calendar";
+  return "academic";
+}
+
+async function AnnouncementsListStitch({ locale }: { locale: Locale }) {
+  const dict = dictionaries[locale];
+  const text = dict.announcements;
+  const pageText = dict.announcementsPage;
+  const state = dict.dataSource;
+  const result = await getPosts(locale, "announcements");
+  const noticeText = result.source === "error" ? state.error : result.source === "supabase" ? state.databaseNotice : state.demoNotice;
+
+  const dbItems: AnnouncementCardItem[] = result.posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    summary: post.summary,
+    dateText: formatPostDate(locale, post.publishedAt, text.datePlaceholder),
+    refCode: text.demoLabel,
+    category: inferAnnouncementCategory(post.slug, post.title),
+  }));
+  const stitchItems: AnnouncementCardItem[] = pageText.stitchItems.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    summary: item.summary,
+    dateText: item.dateText,
+    refCode: item.refCode,
+    category: item.category as AnnouncementCategory,
+  }));
+  const dbSlugs = new Set(dbItems.map((c) => c.slug));
+  const items = [...dbItems, ...stitchItems.filter((c) => !dbSlugs.has(c.slug))];
+
+  return (
+    <StitchPublicFrame locale={locale} active="announcements" sectionPath="/pengumuman">
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <section className="bg-primary-deep text-light-on-primary py-gutter-xl border-b-2 border-accent-gold/40">
+          <div className="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-sm">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs text-light-secondary-container">
+              <Link href={`/${locale}`} className="font-body text-body-sm hover:text-accent-gold">
+                {dict.home}
+              </Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <span className="font-body text-body-sm text-accent-gold">{dict.announcementsLabel}</span>
+            </nav>
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
+              {text.heading}
+            </h1>
+            <p className="font-body text-body-lg text-light-secondary-container max-w-prose text-pretty">
+              {result.source === "demo" ? text.intro : state.listIntro}
+            </p>
+          </div>
+        </section>
+
+        <AnnouncementsBrowser
+          locale={locale}
+          items={items}
+          noticeText={noticeText}
+          isError={result.source === "error"}
+          emptyText={state.empty}
+          deadlines={pageText.deadlines}
+          archiveRows={pageText.archiveRows}
+          labels={{
+            countPrefix: pageText.countPrefix,
+            countSuffix: pageText.countSuffix,
+            filterAll: pageText.filterAll,
+            filterAcademic: pageText.filterAcademic,
+            filterScholarship: pageText.filterScholarship,
+            filterAdmission: pageText.filterAdmission,
+            filterCalendar: pageText.filterCalendar,
+            emptyFilter: pageText.emptyFilter,
+            featuredTag: pageText.featuredTag,
+            readMore: text.readMore,
+            categoriesTitle: pageText.categoriesTitle,
+            deadlinesTitle: pageText.deadlinesTitle,
+            archiveTitle: pageText.archiveTitle,
+          }}
+        />
+      </main>
+    </StitchPublicFrame>
+  );
+}
+
+function inferActivityCategory(slug: string, title: string): ActivityCategory {
+  const source = `${slug} ${title}`.toLowerCase();
+  if (/(semin|ofisina|klínika|clínica|diskusaun|debate)/.test(source)) return "seminar";
+  if (/(serim|cerim|simu|abertura)/.test(source)) return "ceremony";
+  if (/(komunid|sosial|social|saúde)/.test(source)) return "community";
+  return "student";
+}
+
+async function ActivitiesListStitch({ locale }: { locale: Locale }) {
+  const dict = dictionaries[locale];
+  const text = dict.activities;
+  const pageText = dict.activitiesPage;
+  const state = dict.dataSource;
+  const result = await getPosts(locale, "activities");
+  const noticeText = result.source === "error" ? state.error : result.source === "supabase" ? state.databaseNotice : state.demoNotice;
+
+  const dbItems: ActivityCardItem[] = result.posts.map((post, idx) => ({
+    slug: post.slug,
+    title: post.title,
+    summary: post.summary,
+    dateText: formatPostDate(locale, post.publishedAt, text.datePlaceholder),
+    metaLine: `${text.locationLabel}: ${text.datePlaceholder}`,
+    organizer: text.demoLabel,
+    imageSrc: `/images/stitch/activity-${(idx % 5) + 1}.jpg`,
+    imageAlt: dict.images.diliAlt,
+    category: inferActivityCategory(post.slug, post.title),
+  }));
+  const stitchItems: ActivityCardItem[] = pageText.stitchItems.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    summary: item.summary,
+    dateText: item.dateText,
+    metaLine: item.metaLine,
+    organizer: item.organizer,
+    imageSrc: item.imageSrc,
+    imageAlt: dict.images.diliAlt,
+    category: item.category as ActivityCategory,
+  }));
+  const dbSlugs = new Set(dbItems.map((c) => c.slug));
+  const items = [...dbItems, ...stitchItems.filter((c) => !dbSlugs.has(c.slug))];
+
+  return (
+    <StitchPublicFrame locale={locale} active="activities" sectionPath="/kegiatan">
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <section className="bg-primary-deep text-light-on-primary py-gutter-xl border-b-2 border-accent-gold/40">
+          <div className="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-sm">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs text-light-secondary-container">
+              <Link href={`/${locale}`} className="font-body text-body-sm hover:text-accent-gold">
+                {dict.home}
+              </Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <span className="font-body text-body-sm text-accent-gold">{dict.activitiesLabel}</span>
+            </nav>
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
+              {text.heading}
+            </h1>
+            <p className="font-body text-body-lg text-light-secondary-container max-w-prose text-pretty">
+              {result.source === "demo" ? text.intro : state.listIntro}
+            </p>
+          </div>
+        </section>
+
+        <ActivitiesBrowser
+          locale={locale}
+          items={items}
+          noticeText={noticeText}
+          isError={result.source === "error"}
+          emptyText={state.empty}
+          units={pageText.units}
+          labels={{
+            countPrefix: pageText.countPrefix,
+            countSuffix: pageText.countSuffix,
+            filterAll: pageText.filterAll,
+            filterSeminar: pageText.filterSeminar,
+            filterStudent: pageText.filterStudent,
+            filterCeremony: pageText.filterCeremony,
+            filterCommunity: pageText.filterCommunity,
+            emptyFilter: pageText.emptyFilter,
+            readMore: text.readMore,
+            categoriesTitle: pageText.categoriesTitle,
+            unitsTitle: pageText.unitsTitle,
+            submitBoxTitle: pageText.submitBoxTitle,
+            submitBoxDesc: pageText.submitBoxDesc,
+            submitBoxCta: pageText.submitBoxCta,
+          }}
+        />
+      </main>
+    </StitchPublicFrame>
+  );
+}
+
 async function List({ locale, collection }: { locale: Locale; collection: Collection }) {
   if (collection === "news") {
     return <NewsListStitch locale={locale} />;
   }
-  const text = dictionaries[locale][collection];
-  const state = dictionaries[locale].dataSource;
-  const result = await getPosts(locale, collection);
-  return (
-    <SiteFrame locale={locale} section={paths[collection]}>
-      <header className={`content-card ${accentBorders[collection]}`}>
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#1b4f72]">
-          {dictionaries[locale].homeContent.eyebrow}
-        </p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">{text.heading}</h1>
-        <p className="mt-2 leading-7 text-slate-600">{result.source === "demo" ? text.intro : state.listIntro}</p>
-      </header>
-      <Notice locale={locale} source={result.source} />
-      {result.source !== "error" && result.posts.length === 0 && <p className="content-card mt-6">{state.empty}</p>}
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {result.posts.map((post) => (
-          <article key={post.slug} className={`content-card flex flex-col items-start ${accentBorders[collection]}`}>
-            <div className="flex flex-1 flex-col items-start">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-950">{text.demoLabel}</span>
-                <span className="text-slate-500">
-                  {formatPostDate(locale, post.publishedAt, text.datePlaceholder)}
-                </span>
-              </div>
-              <h2 className="mt-4 text-xl font-bold leading-snug text-slate-900">{post.title}</h2>
-              <p className="mt-3 flex-1 leading-7 text-slate-600">{post.summary}</p>
-              <Link className="inline-link mt-5 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/${paths[collection]}/${post.slug}`}>
-                {text.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
-              </Link>
-            </div>
-          </article>
-        ))}
-      </div>
-      {result.source === "supabase" && result.posts.length > 0 && <p className="mt-6 text-sm text-slate-600">{state.listLimit}</p>}
-    </SiteFrame>
-  );
+  if (collection === "announcements") {
+    return <AnnouncementsListStitch locale={locale} />;
+  }
+  return <ActivitiesListStitch locale={locale} />;
 }
 
 async function NewsDetailStitch({ locale, slug }: { locale: Locale; slug: string }) {
@@ -241,10 +408,20 @@ async function NewsDetailStitch({ locale, slug }: { locale: Locale; slug: string
       </StitchPublicFrame>
     );
   }
-  const post = result.posts[0];
-  if (!post) notFound();
-  const date = formatPostDate(locale, post.publishedAt, text.datePlaceholder);
-  const detailImage = getNewsDemoImage(locale, post.slug);
+  const dbPost = result.posts[0];
+  const stitchMatch = dict.newsPage.stitchItems.find((item) => item.slug === slug);
+  if (!dbPost && !stitchMatch) notFound();
+  const post = dbPost ?? {
+    slug: stitchMatch!.slug,
+    title: stitchMatch!.title,
+    summary: stitchMatch!.summary,
+    body: stitchMatch!.body,
+    publishedAt: null,
+  };
+  const date = dbPost ? formatPostDate(locale, dbPost.publishedAt, text.datePlaceholder) : stitchMatch!.dateText;
+  const detailImage = stitchMatch
+    ? { src: stitchMatch.imageSrc, alt: dict.images.diliAlt }
+    : getNewsDemoImage(locale, post.slug);
 
   return (
     <StitchPublicFrame locale={locale} active="news" sectionPath={`/berita/${post.slug}`}>
@@ -312,64 +489,203 @@ async function NewsDetailStitch({ locale, slug }: { locale: Locale; slug: string
   );
 }
 
+async function AnnouncementsDetailStitch({ locale, slug }: { locale: Locale; slug: string }) {
+  const dict = dictionaries[locale];
+  const text = dict.announcements;
+  const result = await getPosts(locale, "announcements", slug);
+  if (result.source === "error") {
+    return (
+      <StitchPublicFrame locale={locale} active="announcements" sectionPath={`/pengumuman/${slug}`}>
+        <main id="main-content" tabIndex={-1} className="flex-1 py-gutter-xl">
+          <div className="max-w-4xl mx-auto px-page-margin">
+            <h1 className="font-headline text-headline-md text-light-on-surface">{text.heading}</h1>
+            <Notice locale={locale} source="error" />
+            <Link className="inline-link mt-5 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/pengumuman`}>{text.back}</Link>
+          </div>
+        </main>
+      </StitchPublicFrame>
+    );
+  }
+  const dbPost = result.posts[0];
+  const stitchMatch = dict.announcementsPage.stitchItems.find((item) => item.slug === slug);
+  if (!dbPost && !stitchMatch) notFound();
+  const post = dbPost ?? {
+    slug: stitchMatch!.slug,
+    title: stitchMatch!.title,
+    summary: stitchMatch!.summary,
+    body: stitchMatch!.body,
+    publishedAt: null,
+  };
+  const date = dbPost ? formatPostDate(locale, dbPost.publishedAt, text.datePlaceholder) : stitchMatch!.dateText;
+
+  return (
+    <StitchPublicFrame locale={locale} active="announcements" sectionPath={`/pengumuman/${post.slug}`}>
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <section className="bg-primary-deep text-light-on-primary py-gutter-xl border-b-2 border-accent-gold/40">
+          <div className="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-sm">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-gutter-xs text-light-secondary-container">
+              <Link href={`/${locale}`} className="font-body text-body-sm hover:text-accent-gold">{dict.home}</Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <Link href={`/${locale}/pengumuman`} className="font-body text-body-sm hover:text-accent-gold">{dict.announcementsLabel}</Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <span className="font-body text-body-sm text-accent-gold truncate max-w-xs sm:max-w-md">{post.title}</span>
+            </nav>
+            <div className="flex flex-wrap items-center gap-3 text-xs pt-2">
+              <span className="rounded-sm bg-accent-gold px-2.5 py-0.5 font-label text-label-sm uppercase text-primary-deep">
+                {stitchMatch ? stitchMatch.refCode : text.demoLabel}
+              </span>
+              <span className="font-body text-body-sm text-light-secondary-container">
+                {text.dateLabel}: {post.publishedAt ? <time dateTime={post.publishedAt}>{date}</time> : date}
+              </span>
+            </div>
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-primary">
+              {post.title}
+            </h1>
+          </div>
+        </section>
+
+        <section className="py-gutter-xl bg-light-surface">
+          <div className="max-w-4xl mx-auto px-page-margin">
+            <Link className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline mb-gutter-lg" href={`/${locale}/pengumuman`}>
+              <span className="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              {text.back}
+            </Link>
+            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+              <Notice locale={locale} source={result.source} />
+              <p className="mt-gutter-lg border-b border-light-outline-variant pb-gutter-lg font-title text-title-lg text-light-on-surface">
+                {post.summary}
+              </p>
+              <div className="mt-gutter-lg space-y-gutter-md font-body text-body-lg text-light-on-surface-variant leading-relaxed">
+                {post.body.map((paragraph, index) => (
+                  <p key={index} className="whitespace-pre-wrap">{paragraph}</p>
+                ))}
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </StitchPublicFrame>
+  );
+}
+
+async function ActivitiesDetailStitch({ locale, slug }: { locale: Locale; slug: string }) {
+  const dict = dictionaries[locale];
+  const text = dict.activities;
+  const result = await getPosts(locale, "activities", slug);
+  if (result.source === "error") {
+    return (
+      <StitchPublicFrame locale={locale} active="activities" sectionPath={`/kegiatan/${slug}`}>
+        <main id="main-content" tabIndex={-1} className="flex-1 py-gutter-xl">
+          <div className="max-w-4xl mx-auto px-page-margin">
+            <h1 className="font-headline text-headline-md text-light-on-surface">{text.heading}</h1>
+            <Notice locale={locale} source="error" />
+            <Link className="inline-link mt-5 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/kegiatan`}>{text.back}</Link>
+          </div>
+        </main>
+      </StitchPublicFrame>
+    );
+  }
+  const dbPost = result.posts[0];
+  const stitchMatch = dict.activitiesPage.stitchItems.find((item) => item.slug === slug);
+  if (!dbPost && !stitchMatch) notFound();
+  const post = dbPost ?? {
+    slug: stitchMatch!.slug,
+    title: stitchMatch!.title,
+    summary: stitchMatch!.summary,
+    body: stitchMatch!.body,
+    publishedAt: null,
+  };
+  const date = dbPost ? formatPostDate(locale, dbPost.publishedAt, text.datePlaceholder) : stitchMatch!.dateText;
+  const imageSrc = stitchMatch?.imageSrc ?? "/images/stitch/activity-1.jpg";
+
+  return (
+    <StitchPublicFrame locale={locale} active="activities" sectionPath={`/kegiatan/${post.slug}`}>
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <section className="bg-primary-deep text-light-on-primary py-gutter-xl border-b-2 border-accent-gold/40">
+          <div className="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-sm">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-gutter-xs text-light-secondary-container">
+              <Link href={`/${locale}`} className="font-body text-body-sm hover:text-accent-gold">{dict.home}</Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <Link href={`/${locale}/kegiatan`} className="font-body text-body-sm hover:text-accent-gold">{dict.activitiesLabel}</Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <span className="font-body text-body-sm text-accent-gold truncate max-w-xs sm:max-w-md">{post.title}</span>
+            </nav>
+            <div className="flex flex-wrap items-center gap-3 text-xs pt-2">
+              <span className="rounded-sm bg-accent-gold px-2.5 py-0.5 font-label text-label-sm uppercase text-primary-deep">
+                {text.demoLabel}
+              </span>
+              <span className="font-body text-body-sm text-light-secondary-container">
+                {text.dateLabel}: {post.publishedAt ? <time dateTime={post.publishedAt}>{date}</time> : date}
+              </span>
+            </div>
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-primary">
+              {post.title}
+            </h1>
+          </div>
+        </section>
+
+        <section className="py-gutter-xl bg-light-surface">
+          <div className="max-w-4xl mx-auto px-page-margin">
+            <Link className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline mb-gutter-lg" href={`/${locale}/kegiatan`}>
+              <span className="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              {text.back}
+            </Link>
+            <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+              <figure className="border-b border-light-outline-variant bg-light-surface-container-low">
+                <Image
+                  src={imageSrc}
+                  alt={dict.images.diliAlt}
+                  width={960}
+                  height={540}
+                  priority
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="aspect-video w-full object-cover"
+                />
+                <figcaption className="px-gutter-lg py-gutter-xs font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low">
+                  {dict.images.demoCaption}
+                </figcaption>
+              </figure>
+              <div className="p-gutter-lg sm:p-gutter-xl">
+                <Notice locale={locale} source={result.source} />
+                <dl className="mt-gutter-lg grid gap-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md sm:grid-cols-3">
+                  <div>
+                    <dt className="font-label text-label-sm uppercase text-light-primary">{text.eventDateLabel}</dt>
+                    <dd className="mt-1 font-body text-body-md text-light-on-surface">{date}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-label text-label-sm uppercase text-light-primary">{text.locationLabel}</dt>
+                    <dd className="mt-1 font-body text-body-md text-light-on-surface">{stitchMatch ? stitchMatch.metaLine : text.datePlaceholder}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-label text-label-sm uppercase text-light-primary">{text.organizerLabel}</dt>
+                    <dd className="mt-1 font-body text-body-md text-light-on-surface">{stitchMatch ? stitchMatch.organizer : text.datePlaceholder}</dd>
+                  </div>
+                </dl>
+                <p className="mt-gutter-lg border-b border-light-outline-variant pb-gutter-lg font-title text-title-lg text-light-on-surface">
+                  {post.summary}
+                </p>
+                <div className="mt-gutter-lg space-y-gutter-md font-body text-body-lg text-light-on-surface-variant leading-relaxed">
+                  {post.body.map((paragraph, index) => (
+                    <p key={index} className="whitespace-pre-wrap">{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </StitchPublicFrame>
+  );
+}
+
 async function Detail({ locale, collection, slug }: { locale: Locale; collection: Collection; slug: string }) {
   if (collection === "news") {
     return <NewsDetailStitch locale={locale} slug={slug} />;
   }
-  const text = dictionaries[locale][collection];
-  const result = await getPosts(locale, collection, slug);
-  if (result.source === "error") {
-    return (
-      <SiteFrame locale={locale} section={paths[collection]}>
-        <h1 className="text-3xl font-bold">{text.heading}</h1>
-        <Notice locale={locale} source="error" />
-        <Link className="inline-link mt-5 inline-flex min-h-11 items-center" href={`/${locale}/${paths[collection]}`}>{text.back}</Link>
-      </SiteFrame>
-    );
+  if (collection === "announcements") {
+    return <AnnouncementsDetailStitch locale={locale} slug={slug} />;
   }
-  const post = result.posts[0];
-  if (!post) notFound();
-  const translated = await Promise.all(locales.map(async (language) => {
-    const other = await getPosts(language, collection, slug);
-    return other.posts.length ? language : null;
-  }));
-  const date = formatPostDate(locale, post.publishedAt, text.datePlaceholder);
-  return (
-    <SiteFrame locale={locale} section={paths[collection]} detailSlug={post.slug}
-      detailLocales={translated.filter((language): language is Locale => language !== null)}>
-      <Link className="inline-link inline-flex min-h-11 items-center font-semibold" href={`/${locale}/${paths[collection]}`}>
-        <span aria-hidden="true">← </span>{text.back}
-      </Link>
-      <article className={`content-card mt-5 max-w-3xl overflow-hidden ${accentBorders[collection]}`}>
-        <div>
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-950">{text.demoLabel}</span>
-            <span className="text-slate-600">
-              {text.dateLabel}: {post.publishedAt ? <time dateTime={post.publishedAt}>{date}</time> : date}
-            </span>
-          </div>
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">{post.title}</h1>
-          <Notice locale={locale} source={result.source} />
-          {collection === "activities" && (
-            <dl className="mt-6 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
-              {[dictionaries[locale].activities.eventDateLabel, dictionaries[locale].activities.locationLabel, dictionaries[locale].activities.organizerLabel].map((label) => (
-                <div key={label}>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</dt>
-                  <dd className="mt-1 font-medium text-slate-900">{text.datePlaceholder}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <p className="mt-6 border-b border-slate-200 pb-6 text-lg font-medium leading-8 text-slate-800">{post.summary}</p>
-          <div className="mt-6 space-y-5 leading-8 text-slate-700">
-            {post.body.map((paragraph, index) => (
-              <p key={index} className="whitespace-pre-wrap">{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </article>
-    </SiteFrame>
-  );
+  return <ActivitiesDetailStitch locale={locale} slug={slug} />;
 }
 
 export async function PostsPage({ params, collection, detail = false }: ContentParams & { collection: Collection; detail?: boolean }) {

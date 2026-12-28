@@ -100,6 +100,113 @@
     "listLimit": "Hatudu to'o publikasaun 50 ne'ebé foun liu."
   },
   "activitiesLabel": "Atividade estudante",
+  "activitiesPage": {
+    "countPrefix": "Hatudu",
+    "countSuffix": "atividade",
+    "filterAll": "Hotu",
+    "filterSeminar": "Semináriu no Akadémiku",
+    "filterStudent": "Estudante",
+    "filterCeremony": "Serimónia",
+    "filterCommunity": "Servisu Komunidade",
+    "emptyFilter": "Seidauk iha atividade iha kategoria ida-ne'e.",
+    "categoriesTitle": "Kategoria Atividade",
+    "unitsTitle": "Unidade Atividade Estudante",
+    "units": [
+      { "name": "Komunidade Peskiza no Debate", "tag": "Akadémiku" },
+      { "name": "Klubu Robótika no Rede TI", "tag": "Teknolojia" },
+      { "name": "Koru Cristal", "tag": "Arte no Kultura" },
+      { "name": "Voluntáriu Saúde Komunidade", "tag": "Sosiál" }
+    ],
+    "submitBoxTitle": "Propoin Ajenda Kampús",
+    "submitBoxDesc": "Organizasaun estudante no parseiru bele propoin uza auditóriu ka kooperasaun eventu (in the development).",
+    "submitBoxCta": "Kontaktu Asuntus Estudante",
+    "stitchItems": [
+      {
+        "slug": "seminariu-nasional-inovasaun-kurrikulu",
+        "title": "Semináriu Nasionál Inovasaun Kurríkulu Dijitál",
+        "summary": "Ezemplu painél diskusaun entre edukadór no prátiku teknolojia (ezemplu protótipu).",
+        "category": "seminar",
+        "dateText": "12 Jan 2027",
+        "metaLine": "09:00 – 12:30 WITL · Auditóriu Prinsipál ISC (Ezemplu)",
+        "organizer": "Loke ba Públiku",
+        "imageSrc": "/images/stitch/activity-1.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba pájina atividade kampús, la'ós konvite ofisiál ISC.",
+          "Oráriu, fatin no rejistu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "semana-kreatividade-expo-empreendedorizmu",
+        "title": "Semana Kreatividade no Expo Empreendedorizmu Foin-Sa'e",
+        "summary": "Ezemplu espozisaun obra inovasaun estudante no debate sientífiku (ezemplu protótipu).",
+        "category": "student",
+        "dateText": "04 Fev 2027",
+        "metaLine": "08:30 – 16:00 WITL · Kampu Sentrál (Ezemplu)",
+        "organizer": "BEM no Inkubadór ISC (Ezemplu)",
+        "imageSrc": "/images/stitch/activity-2.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria atividade estudante.",
+          "Oráriu no programa ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "sesaun-nakloke-simu-estudante-foun",
+        "title": "Sesaun Nakloke no Simu Estudante Foun",
+        "summary": "Ezemplu serimónia simu estudante foun no koñese lideransa fakuldade (ezemplu protótipu).",
+        "category": "ceremony",
+        "dateText": "18 Fev 2027",
+        "metaLine": "08:00 – 11:30 WITL · Salaun Multiusu ISC (Ezemplu)",
+        "organizer": "Obrigatóriu Estudante Foun (Ezemplu)",
+        "imageSrc": "/images/stitch/activity-3.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria serimónia.",
+          "Data no ajenda ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "ofisina-seguransa-siber-rede-kampus",
+        "title": "Ofisina Seguransa Síber no Rede Kampús",
+        "summary": "Ezemplu treinamentu tékniku kona-ba rede no seguransa sistema (ezemplu protótipu).",
+        "category": "seminar",
+        "dateText": "26 Fev 2027",
+        "metaLine": "13:30 – 16:30 WITL · Lab Rede TI (Ezemplu)",
+        "organizer": "Kuota kadeira 40 (Ezemplu)",
+        "imageSrc": "/images/stitch/activity-4.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria semináriu.",
+          "Detallu no instrutór ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "klinika-hakerek-artigu-sientifiku",
+        "title": "Klínika Hakerek Artigu Sientífiku no Teze",
+        "summary": "Ezemplu akompañamentu metodolojia peskiza no jestaun referénsia (ezemplu protótipu).",
+        "category": "seminar",
+        "dateText": "08 Mar 2027",
+        "metaLine": "10:00 – 13:00 WITL · Biblioteka Sentrál (Ezemplu)",
+        "organizer": "Estudante Tinan Ikus (Ezemplu)",
+        "imageSrc": "/images/stitch/activity-5.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria semináriu.",
+          "Oráriu no rejistu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "asaun-sosial-servisu-saude-komunidade",
+        "title": "Asaun Sosiál no Servisu Saúde Komunidade",
+        "summary": "Ezemplu programa servisu komunidade husi dosente no estudante saúde (ezemplu protótipu).",
+        "category": "community",
+        "dateText": "19 Mar 2027",
+        "metaLine": "07:30 – 13:00 WITL · Sentru Komunidade Balide (Ezemplu)",
+        "organizer": "LPPM no Fak. Saúde (Ezemplu)",
+        "imageSrc": "/images/stitch/activity-1.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria servisu komunidade.",
+          "Fatin no data ofisiál: in the development."
+        ]
+      }
+    ]
+  },
   "activities": {
     "heading": "Atividade asosiasaun estudante",
     "intro": "Ezemplu atividade estudante ba demonstrasaun protótipu.",
@@ -134,6 +241,104 @@
     ]
   },
   "announcementsLabel": "Avizu",
+  "announcementsPage": {
+    "countPrefix": "Hatudu",
+    "countSuffix": "avizu",
+    "filterAll": "Avizu hotu",
+    "filterAcademic": "Akadémiku",
+    "filterScholarship": "Bolsa",
+    "filterAdmission": "Admisaun",
+    "filterCalendar": "Kalendáriu",
+    "emptyFilter": "Seidauk iha avizu iha kategoria ida-ne'e.",
+    "featuredTag": "Importante",
+    "categoriesTitle": "Kategoria Avizu",
+    "deadlinesTitle": "Prazu Akadémiku Besik",
+    "archiveTitle": "Arkivu Sirkulár",
+    "deadlines": [
+      { "date": "12 JAN 2027", "title": "Abertura Admisaun Faze I (Ezemplu)" },
+      { "date": "19 JAN 2027", "title": "Data Ikus Priense KRS (Ezemplu)" },
+      { "date": "30 JAN 2027", "title": "Taka Dokumentu Bolsa (Ezemplu)" }
+    ],
+    "archiveRows": [
+      { "label": "Semestre Ímpar 2026/2027", "value": "in the development" },
+      { "label": "Semestre Par 2025/2026", "value": "in the development" },
+      { "label": "Kalendáriu Akadémiku 2026", "value": "in the development" }
+    ],
+    "stitchItems": [
+      {
+        "slug": "bolsa-meritu-akademiku-2026-2027",
+        "title": "Abertura Bolsa Méritu Akadémiku Semestre Ímpar 2026/2027",
+        "summary": "Ezemplu avizu kona-ba oportunidade bolsa estudu ba kandidatu no estudante ativu sira (ezemplu protótipu).",
+        "category": "scholarship",
+        "refCode": "No. 048/ISC-REK/XII/2026 (Ezemplu)",
+        "dateText": "22 Dez 2026",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba painél avizu, la'ós sirkulár ofisiál ISC.",
+          "Kritériu, data no dokumentu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "orariu-priense-krs-estudante-ativu",
+        "title": "Oráriu Priense KRS no Orientasaun Akadémika Estudante Ativu",
+        "summary": "Ezemplu avizu kona-ba prosesu priense KRS no konsulta ho dosente orientadór (ezemplu protótipu).",
+        "category": "academic",
+        "refCode": "No. 045/BAAK/XII/2026 (Ezemplu)",
+        "dateText": "18 Dez 2026",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria akadémiku.",
+          "Oráriu no instrusaun ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "rezultadu-selesaun-estudante-foun-etapa-dahuluk",
+        "title": "Rezultadu Selesaun Estudante Foun Via Rapór Etapa Dahuluk",
+        "summary": "Ezemplu avizu ba kandidatu sira atu halo rejistu fali no verifikasaun diploma (ezemplu protótipu).",
+        "category": "admission",
+        "refCode": "No. 041/PMB/XII/2026 (Ezemplu)",
+        "dateText": "10 Dez 2026",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria admisaun.",
+          "Lista naran no prazu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "ajustamentu-oras-servisu-administrasaun-tinan-ikus",
+        "title": "Ajustamentu Oras Servisu Administrasaun no Biblioteka Ikus Tinan",
+        "summary": "Ezemplu avizu kona-ba oráriu atendimentu loket kampús iha períodu feriadu (ezemplu protótipu).",
+        "category": "calendar",
+        "refCode": "No. 039/UMUM/XII/2026 (Ezemplu)",
+        "dateText": "04 Dez 2026",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria kalendáriu.",
+          "Oráriu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "rejistu-yudisium-verifikasaun-nota-finál",
+        "title": "Rejistu Yudisium no Verifikasaun Nota Finál Semestre Par",
+        "summary": "Ezemplu avizu ba estudante tinan ikus atu entrega karta livre biblioteka (ezemplu protótipu).",
+        "category": "academic",
+        "refCode": "No. 036/BAAK/XI/2026 (Ezemplu)",
+        "dateText": "28 Nov 2026",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria akadémiku.",
+          "Rekizitu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "gias-submisaun-proposta-hibah-peskiza-2026",
+        "title": "Gias Submisaun Proposta Peskiza Estudante 2026",
+        "summary": "Ezemplu avizu konvite ba grupu estudante atu hatama proposta peskiza aplikada (ezemplu protótipu).",
+        "category": "academic",
+        "refCode": "No. 032/LPPM/XI/2026 (Ezemplu)",
+        "dateText": "19 Nov 2026",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria akadémiku.",
+          "Formuláriu no prazu ofisiál: in the development."
+        ]
+      }
+    ]
+  },
   "announcements": {
     "heading": "Avizu kampus",
     "intro": "Ezemplu avizu ba demonstrasaun protótipu.",
@@ -180,7 +385,86 @@
     "filterResearch": "Peskiza no Inovasaun",
     "filterCampus": "Kampús",
     "filterCooperation": "Kooperasaun",
-    "emptyFilter": "Seidauk iha notísia iha kategoria ida-ne'e."
+    "emptyFilter": "Seidauk iha notísia iha kategoria ida-ne'e.",
+    "stitchItems": [
+      {
+        "slug": "inaugurasaun-biblioteka-dijital-2026",
+        "title": "Inaugurasaun Biblioteka Dijitál no Sentru Peskiza Integradu ISC 2026",
+        "summary": "Instituto Superior Cristal loke fasilidade Biblioteka Dijitál no Sentru Peskiza Integradu (ezemplu protótipu).",
+        "category": "campus",
+        "dateText": "24 Dezembru 2026",
+        "imageSrc": "/images/stitch/news-1.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba pájina notísia kampús, la'ós relatóriu ofisiál ISC.",
+          "Fasilidade, kapasidade no dadus ofisiál: in the development. Informasaun loos sei konfirma husi ISC."
+        ]
+      },
+      {
+        "slug": "ekipa-ti-isc-inovasaun-rede-kampus",
+        "title": "Ekipa Estudante TI ISC Manán Prémiu Inovasaun Rede Kampús",
+        "summary": "Ezemplu notísia prestasaun estudante iha área teknolojia informasaun (ezemplu protótipu).",
+        "category": "achievement",
+        "dateText": "19 Dezembru 2026",
+        "imageSrc": "/images/stitch/news-2.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu atu hatudu kategoria prestasaun estudante.",
+          "Naran ekipa, kompetisaun no dadus ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "simpoziu-nasionál-kurrikulu-dijital",
+        "title": "Simpóziu Nasionál Ko'alia Transformasaun Kurríkulu Dijitál",
+        "summary": "Akadémiku no prátiku edukasaun sira halibur hamutuk atu diskute padraun aprendizajen (ezemplu protótipu).",
+        "category": "research",
+        "dateText": "14 Dezembru 2026",
+        "imageSrc": "/images/stitch/news-3.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria peskiza no inovasaun.",
+          "Oradór, rezultadu no dokumentu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "fakuldade-ekonomia-kooperasaun-estajiu",
+        "title": "Fakuldade Ekonomia Halo Kooperasaun Estájiu ho Empreza 18",
+        "summary": "Programa estájiu estruturadu atu loke oportunidade aprendizajen ba estudante sira (ezemplu protótipu).",
+        "category": "cooperation",
+        "dateText": "09 Dezembru 2026",
+        "imageSrc": "/images/stitch/news-4.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria kooperasaun.",
+          "Lista empreza no akordu ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "graduasaun-xxiv-lisensiatura-mestradu",
+        "title": "Graduasaun Turma XXIV Gradua Lisensiatura no Mestradu 640",
+        "summary": "Serimónia graduasaun akadémika no mensajen atu servi komunidade (ezemplu protótipu).",
+        "category": "campus",
+        "dateText": "02 Dezembru 2026",
+        "imageSrc": "/images/stitch/news-5.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria notísia kampús.",
+          "Númeru graduadu no dadus ofisiál: in the development."
+        ]
+      },
+      {
+        "slug": "sentru-estudu-sdm-peskiza-lideransa",
+        "title": "Sentru Estudu SDM Lansa Peskiza Lideransa Setór Públiku",
+        "summary": "Estudu kona-ba nesesidade kompeténsia jestaun ba edukadór no administradór (ezemplu protótipu).",
+        "category": "research",
+        "dateText": "27 Novembru 2026",
+        "imageSrc": "/images/stitch/news-6.jpg",
+        "body": [
+          "Konteúdu ida-ne'e ezemplu protótipu ba kategoria peskiza no inovasaun.",
+          "Relatóriu no dadus ofisiál: in the development."
+        ]
+      }
+    ],
+    "stitchAgenda": [
+      { "slug": "contoh-diskusi-mahasiswa", "dateText": "12 Janeiru 2027 · 09:00", "title": "Orientasaun Akadémika Estudante Foun (Ezemplu)" },
+      { "slug": "contoh-kegiatan-komunitas", "dateText": "22 Janeiru 2027 · 13:30", "title": "Ofisina Hakerek Artigu Sientífiku (Ezemplu)" },
+      { "slug": "contoh-diskusi-mahasiswa", "dateText": "04 Fevereiru 2027 · 08:30", "title": "Semana Kreatividade no Inovasaun (Ezemplu)" }
+    ]
   },
   "news": {
     "heading": "Notísia kampus",
