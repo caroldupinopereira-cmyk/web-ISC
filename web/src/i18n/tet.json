@@ -165,6 +165,17 @@
     ]
   },
   "newsLabel": "Notísia",
+  "newsPage": {
+    "featuredBadge": "Sorotan utama",
+    "popularTitle": "Notísia foun",
+    "agendaTitle": "Ajenda kampús",
+    "allActivities": "Haree atividade hotu",
+    "announcementsBoxTitle": "Painél Avizu Ofisiál",
+    "announcementsBoxDesc": "Haree avizu akadémiku no informasaun ne'ebé publika iha protótipu.",
+    "announcementsBoxCta": "Loke avizu",
+    "countPrefix": "Hatudu",
+    "countSuffix": "notísia"
+  },
   "news": {
     "heading": "Notísia kampus",
     "intro": "Ezemplu notísia ba demonstrasaun protótipu.",

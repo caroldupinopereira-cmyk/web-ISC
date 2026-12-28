@@ -3,16 +3,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { dictionaries, locales, type Locale } from "@/i18n/config";
 
-export function StitchPublicFrame({ locale, active, children }: {
-  locale: Locale; active: "home" | "faculties"; children: ReactNode;
+export function StitchPublicFrame({ locale, active, sectionPath, children }: {
+  locale: Locale;
+  active: "home" | "faculties" | "news" | "announcements" | "activities" | "admissions";
+  sectionPath?: string;
+  children: ReactNode;
 }) {
   const dictionary = dictionaries[locale];
   const text = dictionary.homeDesign;
   const copy = text.copy;
+  const fallbackPath =
+    active === "faculties" ? "/program-studi"
+      : active === "news" ? "/berita"
+        : active === "announcements" ? "/pengumuman"
+          : active === "activities" ? "/kegiatan"
+            : active === "admissions" ? "/pendaftaran"
+              : "";
+  const langPath = sectionPath ?? fallbackPath;
   const items = [
     { label: 9, href: `/${locale}`, active: "home" },
     { label: 10, href: `/${locale}/program-studi`, active: "faculties" },
-    { label: 11, href: `/${locale}#pendaftaran`, active: "admissions" },
+    { label: 11, href: active === "home" ? `/${locale}#pendaftaran` : `/${locale}/pendaftaran`, active: "admissions" },
     { label: 12, href: `/${locale}/kegiatan`, active: "activities" },
     { label: 13, href: `/${locale}/pengumuman`, active: "announcements" },
     { label: 14, href: `/${locale}/berita`, active: "news" },
@@ -26,7 +37,7 @@ export function StitchPublicFrame({ locale, active, children }: {
 <div className="bg-primary-deep text-light-on-primary">
       <div className="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
         <p className="font-body text-body-sm text-light-on-primary">{copy[0]}</p>
-<nav aria-label={dictionaries[locale].languageLabel} className="exact-language-switch">{locales.map(language => <Link key={language} href={`/${language}${active === "faculties" ? "/program-studi" : ""}`} lang={language} hrefLang={language} aria-current={language === locale ? "true" : undefined}>{language === "tet" ? dictionaries[locale].tetName : dictionaries[locale].ptName}</Link>)}</nav>
+<nav aria-label={dictionaries[locale].languageLabel} className="exact-language-switch">{locales.map(language => <Link key={language} href={`/${language}${langPath}`} lang={language} hrefLang={language} aria-current={language === locale ? "true" : undefined}>{language === "tet" ? dictionaries[locale].tetName : dictionaries[locale].ptName}</Link>)}</nav>
         <div className="flex items-center gap-gutter-md">
           <a href="#portal-development" aria-label={copy[110]} className="text-light-on-primary hover:text-accent-gold transition-colors duration-state-change ease-state-change">
             <span className="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>

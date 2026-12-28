@@ -165,6 +165,17 @@
     ]
   },
   "newsLabel": "Notícias",
+  "newsPage": {
+    "featuredBadge": "Destaque principal",
+    "popularTitle": "Notícias recentes",
+    "agendaTitle": "Agenda do campus",
+    "allActivities": "Ver todas as atividades",
+    "announcementsBoxTitle": "Quadro de Avisos",
+    "announcementsBoxDesc": "Consulte os avisos académicos e informações publicadas no protótipo.",
+    "announcementsBoxCta": "Abrir avisos",
+    "countPrefix": "A mostrar",
+    "countSuffix": "notícias"
+  },
   "news": {
     "heading": "Notícias do campus",
     "intro": "Exemplos de notícias para demonstrar o protótipo.",
