@@ -132,7 +132,13 @@
     "educationSummary": "Arkivu inklui área hanesan Matemátika, lian, siénsia no Teknolojia Informasaun.",
     "healthSummary": "Arkivu temi Enfermagem. Oferta no grau atuál hein konfirmasaun.",
     "admissionsTitle": "Hakarak estuda iha ISC?",
-    "admissionsSummary": "Data, propina, rekizitu no kanál ofisiál kandidatura: [ISI]. Konfirma dadus sira-ne'e ho ISC antes kandidatura."
+    "admissionsSummary": "Data, propina, rekizitu no kanál ofisiál kandidatura: [ISI]. Konfirma dadus sira-ne'e ho ISC antes kandidatura.",
+    "latestNewsTitle": "Notísia foun",
+    "latestNewsAll": "Haree notísia hotu",
+    "latestAnnouncementsTitle": "Avizu foun",
+    "latestAnnouncementsAll": "Haree avizu hotu",
+    "educationCountLabel": "11 área estudu · arkivu 2017",
+    "healthCountLabel": "1 área estudu · arkivu 2017"
   },
   "content": {
     "archiveLabel": "Referénsia istórika · 13 Novembru 2017",

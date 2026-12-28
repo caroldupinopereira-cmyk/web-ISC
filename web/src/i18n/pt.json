@@ -132,7 +132,13 @@
     "educationSummary": "O arquivo inclui áreas como Matemática, línguas, ciências e Tecnologias de Informação.",
     "healthSummary": "O arquivo menciona Enfermagem. A oferta e os graus atuais aguardam confirmação.",
     "admissionsTitle": "Pretende estudar no ISC?",
-    "admissionsSummary": "Datas, propinas, requisitos e canal oficial de candidatura: [ISI]. Confirme estes dados com o ISC antes de se candidatar."
+    "admissionsSummary": "Datas, propinas, requisitos e canal oficial de candidatura: [ISI]. Confirme estes dados com o ISC antes de se candidatar.",
+    "latestNewsTitle": "Notícias recentes",
+    "latestNewsAll": "Ver todas as notícias",
+    "latestAnnouncementsTitle": "Avisos recentes",
+    "latestAnnouncementsAll": "Ver todos os avisos",
+    "educationCountLabel": "11 áreas de estudo · arquivo 2017",
+    "healthCountLabel": "1 área de estudo · arquivo 2017"
   },
   "content": {
     "archiveLabel": "Referência histórica · 13 de novembro de 2017",

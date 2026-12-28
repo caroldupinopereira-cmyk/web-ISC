@@ -1,7 +1,99 @@
-import { notFound } from "next/navigation";
-import { dictionaries, isLocale } from "@/i18n/config";
-import { SiteFrame } from "@/components/site-frame";
+import { Suspense } from "react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SiteFrame } from "@/components/site-frame";
+import { dictionaries, isLocale, type Locale } from "@/i18n/config";
+import { getPosts } from "@/lib/posts";
+
+function formatPostDate(locale: Locale, publishedAt: string | null, fallback: string) {
+  if (!publishedAt) return fallback;
+  return new Intl.DateTimeFormat(locale === "tet" ? "pt-TL" : "pt-PT", {
+    dateStyle: "medium",
+    timeZone: "Asia/Dili",
+  }).format(new Date(publishedAt));
+}
+
+async function LatestUpdates({ locale }: { locale: Locale }) {
+  const text = dictionaries[locale];
+  const [newsResult, announcementsResult] = await Promise.all([
+    getPosts(locale, "news"),
+    getPosts(locale, "announcements"),
+  ]);
+  const newsItems = newsResult.posts.slice(0, 3);
+  const announcementItems = announcementsResult.posts.slice(0, 3);
+
+  return (
+    <section className="home-section grid gap-8 lg:grid-cols-3" aria-labelledby="latest-updates-heading">
+      <div className="lg:col-span-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="latest-updates-heading" className="text-2xl font-bold text-slate-900">
+            {text.homeContent.latestNewsTitle}
+          </h2>
+          <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita`}>
+            {text.homeContent.latestNewsAll} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        {newsResult.source === "error" ? (
+          <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
+        ) : newsItems.length === 0 ? (
+          <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
+        ) : (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {newsItems.map((post) => (
+              <article key={post.slug} className="content-card flex flex-col items-start">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
+                    {text.news.demoLabel}
+                  </span>
+                  <span className="text-slate-500">
+                    {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
+                  </span>
+                </div>
+                <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
+                <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
+                  {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-bold text-slate-900">
+            {text.homeContent.latestAnnouncementsTitle}
+          </h2>
+          <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/pengumuman`}>
+            {text.homeContent.latestAnnouncementsAll} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        {announcementsResult.source === "error" ? (
+          <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
+        ) : announcementItems.length === 0 ? (
+          <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            {announcementItems.map((post) => (
+              <article key={post.slug} className="content-card border-l-4 border-l-amber-400 !p-4">
+                <p className="text-xs text-slate-500">
+                  {formatPostDate(locale, post.publishedAt, text.announcements.datePlaceholder)}
+                </p>
+                <h3 className="mt-1 text-base font-bold leading-snug text-slate-900">
+                  <Link className="hover:underline" href={`/${locale}/pengumuman/${post.slug}`}>
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 text-sm leading-6 text-slate-600">{post.summary}</p>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -16,54 +108,76 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <SiteFrame locale={locale}>
       <section className="content-card hero-panel home-hero" aria-labelledby="welcome-heading">
         <div>
-          <p className="mb-4 text-sm font-semibold tracking-wide">{text.homeContent.eyebrow}</p>
-          <h1 id="welcome-heading" className="text-4xl font-semibold leading-tight sm:text-5xl">{text.heading}</h1>
-          <p className="mt-5 max-w-2xl leading-7">{text.content.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mb-3 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200">
+            {text.homeContent.eyebrow}
+          </p>
+          <h1 id="welcome-heading" className="text-3xl font-bold leading-tight sm:text-5xl">{text.heading}</h1>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-100">{text.content.intro}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <Link className="primary-action" href={`/${locale}/profil`}>{text.content.profileLink}</Link>
             <Link className="language-option" href={`/${locale}/pendaftaran`}>{text.homeContent.admissionsLink}</Link>
           </div>
         </div>
         <aside className="motto-panel">
-          <p className="text-sm font-semibold">{text.homeContent.mottoLabel}</p>
-          <p lang="pt" className="mt-5 text-3xl font-semibold leading-tight">{text.content.motto}</p>
-          <p lang="tet" className="mt-4">{text.content.mottoTetun}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">{text.homeContent.mottoLabel}</p>
+          <p lang="pt" className="mt-3 text-3xl font-bold leading-tight">{text.content.motto}</p>
+          <p lang="tet" className="mt-3 text-sm text-slate-200">{text.content.mottoTetun}</p>
         </aside>
       </section>
+
       <div className="archive-notice mt-6">
-        <p className="font-semibold">{text.content.archiveLabel}</p>
+        <p className="font-semibold text-slate-900">{text.content.archiveLabel}</p>
         <p className="mt-1">{text.content.archiveNotice}</p>
       </div>
+
       <section className="home-section" aria-labelledby="explore-heading">
-        <h2 id="explore-heading" className="text-2xl font-semibold">{text.homeContent.exploreTitle}</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-700">{text.homeContent.exploreIntro}</p>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <h2 id="explore-heading" className="text-2xl font-bold text-slate-900">{text.homeContent.exploreTitle}</h2>
+        <p className="mt-2 max-w-2xl leading-7 text-slate-600">{text.homeContent.exploreIntro}</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
           {cards.map((card) => (
             <Link key={card.path} href={`/${locale}/${card.path}`} className="content-card explore-card">
-              <h3 className="text-xl font-semibold">{card.title}<span aria-hidden="true"> ↗</span></h3>
-              <p className="mt-3 leading-7 text-slate-700">{card.description}</p>
+              <h3 className="text-lg font-bold text-slate-900">{card.title}<span aria-hidden="true"> ↗</span></h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{card.description}</p>
             </Link>
           ))}
         </div>
       </section>
+
+      <Suspense fallback={
+        <section className="home-section" aria-busy="true">
+          <p className="content-card text-sm text-slate-600" role="status">{text.dataSource.loading}</p>
+        </section>
+      }>
+        <LatestUpdates locale={locale} />
+      </Suspense>
+
       <section className="home-section" aria-labelledby="areas-heading">
-        <h2 id="areas-heading" className="text-2xl font-semibold">{text.homeContent.areasTitle}</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          <article className="content-card">
-            <h3 className="text-xl font-semibold">{text.content.educationTitle}</h3>
-            <p className="mt-3 leading-7 text-slate-700">{text.homeContent.educationSummary}</p>
+        <h2 id="areas-heading" className="text-2xl font-bold text-slate-900">{text.homeContent.areasTitle}</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <article className="content-card border-t-4 border-t-[#0f2f44]">
+            <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+              {text.homeContent.educationCountLabel}
+            </span>
+            <h3 className="mt-3 text-xl font-bold text-slate-900">{text.content.educationTitle}</h3>
+            <p className="mt-2 leading-7 text-slate-600">{text.homeContent.educationSummary}</p>
           </article>
-          <article className="content-card">
-            <h3 className="text-xl font-semibold">{text.content.healthTitle}</h3>
-            <p className="mt-3 leading-7 text-slate-700">{text.homeContent.healthSummary}</p>
+          <article className="content-card border-t-4 border-t-[#1b4f72]">
+            <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+              {text.homeContent.healthCountLabel}
+            </span>
+            <h3 className="mt-3 text-xl font-bold text-slate-900">{text.content.healthTitle}</h3>
+            <p className="mt-2 leading-7 text-slate-600">{text.homeContent.healthSummary}</p>
           </article>
         </div>
-        <Link className="inline-link mt-5 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/program-studi`}>{text.content.programsLink} <span aria-hidden="true">→</span></Link>
+        <Link className="inline-link mt-5 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/program-studi`}>
+          {text.content.programsLink} <span aria-hidden="true">→</span>
+        </Link>
       </section>
+
       <section className="content-card admissions-panel home-section" aria-labelledby="admissions-heading">
-        <h2 id="admissions-heading" className="text-2xl font-semibold">{text.homeContent.admissionsTitle}</h2>
-        <p className="mt-3 max-w-2xl leading-7">{text.homeContent.admissionsSummary}</p>
-        <Link className="primary-action mt-6" href={`/${locale}/pendaftaran`}>{text.homeContent.admissionsLink}</Link>
+        <h2 id="admissions-heading" className="text-2xl font-bold text-slate-900">{text.homeContent.admissionsTitle}</h2>
+        <p className="mt-2 max-w-2xl leading-7 text-slate-700">{text.homeContent.admissionsSummary}</p>
+        <Link className="primary-action mt-5" href={`/${locale}/pendaftaran`}>{text.homeContent.admissionsLink}</Link>
       </section>
     </SiteFrame>
   );
