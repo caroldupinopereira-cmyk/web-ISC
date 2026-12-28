@@ -5,7 +5,7 @@ import { dictionaries, locales, type Locale } from "@/i18n/config";
 
 export function StitchPublicFrame({ locale, active, sectionPath, children }: {
   locale: Locale;
-  active: "home" | "about" | "faculties" | "news" | "announcements" | "activities" | "admissions";
+  active: "home" | "about" | "faculties" | "news" | "announcements" | "activities" | "admissions" | "contact";
   sectionPath?: string;
   children: ReactNode;
 }) {
@@ -19,7 +19,8 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
           : active === "announcements" ? "/pengumuman"
             : active === "activities" ? "/kegiatan"
               : active === "admissions" ? "/pendaftaran"
-                : "";
+                : active === "contact" ? "/kontak"
+                  : "";
   const langPath = sectionPath ?? fallbackPath;
   const items = [
     { key: "home", text: copy[9], href: `/${locale}`, active: "home" },
@@ -30,7 +31,7 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
     { key: "announcements", text: copy[13], href: `/${locale}/pengumuman`, active: "announcements" },
     { key: "news", text: copy[14], href: `/${locale}/berita`, active: "news" },
     ...(active === "home" ? [{ key: "portal", text: copy[15], href: "#portal-development", active: "portal" }] : []),
-    { key: "contact", text: copy[16], href: "#kontak", active: "contact" },
+    { key: "contact", text: copy[16], href: `/${locale}/kontak`, active: "contact" },
   ];
   return <div className="stitch-exact">
     <a className="skip-link" href="#main-content">{dictionary.skipLink}</a>

@@ -1185,5 +1185,46 @@
     ],
     "facultiesButton": "Ver Faculdades & Cursos",
     "admissionsButton": "Informação de Admissão"
+  },
+  "contactDesign": {
+    "homeBreadcrumb": "Início",
+    "breadcrumb": "Contacto & Localização",
+    "title": "Contacte o Instituto Superior Cristal",
+    "subtitle": "Serviço de informação de admissão, administração académica, parcerias institucionais e visitas ao campus principal em Díli.",
+    "formTitle": "Enviar Mensagem Oficial",
+    "formSubtitle": "A nossa equipa de atendimento responderá à sua questão no prazo máximo de 1 dia útil.",
+    "nameLabel": "Nome Completo",
+    "namePlaceholder": "Exemplo: Maria da Silva",
+    "emailLabel": "Endereço de Email",
+    "emailPlaceholder": "nome@email.com",
+    "phoneLabel": "Número de Telefone / WhatsApp",
+    "phonePlaceholder": "+670 77xx xxxx",
+    "topicLabel": "Unidade de Destino",
+    "topics": [
+      "Admissão & Candidatura de Estudantes",
+      "Serviços Académicos (BAAK)",
+      "Serviço de Bolsas & Ação Social",
+      "Comunicação & Parcerias Institucionais"
+    ],
+    "messageLabel": "Mensagem ou Questão",
+    "messagePlaceholder": "Escreva a sua questão sobre cursos, calendário de candidaturas ou serviços do campus...",
+    "serviceHours": "Horário de Atendimento: Segunda – Sexta, 08:00 – 16:30 WITL",
+    "submitButton": "Enviar Mensagem Agora",
+    "successTitle": "Simulação de Mensagem Recebida · Registo: #ISC-MSG-2026-119",
+    "successBody": "Esta é uma simulação de protótipo da Fase 1; nenhuma mensagem é enviada ao servidor. Os contactos oficiais serão confirmados pelo ISC.",
+    "campusBadge": "Campus Central Díli",
+    "campusAddress": "Rua Balide n.º 14, Díli, Timor-Leste",
+    "campusAlt": "Edifício Principal do Campus Instituto Superior Cristal em Balide, Díli",
+    "hours": [
+      { "days": "Segunda – Sexta", "time": "08:00 – 16:30 WITL" },
+      { "days": "Sábado (Atendimento Admissão)", "time": "08:30 – 12:30 WITL" }
+    ],
+    "directoryTitle": "Diretório de Serviços",
+    "directory": [
+      { "name": "Gabinete de Admissão & Candidaturas", "contact": "admisi@isc-cristal.edu • Ext. 101" },
+      { "name": "Serviços Académicos (BAAK)", "contact": "baak@isc-cristal.edu • Ext. 104" },
+      { "name": "Investigação & Extensão Comunitária", "contact": "lppm@isc-cristal.edu • Ext. 202" },
+      { "name": "Biblioteca Central do ISC", "contact": "pustaka@isc-cristal.edu • Ext. 215" }
+    ]
   }
 }

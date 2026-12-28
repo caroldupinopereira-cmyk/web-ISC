@@ -1185,5 +1185,46 @@
     ],
     "facultiesButton": "Haree Fakuldade & Programa",
     "admissionsButton": "Informasaun Rejistu"
+  },
+  "contactDesign": {
+    "homeBreadcrumb": "Pájina inisiál",
+    "breadcrumb": "Kontaktu & Lokalizasaun",
+    "title": "Kontakta Instituto Superior Cristal",
+    "subtitle": "Servisu informasaun admisaun, administrasaun akadémika, parseria institusionál, no vizita kampus prinsipál iha Dili.",
+    "formTitle": "Haruka Mensajen Ofisiál",
+    "formSubtitle": "Ekipa servisu kampus sei responde ba Ita-nia pergunta iha loron serbisu ida nia laran.",
+    "nameLabel": "Naran Kompletu",
+    "namePlaceholder": "Ezemplu: Maria da Silva",
+    "emailLabel": "Enderesu Email",
+    "emailPlaceholder": "naran@email.com",
+    "phoneLabel": "Númeru Telefone / WhatsApp",
+    "phonePlaceholder": "+670 77xx xxxx",
+    "topicLabel": "Unidade Destinu",
+    "topics": [
+      "Admisaun & Rejistu Estudante",
+      "Gabinete Administrasaun Akadémika (BAAK)",
+      "Servisu Bolsa & Asuntu Estudantil",
+      "Relasaun Públika & Kooperasaun"
+    ],
+    "messageLabel": "Mensajen ka Pergunta",
+    "messagePlaceholder": "Hakerek Ita-nia pergunta kona-ba programa estudu, oráriu rejistu, ka servisu kampus...",
+    "serviceHours": "Oráriu Servisu: Segunda – Sesta, 08:00 – 16:30 WITL",
+    "submitButton": "Haruka Mensajen Agora",
+    "successTitle": "Simulasaun Mensajen Simu Ona · Tiket: #ISC-MSG-2026-119",
+    "successBody": "Ida-ne'e mak simulasaun protótipu Faze 1; mensajen la haruka ba servidór. Kontaktu ofisiál sei konfirma husi ISC.",
+    "campusBadge": "Kampus Sentrál Dili",
+    "campusAddress": "Rua Balide n.º 14, Díli, Timor-Leste",
+    "campusAlt": "Edifísiu Prinsipál Kampus Instituto Superior Cristal iha Balide, Dili",
+    "hours": [
+      { "days": "Segunda – Sesta", "time": "08:00 – 16:30 WITL" },
+      { "days": "Sábadu (Servisu Admisaun)", "time": "08:30 – 12:30 WITL" }
+    ],
+    "directoryTitle": "Diretóriu Servisu Unidade",
+    "directory": [
+      { "name": "Kantor Admisi & PMB", "contact": "admisi@isc-cristal.edu • Ext. 101" },
+      { "name": "Gabinete Administrasaun Akadémika (BAAK)", "contact": "baak@isc-cristal.edu • Ext. 104" },
+      { "name": "Institutu Peskiza & Servisu Komunidade", "contact": "lppm@isc-cristal.edu • Ext. 202" },
+      { "name": "Biblioteka Sentrál ISC", "contact": "pustaka@isc-cristal.edu • Ext. 215" }
+    ]
   }
 }
