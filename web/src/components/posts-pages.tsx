@@ -2,22 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { dictionaries, isLocale, locales, type Locale } from "@/i18n/config";
+import { dictionaries, isLocale, type Locale } from "@/i18n/config";
 import { getNewsDemoImage } from "@/lib/demo-images";
 import { getPosts } from "@/lib/posts";
 import type { Collection } from "@/lib/posts-api";
 import { ActivitiesBrowser, type ActivityCardItem, type ActivityCategory } from "./activities-browser";
 import { AnnouncementsBrowser, type AnnouncementCardItem, type AnnouncementCategory } from "./announcements-browser";
 import { NewsBrowser, type NewsCardItem, type NewsCategory } from "./news-browser";
-import { SiteFrame } from "./site-frame";
 import { StitchPublicFrame } from "./stitch-public-frame";
 
-const paths = { news: "berita", announcements: "pengumuman", activities: "kegiatan" } as const;
-const accentBorders: Record<Collection, string> = {
-  news: "border-t-4 border-t-[#0f2f44]",
-  announcements: "border-t-4 border-t-[#eab308]",
-  activities: "border-t-4 border-t-[#1b4f72]",
-};
 export type ContentParams = { params: Promise<{ locale: string; slug?: string }> };
 
 function formatPostDate(locale: Locale, publishedAt: string | null, fallback: string) {
@@ -688,13 +681,41 @@ async function Detail({ locale, collection, slug }: { locale: Locale; collection
   return <ActivitiesDetailStitch locale={locale} slug={slug} />;
 }
 
+function PostsLoadingFallback({ locale, collection }: { locale: Locale; collection: Collection }) {
+  const dict = dictionaries[locale];
+  const heading =
+    collection === "news"
+      ? dict.news.heading
+      : collection === "announcements"
+        ? dict.announcements.heading
+        : dict.activities.heading;
+  return (
+    <StitchPublicFrame locale={locale} active={collection}>
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <section className="bg-primary-deep text-light-on-primary py-gutter-xl border-b-2 border-accent-gold/40">
+          <div className="max-w-7xl mx-auto px-page-margin">
+            <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
+              {heading}
+            </h1>
+          </div>
+        </section>
+        <section className="py-section bg-light-surface">
+          <div className="max-w-7xl mx-auto px-page-margin">
+            <p role="status" className="font-body text-body-md text-light-on-surface-variant">
+              {dict.dataSource.loading}
+            </p>
+          </div>
+        </section>
+      </main>
+    </StitchPublicFrame>
+  );
+}
+
 export async function PostsPage({ params, collection, detail = false }: ContentParams & { collection: Collection; detail?: boolean }) {
   const { locale, slug } = await params;
   if (!isLocale(locale) || (detail && !slug)) notFound();
   return (
-    <Suspense fallback={<SiteFrame locale={locale} section={paths[collection]}>
-      <p role="status">{dictionaries[locale].dataSource.loading}</p>
-    </SiteFrame>}>
+    <Suspense fallback={<PostsLoadingFallback locale={locale} collection={collection} />}>
       {detail ? <Detail locale={locale} collection={collection} slug={slug!} /> : <List locale={locale} collection={collection} />}
     </Suspense>
   );
