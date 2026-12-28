@@ -931,6 +931,7 @@
       "Imajen ilustrativa ekipa peskiza teknolojia",
       "Emblema Instituto Superior Cristal"
     ],
+    "aboutMenu": "Kona-ba ISC",
     "demoNotice": "Demonstrasaun vizuál: informasaun, data, kontaktu no imajen iha kraik ezemplu husi dezeñu Stitch no hein konfirmasaun. Labele hatama dadus pesoál reál.",
     "formNote": "Formuláriu demonstrasaun. Dadus la haruka no la rai.",
     "portalTitle": "Portal kampus — sei dezenvolve hela",
@@ -1143,5 +1144,46 @@
     "helpDesc": "Servisu konsulta direta no online disponivel Segunda–Sesta tuku 08.00–16.00.",
     "helpPhone": "Telp / WA: +670 331 2480",
     "helpEmail": "Email: admisi@isc-cristal.edu"
+  },
+  "aboutDesign": {
+    "homeBreadcrumb": "Pájina inisiál",
+    "breadcrumb": "Kona-ba ISC",
+    "eyebrow": "Instituto Superior Cristal · Dili",
+    "title": "Kona-ba ISC",
+    "subtitle": "Moto: \"Saber é Progredir\" — Foku ba formasaun akadémika iha área edukasaun no siénsia saúde iha Timor-Leste.",
+    "historyTitle": "Istória & Identidade Institusionál",
+    "historyBody": "Instituto Superior Cristal (ISC) mak instituisaun ensinu superiór iha Balide, Dili, Timor-Leste, ho kompromisu atu forma rekursu umanu profisionál ne'ebé iha koñesimentu sientífiku, étika akadémika, no responsabilidade sosiál.",
+    "historyNotice": "Konta detallu istória ofisiál, dekretu fundasaun, no dokumentu institusionál sira sei kompleta depois konfirmasaun ofisiál husi ISC.",
+    "visionTitle": "Vizaun",
+    "visionBody": "Sai instituisaun ensinu superiór referénsia iha Timor-Leste ne'ebé prodús graduadu kualifikadu, krítiku, no kontribui ba dezenvolvimentu nasionál.",
+    "missionTitle": "Misaun",
+    "missions": [
+      "Fornese ensinu superiór ho kualidade iha área edukasaun no siénsia saúde.",
+      "Dezenvolve peskiza aplikada no inovasaun ne'ebé responde ba nesesidade komunidade.",
+      "Promove servisu komunitária no parseiru akadémiku iha nivel nasionál no rejionál."
+    ],
+    "focusTitle": "Área Akadémika Prinsipál",
+    "focusAreas": [
+      {
+        "icon": "school",
+        "title": "Edukasaun & Formasaun Profesór",
+        "desc": "Prepara profesór no jestór edukasionál sira ba ensinu báziku, sekundáriu, no jestaun eskola."
+      },
+      {
+        "icon": "medical_services",
+        "title": "Siénsia Saúde",
+        "desc": "Forma profisionál saúde sira iha área enfermajen no parteira hodi reforsa atendimentu saúde iha komunidade."
+      }
+    ],
+    "sidebarEyebrow": "REZUMU INSTITUSIONÁL",
+    "sidebarTitle": "Informasaun Jerál ISC",
+    "facts": [
+      { "label": "Moto", "value": "Saber é Progredir" },
+      { "label": "Lokalizasaun", "value": "Balide, Dili, Timor-Leste" },
+      { "label": "Reitór", "value": "in the development" },
+      { "label": "Akreditasaun Institusionál", "value": "in the development" }
+    ],
+    "facultiesButton": "Haree Fakuldade & Programa",
+    "admissionsButton": "Informasaun Rejistu"
   }
 }

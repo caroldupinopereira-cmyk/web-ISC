@@ -931,6 +931,7 @@
       "Imagem ilustrativa de uma equipa de investigação em tecnologia",
       "Emblema do Instituto Superior Cristal"
     ],
+    "aboutMenu": "Sobre o ISC",
     "demoNotice": "Demonstração visual: todas as informações, datas, contactos e imagens abaixo são exemplos do design Stitch e aguardam confirmação. Não introduza dados pessoais reais.",
     "formNote": "Formulário de demonstração. Os dados não são enviados nem guardados.",
     "portalTitle": "Portal do campus — em desenvolvimento",
@@ -1143,5 +1144,46 @@
     "helpDesc": "Atendimento presencial e online disponível de segunda a sexta, das 08:00 às 16:00.",
     "helpPhone": "Tel / WA: +670 331 2480",
     "helpEmail": "Email: admisi@isc-cristal.edu"
+  },
+  "aboutDesign": {
+    "homeBreadcrumb": "Início",
+    "breadcrumb": "Sobre o ISC",
+    "eyebrow": "Instituto Superior Cristal · Díli",
+    "title": "Sobre o ISC",
+    "subtitle": "Lema: \"Saber é Progredir\" — Foco na formação académica nas áreas da educação e das ciências da saúde em Timor-Leste.",
+    "historyTitle": "História & Identidade Institucional",
+    "historyBody": "O Instituto Superior Cristal (ISC) é uma instituição de ensino superior localizada em Balide, Díli, Timor-Leste, comprometida com a formação de profissionais dotados de rigor científico, ética académica e responsabilidade social.",
+    "historyNotice": "Os detalhes históricos oficiais, diplomas de criação e documentação institucional serão integrados após confirmação oficial pelo ISC.",
+    "visionTitle": "Visão",
+    "visionBody": "Ser uma instituição de ensino superior de referência em Timor-Leste, formando diplomados qualificados, críticos e empenhados no desenvolvimento nacional.",
+    "missionTitle": "Missão",
+    "missions": [
+      "Assegurar um ensino superior de qualidade nas áreas da educação e das ciências da saúde.",
+      "Desenvolver investigação aplicada e inovação que respondam às necessidades da sociedade.",
+      "Promover a extensão comunitária e parcerias académicas a nível nacional e regional."
+    ],
+    "focusTitle": "Áreas Académicas Principais",
+    "focusAreas": [
+      {
+        "icon": "school",
+        "title": "Educação & Formação de Professores",
+        "desc": "Preparação de docentes e gestores escolares para o ensino básico, secundário e administração educativa."
+      },
+      {
+        "icon": "medical_services",
+        "title": "Ciências da Saúde",
+        "desc": "Formação de profissionais de saúde em enfermagem e obstetrícia para reforçar os cuidados junto da comunidade."
+      }
+    ],
+    "sidebarEyebrow": "RESUMO INSTITUCIONAL",
+    "sidebarTitle": "Informação Geral do ISC",
+    "facts": [
+      { "label": "Lema", "value": "Saber é Progredir" },
+      { "label": "Localização", "value": "Balide, Díli, Timor-Leste" },
+      { "label": "Reitor", "value": "in the development" },
+      { "label": "Acreditação Institucional", "value": "in the development" }
+    ],
+    "facultiesButton": "Ver Faculdades & Cursos",
+    "admissionsButton": "Informação de Admissão"
   }
 }

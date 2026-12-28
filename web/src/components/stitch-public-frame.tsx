@@ -5,7 +5,7 @@ import { dictionaries, locales, type Locale } from "@/i18n/config";
 
 export function StitchPublicFrame({ locale, active, sectionPath, children }: {
   locale: Locale;
-  active: "home" | "faculties" | "news" | "announcements" | "activities" | "admissions";
+  active: "home" | "about" | "faculties" | "news" | "announcements" | "activities" | "admissions";
   sectionPath?: string;
   children: ReactNode;
 }) {
@@ -13,22 +13,24 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
   const text = dictionary.homeDesign;
   const copy = text.copy;
   const fallbackPath =
-    active === "faculties" ? "/program-studi"
-      : active === "news" ? "/berita"
-        : active === "announcements" ? "/pengumuman"
-          : active === "activities" ? "/kegiatan"
-            : active === "admissions" ? "/pendaftaran"
-              : "";
+    active === "about" ? "/profil"
+      : active === "faculties" ? "/program-studi"
+        : active === "news" ? "/berita"
+          : active === "announcements" ? "/pengumuman"
+            : active === "activities" ? "/kegiatan"
+              : active === "admissions" ? "/pendaftaran"
+                : "";
   const langPath = sectionPath ?? fallbackPath;
   const items = [
-    { label: 9, href: `/${locale}`, active: "home" },
-    { label: 10, href: `/${locale}/program-studi`, active: "faculties" },
-    { label: 11, href: active === "home" ? `/${locale}#pendaftaran` : `/${locale}/pendaftaran`, active: "admissions" },
-    { label: 12, href: `/${locale}/kegiatan`, active: "activities" },
-    { label: 13, href: `/${locale}/pengumuman`, active: "announcements" },
-    { label: 14, href: `/${locale}/berita`, active: "news" },
-    ...(active === "home" ? [{ label: 15, href: "#portal-development", active: "portal" }] : []),
-    { label: 16, href: "#kontak", active: "contact" },
+    { key: "home", text: copy[9], href: `/${locale}`, active: "home" },
+    { key: "about", text: text.aboutMenu, href: `/${locale}/profil`, active: "about" },
+    { key: "faculties", text: copy[10], href: `/${locale}/program-studi`, active: "faculties" },
+    { key: "admissions", text: copy[11], href: active === "home" ? `/${locale}#pendaftaran` : `/${locale}/pendaftaran`, active: "admissions" },
+    { key: "activities", text: copy[12], href: `/${locale}/kegiatan`, active: "activities" },
+    { key: "announcements", text: copy[13], href: `/${locale}/pengumuman`, active: "announcements" },
+    { key: "news", text: copy[14], href: `/${locale}/berita`, active: "news" },
+    ...(active === "home" ? [{ key: "portal", text: copy[15], href: "#portal-development", active: "portal" }] : []),
+    { key: "contact", text: copy[16], href: "#kontak", active: "contact" },
   ];
   return <div className="stitch-exact">
     <a className="skip-link" href="#main-content">{dictionary.skipLink}</a>
@@ -96,10 +98,10 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
       <nav aria-label={copy[115]} className="bg-light-primary text-light-on-primary border-b-2 border-accent-gold">
         <div className="max-w-7xl mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
           <ul className="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
-            {items.map(item => <li key={item.label}><Link href={item.href}
+            {items.map(item => <li key={item.key}><Link href={item.href}
               aria-current={active === item.active ? "page" : undefined}
               className={`inline-flex items-center px-gutter-md py-gutter-md transition-colors duration-state-change ease-state-change ${active === item.active ? "bg-primary-deep text-accent-gold" : "text-light-on-primary hover:bg-light-primary-container"}`}>
-              <span className="font-label text-label-md uppercase tracking-wide">{copy[item.label]}</span>
+              <span className="font-label text-label-md uppercase tracking-wide">{item.text}</span>
             </Link></li>)}
           </ul>
         </div>
