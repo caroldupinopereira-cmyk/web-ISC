@@ -1,18 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { dictionaries, locales, type Locale } from "@/i18n/config";
 import { navigation, type Section } from "@/i18n/navigation";
-
-function BrandMark() {
-  return (
-    <svg className="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <rect width="44" height="44" rx="10" fill="#0f2f44" />
-      <rect x="3" y="3" width="38" height="38" rx="8" stroke="#facc15" strokeWidth="1.5" strokeOpacity="0.85" />
-      <text x="22" y="27" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="700" fontFamily="sans-serif">
-        ISC
-      </text>
-    </svg>
-  );
-}
 
 export function SiteFrame({ locale, section = "", detailSlug, detailLocales, children }: {
   locale: Locale;
@@ -28,7 +17,14 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
       <header className="site-header">
         <div className="site-container header-content">
           <Link href={`/${locale}`} className="brand">
-            <BrandMark />
+            <Image
+              src="/images/isc-logo.jpg"
+              alt={text.images.logoAlt}
+              width={48}
+              height={48}
+              priority
+              className="brand-mark rounded-lg object-contain bg-white"
+            />
             <span>
               <span className="brand-title">{text.name}</span>
               <span className="brand-location">{text.location}</span>
@@ -61,8 +57,19 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
       <footer className="site-footer">
         <div className="site-container footer-grid">
           <div>
-            <p className="text-lg font-bold text-white">{text.name}</p>
-            <p className="mt-1 text-sm text-slate-300">{text.location} · <span lang="pt" className="italic">{text.content.motto}</span></p>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/isc-logo.jpg"
+                alt={text.images.logoAlt}
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-lg bg-white object-contain p-0.5"
+              />
+              <div>
+                <p className="text-lg font-bold text-white">{text.name}</p>
+                <p className="text-sm text-slate-300">{text.location} · <span lang="pt" className="italic">{text.content.motto}</span></p>
+              </div>
+            </div>
             <p className="mt-4 text-sm leading-6 text-slate-300">{text.footerNote}</p>
             <p className="mt-2 text-xs leading-5 text-slate-400">{text.draftNotice}</p>
           </div>
