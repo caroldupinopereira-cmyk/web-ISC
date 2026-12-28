@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFrame } from "@/components/site-frame";
 import { dictionaries, isLocale, type Locale } from "@/i18n/config";
+import { getNewsDemoImage } from "@/lib/demo-images";
 import { getPosts } from "@/lib/posts";
 
 function formatPostDate(locale: Locale, publishedAt: string | null, fallback: string) {
@@ -43,23 +44,41 @@ async function LatestUpdates({ locale }: { locale: Locale }) {
             <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
           ) : (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {newsItems.map((post) => (
-                <article key={post.slug} className="content-card flex flex-col items-start">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
-                      {text.news.demoLabel}
-                    </span>
-                    <span className="text-slate-500">
-                      {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
-                  <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
-                    {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
-                  </Link>
-                </article>
-              ))}
+              {newsItems.map((post) => {
+                const img = getNewsDemoImage(locale, post.slug);
+                return (
+                  <article key={post.slug} className="content-card flex flex-col overflow-hidden !p-0">
+                    <figure className="border-b border-slate-200 bg-slate-100">
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        width={1280}
+                        height={720}
+                        sizes="(max-width: 768px) 100vw, 360px"
+                        className="aspect-video w-full object-cover"
+                      />
+                      <figcaption className="bg-slate-50 px-4 py-1.5 text-xs text-slate-500">
+                        {text.images.demoCaption}
+                      </figcaption>
+                    </figure>
+                    <div className="flex flex-1 flex-col items-start p-5">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
+                          {text.news.demoLabel}
+                        </span>
+                        <span className="text-slate-500">
+                          {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
+                      <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
+                        {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
