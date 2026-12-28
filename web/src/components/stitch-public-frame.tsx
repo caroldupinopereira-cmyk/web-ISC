@@ -37,6 +37,7 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
     <a className="skip-link" href="#main-content">{dictionary.skipLink}</a>
     <p className="exact-demo-notice">{text.demoNotice}</p>
     <div className="min-h-[1024px] flex flex-col" id="beranda">
+<div className="sticky top-0 z-40 shadow-sm">
 <div className="bg-primary-deep text-light-on-primary">
       <div className="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
         <p className="font-body text-body-sm text-light-on-primary">{copy[0]}</p>
@@ -107,6 +108,7 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
         </div>
       </nav>
     </header>
+</div>
       {children}
     <footer id="kontak" className="bg-primary-deep text-light-on-primary border-t-4 border-accent-gold">
       <div className="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
