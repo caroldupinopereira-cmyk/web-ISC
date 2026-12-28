@@ -405,14 +405,13 @@ a:focus-visible {
 
 .explore-card {
   display: block;
-  border-top: 4px solid var(--isc-blue);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .explore-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(15, 47, 68, 0.08);
-  border-top-color: var(--isc-gold);
+  border-color: #94a3b8;
 }
 
 .inline-link {
