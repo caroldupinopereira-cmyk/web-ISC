@@ -169,6 +169,18 @@
     "healthTitle": "Ciências da saúde · arquivo de 2017",
     "healthPrograms": ["Enfermagem"],
     "degreeNote": "O arquivo indica S1 para as áreas de educação, exceto Cooperativismo (D3), e D3/S1 para Enfermagem. Estas designações são as do documento e não foram convertidas em graus atuais.",
-    "admissionsNote": "Calendário, propinas, contactos e ligação oficial de candidatura: [ISI]. As informações do arquivo de 2017 não devem ser utilizadas para uma candidatura atual."
+    "admissionsNote": "Calendário, propinas, contactos e ligação oficial de candidatura: [ISI]. As informações do arquivo de 2017 não devem ser utilizadas para uma candidatura atual.",
+    "admissionsInfoTitle": "Informação oficial a confirmar",
+    "admissionsScheduleLabel": "Calendário de candidatura",
+    "admissionsFeeLabel": "Propinas e taxas",
+    "admissionsChannelLabel": "Canal e contactos oficiais",
+    "admissionsStepsTitle": "Passos de candidatura (exemplo de protótipo)",
+    "admissionsSteps": [
+      "Confirmar os cursos e requisitos oficiais: [ISI].",
+      "Preparar os documentos solicitados pelo ISC: [ISI].",
+      "Submeter a candidatura através do canal oficial do ISC: [ISI]."
+    ],
+    "admissionsFutureTitle": "Plano de continuidade (Fase 2)",
+    "admissionsFutureNote": "O formulário de candidatura online e o envio de documentos ainda não estão ativos neste protótipo da Fase 1 e ficam previstos para uma etapa posterior após autorização do ISC."
   }
 }

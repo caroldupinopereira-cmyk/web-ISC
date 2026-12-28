@@ -169,6 +169,18 @@
     "healthTitle": "Siénsia saúde · arkivu 2017",
     "healthPrograms": ["Enfermagem"],
     "degreeNote": "Arkivu hatudu S1 ba área edukasaun, menus Kooperativizmu (D3), no D3/S1 ba Enfermagem. Naran grau sira-ne'e mai husi dokumentu, seidauk konverte ba grau atuál.",
-    "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: [ISI]. Labele uza informasaun arkivu 2017 ba kandidatura atuál."
+    "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: [ISI]. Labele uza informasaun arkivu 2017 ba kandidatura atuál.",
+    "admissionsInfoTitle": "Informasaun ofisiál ne'ebé presiza konfirmasaun",
+    "admissionsScheduleLabel": "Kalendáriu kandidatura",
+    "admissionsFeeLabel": "Propina no kustu",
+    "admissionsChannelLabel": "Kanál no kontaktu ofisiál",
+    "admissionsStepsTitle": "Etapa kandidatura (ezemplu protótipu)",
+    "admissionsSteps": [
+      "Konfirma programa estudu no rekizitu ofisiál: [ISI].",
+      "Prepara dokumentu kandidatura ne'ebé ISC husu: [ISI].",
+      "Submete kandidatura liuhusi kanál ofisiál ISC: [ISI]."
+    ],
+    "admissionsFutureTitle": "Planu ba oin (Faze 2)",
+    "admissionsFutureNote": "Formuláriu kandidatura online no haruka dokumentu seidauk loke iha protótipu Faze 1 ne'e no sei prepara iha faze tuirmai depois aprovasaun husi ISC."
   }
 }

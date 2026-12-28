@@ -29,7 +29,48 @@ export async function SectionPage({ params, section }: {
       </header>
 
       {section === "pendaftaran" ? (
-        <p className="content-card mt-6 leading-7 text-slate-700">{text.content.admissionsNote}</p>
+        <div className="mt-6 grid gap-6">
+          <p className="archive-notice">{text.content.admissionsNote}</p>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <section className="content-card border-t-4 border-t-[#0f2f44]">
+              <h2 className="text-xl font-bold text-slate-900">{text.content.admissionsInfoTitle}</h2>
+              <dl className="mt-4 space-y-3">
+                <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                  <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsScheduleLabel}</dt>
+                  <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.placeholder}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                  <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsFeeLabel}</dt>
+                  <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.placeholder}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                  <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsChannelLabel}</dt>
+                  <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.placeholder}</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section className="content-card border-t-4 border-t-[#facc15]">
+              <h2 className="text-xl font-bold text-slate-900">{text.content.admissionsStepsTitle}</h2>
+              <ol className="mt-4 space-y-3">
+                {text.content.admissionsSteps.map((step, index) => (
+                  <li key={step} className="flex items-start gap-3 leading-6 text-slate-700">
+                    <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0f2f44] text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
+
+          <section className="content-card admissions-panel">
+            <h2 className="text-lg font-bold text-slate-900">{text.content.admissionsFutureTitle}</h2>
+            <p className="mt-2 leading-7 text-slate-700">{text.content.admissionsFutureNote}</p>
+          </section>
+        </div>
       ) : (
         <>
           <p className="archive-notice mt-6">{text.content.archiveNotice}</p>
