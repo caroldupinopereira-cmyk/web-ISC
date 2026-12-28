@@ -59,6 +59,12 @@
     "infoTitle": "Informasaun",
     "accessTitle": "Admisaun no Asesu"
   },
+  "portal": {
+    "button": "Portal Estudante",
+    "title": "Portal Estudante (Faze 3)",
+    "description": "Funsaun asesu estudante (KRS, nota no pagamentu) seidauk loke iha protótipu Faze 1 ne'e no sei prepara iha Faze 3 depois aprovasaun husi ISC.",
+    "close": "Taka"
+  },
   "skipLink": "Ba konteúdu prinsipál",
   "home": "Pájina inisiál",
   "profile": "Perfil",
@@ -161,7 +167,36 @@
     "rectorTitle": "Mensajen husi Reitór",
     "rectorMessage": "[ISI: mensajen ofisiál husi Reitór ISC]",
     "agendaTitle": "Ajenda",
-    "agendaAll": "Haree ajenda hotu"
+    "agendaAll": "Haree ajenda hotu",
+    "statProgramsValue": "14",
+    "statProgramsLabel": "Kursu (ref. 2022)",
+    "statFacultiesValue": "3",
+    "statFacultiesLabel": "Fakuldade / Grau",
+    "statStudentsValue": "[ISI]",
+    "statStudentsLabel": "Estudante ativu",
+    "quickAdmissionsSub": "Hahú informasaun kandidatura",
+    "quickProgramsSub": "Haree área estudu sira",
+    "quickProfileSub": "Istória, vizaun no misaun",
+    "quickNewsSub": "Informasaun foun kampús",
+    "mastersCountLabel": "2 kursu (S2) · referénsia 2022",
+    "mastersSummary": "Programa mestradu iha Jestaun Edukasionál no Teknolojia Edukativa (referénsia 2022).",
+    "facultyLabel": "Fakuldade / Grau",
+    "exploreFaculty": "Haree kursu",
+    "campusEyebrow": "KAMPÚS NO IDENTIDADE",
+    "campusHighlightTitle": "Dili",
+    "campusHighlightSub": "Balide, Dili, Timor-Leste",
+    "campusPillars": [
+      { "num": "01", "title": "Vizaun instituisaun", "desc": "Referénsia iha edukasaun, siénsia, teknolojia no arte" },
+      { "num": "02", "title": "Atividade estudante", "desc": "Diskusaun no envolvimentu komunidade akadémika" },
+      { "num": "03", "title": "Identidade no kór", "desc": "Azul, amarelu no metan hanesan símbolu protótipu" }
+    ],
+    "admissionsEyebrow": "ADMISAUN",
+    "admissionsDeadlineLabel": "KALENDÁRIU NO PROPINA",
+    "admissionsTabEducation": "Edukasaun (S1)",
+    "admissionsTabHealth": "Saúde (S1/D3)",
+    "admissionsTabMasters": "Mestradu (S2)",
+    "admissionsTabNote": "Rekizitu no prazu ofisiál: [ISI].",
+    "newsEyebrow": "NOTÍSIA NO AVIZU"
   },
   "content": {
     "archiveLabel": "Referénsia istórika · 13 Novembru 2017",

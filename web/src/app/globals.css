@@ -349,6 +349,115 @@ a:focus-visible {
   background: #fde047;
 }
 
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--isc-surface);
+  color: var(--isc-text);
+  border-top: 3px solid var(--isc-gold);
+  box-shadow: 0 -4px 20px rgba(7, 31, 51, 0.14);
+  margin-top: 2rem;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  border-right: 1px solid var(--isc-border);
+}
+
+.hero-stats div:last-child {
+  border-right: 0;
+}
+
+.hero-stats strong {
+  color: var(--isc-navy);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hero-stats span {
+  margin-top: 0.25rem;
+  color: var(--isc-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .hero-showcase {
+    padding-bottom: 5.5rem;
+  }
+  .hero-stats {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin-top: 0;
+    width: min(32rem, 44vw);
+    border-top: 0;
+    border-left: 4px solid var(--isc-gold);
+  }
+}
+
+.quick-access {
+  background: #eff4f8;
+  border-bottom: 1px solid var(--isc-border);
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 640px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .quick-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.125rem 1rem;
+  border-bottom: 1px solid var(--isc-border);
+  transition: background-color 0.15s ease;
+}
+
+@media (min-width: 1024px) {
+  .quick-item {
+    border-bottom: 0;
+    border-right: 1px solid var(--isc-border);
+  }
+  .quick-item:last-child {
+    border-right: 0;
+  }
+}
+
+.quick-item:hover {
+  background: #e3edf5;
+}
+
+.quick-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1.5px solid #b6c8d8;
+  background: #ffffff;
+  color: var(--isc-navy);
+  font-weight: 700;
+}
+
 .archive-notice {
   border-left: 4px solid var(--isc-blue);
   background: var(--isc-surface);

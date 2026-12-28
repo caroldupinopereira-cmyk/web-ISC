@@ -4,6 +4,7 @@ import { dictionaries, locales, type Locale } from "@/i18n/config";
 import { navigation, type Section } from "@/i18n/navigation";
 import { getPrograms } from "@/lib/programs";
 import { NavMenu } from "./nav-menu";
+import { StudentPortalButton } from "./student-portal-button";
 
 export function SiteFrame({ locale, section = "", detailSlug, detailLocales, hero, children }: {
   locale: Locale;
@@ -67,11 +68,19 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, her
                 </a>
               ))}
             </nav>
-            <div className="hidden items-center gap-4 text-xs text-slate-300 sm:flex">
-              <Link href={`/${locale}/profil`} className="hover:text-white">{text.profile}</Link>
-              <Link href={`/${locale}/program-studi`} className="hover:text-white">{text.programs}</Link>
-              <Link href={`/${locale}/pendaftaran`} className="hover:text-white">{text.admissions}</Link>
-              <Link href={`/${locale}/admin/login`} prefetch={false} className="hover:text-amber-300">{text.admin.loginTitle}</Link>
+            <div className="flex items-center gap-4 text-xs text-slate-300">
+              <Link href={`/${locale}/profil`} className="hidden hover:text-white sm:inline">{text.profile}</Link>
+              <Link href={`/${locale}/program-studi`} className="hidden hover:text-white sm:inline">{text.programs}</Link>
+              <Link href={`/${locale}/pendaftaran`} className="hidden hover:text-white sm:inline">{text.admissions}</Link>
+              <Link href={`/${locale}/admin/login`} prefetch={false} className="hidden hover:text-amber-300 sm:inline">{text.admin.loginTitle}</Link>
+              <StudentPortalButton
+                locale={locale}
+                label={text.portal.button}
+                title={text.portal.title}
+                description={text.portal.description}
+                closeLabel={text.portal.close}
+                adminLabel={text.admin.loginTitle}
+              />
             </div>
           </div>
         </div>

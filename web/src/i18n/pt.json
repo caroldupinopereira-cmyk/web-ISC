@@ -59,6 +59,12 @@
     "infoTitle": "Informação",
     "accessTitle": "Admissão e Acesso"
   },
+  "portal": {
+    "button": "Portal do Estudante",
+    "title": "Portal do Estudante (Fase 3)",
+    "description": "O acesso do estudante (matrículas, notas e propinas) ainda não está ativo neste protótipo da Fase 1 e fica previsto para a Fase 3 após autorização do ISC.",
+    "close": "Fechar"
+  },
   "skipLink": "Saltar para o conteúdo principal",
   "home": "Início",
   "profile": "Perfil",
@@ -161,7 +167,36 @@
     "rectorTitle": "Mensagem do Reitor",
     "rectorMessage": "[ISI: mensagem oficial do Reitor do ISC]",
     "agendaTitle": "Agenda",
-    "agendaAll": "Ver toda a agenda"
+    "agendaAll": "Ver toda a agenda",
+    "statProgramsValue": "14",
+    "statProgramsLabel": "Cursos (ref. 2022)",
+    "statFacultiesValue": "3",
+    "statFacultiesLabel": "Faculdades / Graus",
+    "statStudentsValue": "[ISI]",
+    "statStudentsLabel": "Estudantes ativos",
+    "quickAdmissionsSub": "Iniciar informação de candidatura",
+    "quickProgramsSub": "Explorar áreas de estudo",
+    "quickProfileSub": "História, visão e missão",
+    "quickNewsSub": "Atualizações do campus",
+    "mastersCountLabel": "2 cursos (S2) · referência 2022",
+    "mastersSummary": "Programas de mestrado em Gestão Educacional e Tecnologia Educativa (referência 2022).",
+    "facultyLabel": "Faculdade / Grau",
+    "exploreFaculty": "Explorar cursos",
+    "campusEyebrow": "CAMPUS E IDENTIDADE",
+    "campusHighlightTitle": "Díli",
+    "campusHighlightSub": "Balide, Díli, Timor-Leste",
+    "campusPillars": [
+      { "num": "01", "title": "Visão institucional", "desc": "Referência em educação, ciência, tecnologia e arte" },
+      { "num": "02", "title": "Atividade estudantil", "desc": "Partilha e participação da comunidade académica" },
+      { "num": "03", "title": "Identidade e cores", "desc": "Azul, amarelo e preto na tradição institucional" }
+    ],
+    "admissionsEyebrow": "ADMISSÃO",
+    "admissionsDeadlineLabel": "CALENDÁRIO E PROPINAS",
+    "admissionsTabEducation": "Educação (S1)",
+    "admissionsTabHealth": "Saúde (S1/D3)",
+    "admissionsTabMasters": "Mestrado (S2)",
+    "admissionsTabNote": "Requisitos e prazos oficiais: [ISI].",
+    "newsEyebrow": "NOTÍCIAS E AVISOS"
   },
   "content": {
     "archiveLabel": "Referência histórica · 13 de novembro de 2017",
