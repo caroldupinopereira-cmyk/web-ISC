@@ -343,17 +343,6 @@ a:focus-visible {
   background: #fde047;
 }
 
-.hero-collage {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 0.625rem;
-}
-
-.hero-collage-tall {
-  grid-row: span 2;
-}
-
 .archive-notice {
   border-left: 4px solid var(--isc-blue);
   background: var(--isc-surface);

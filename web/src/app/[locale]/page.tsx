@@ -107,47 +107,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   ];
   const heroSection = (
     <section className="hero-showcase" aria-labelledby="welcome-heading">
-      <div className="site-container grid items-center gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <div className="hero-collage">
-            <div className="overflow-hidden rounded-lg border-2 border-white/25 bg-slate-900/40 shadow-lg">
-              <Image
-                src="/images/campus-hero.jpg"
-                alt={text.images.campusAlt}
-                width={1280}
-                height={720}
-                priority
-                sizes="(max-width: 1024px) 50vw, 280px"
-                className="h-36 w-full object-cover sm:h-44"
-              />
-            </div>
-            <div className="hero-collage-tall overflow-hidden rounded-lg border-2 border-white/25 bg-slate-900/40 shadow-lg">
-              <Image
-                src="/images/health-faculty.jpg"
-                alt={text.images.healthAlt}
-                width={1280}
-                height={720}
-                priority
-                sizes="(max-width: 1024px) 50vw, 280px"
-                className="h-full min-h-72 w-full object-cover"
-              />
-            </div>
-            <div className="overflow-hidden rounded-lg border-2 border-white/25 bg-slate-900/40 shadow-lg">
-              <Image
-                src="/images/education-faculty.jpg"
-                alt={text.images.educationAlt}
-                width={1280}
-                height={720}
-                priority
-                sizes="(max-width: 1024px) 50vw, 280px"
-                className="h-36 w-full object-cover sm:h-44"
-              />
-            </div>
-          </div>
-          <p className="mt-2.5 text-xs text-slate-300">{text.images.demoCaption}</p>
-        </div>
-
-        <div className="lg:col-span-6">
+      <div className="site-container">
+        <div className="max-w-3xl">
           <p className="mb-3 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200">
             {text.homeContent.eyebrow}
           </p>
@@ -163,7 +124,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="mt-4 text-xs font-bold uppercase tracking-wider text-sky-200">
             {text.homeContent.heroPillars}
           </p>
-          <p className="mt-4 max-w-xl leading-7 text-slate-100">{text.content.intro}</p>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-100">{text.content.intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link className="primary-action" href={`/${locale}/profil`}>{text.content.profileLink}</Link>
             <Link className="language-option" href={`/${locale}/pendaftaran`}>{text.homeContent.admissionsLink}</Link>
