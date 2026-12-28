@@ -17,7 +17,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="relative overflow-hidden bg-primary-deep">
         <Image src="/images/stitch/image-1.webp" alt={copy[116]} className="absolute inset-0 w-full h-full object-cover" fill preload sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary-deep/90 via-primary-deep/75 to-light-scrim/50"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl flex flex-col justify-between gap-section">
+        <div className="relative z-10 max-w-7xl mx-auto px-page-margin py-section flex flex-col justify-between gap-section">
           <div className="max-w-2xl flex flex-col items-start gap-gutter-md pt-gutter-lg">
             <span className="font-label text-label-lg text-accent-gold uppercase tracking-wider">{copy[17]}</span>
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary uppercase text-balance">{copy[18]}</h1>
@@ -26,38 +26,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="font-label text-label-lg uppercase">{copy[20]}</span>
               <span className="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_right</span>
             </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-lg">
-            <a href="#program" className="bg-primary-deep/85 hover:bg-primary-deep border-t-2 border-accent-gold p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
-              <span className="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">business_center</span>
-              <div className="flex flex-col gap-gutter-xs">
-                <h2 className="font-title text-title-md text-light-on-primary uppercase">{copy[21]}</h2>
-                <span className="font-body text-body-sm text-light-secondary-container inline-flex items-center gap-gutter-xs">
-                  {copy[22]}
-                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
-                </span>
-              </div>
-            </a>
-            <a href="#program" className="bg-primary-deep/85 hover:bg-primary-deep border-t-2 border-accent-gold p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
-              <span className="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">flight_takeoff</span>
-              <div className="flex flex-col gap-gutter-xs">
-                <h2 className="font-title text-title-md text-light-on-primary uppercase">{copy[23]}</h2>
-                <span className="font-body text-body-sm text-light-secondary-container inline-flex items-center gap-gutter-xs">
-                  {copy[22]}
-                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
-                </span>
-              </div>
-            </a>
-            <a href="#program" className="bg-primary-deep/85 hover:bg-primary-deep border-t-2 border-accent-gold p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change">
-              <span className="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">computer</span>
-              <div className="flex flex-col gap-gutter-xs">
-                <h2 className="font-title text-title-md text-light-on-primary uppercase">{copy[24]}</h2>
-                <span className="font-body text-body-sm text-light-secondary-container inline-flex items-center gap-gutter-xs">
-                  {copy[22]}
-                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
-                </span>
-              </div>
-            </a>
           </div>
         </div>
       </section>
