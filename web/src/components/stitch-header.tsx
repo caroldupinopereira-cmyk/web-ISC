@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { locales, type Locale } from "@/i18n/config";
 
 export type HeaderNavItem = {
@@ -65,6 +65,8 @@ export function StitchHeader({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -77,6 +79,13 @@ export function StitchHeader({
 
   return (
     <div
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          event.preventDefault();
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled ? "shadow-[0_4px_30px_-5px_rgba(0,0,0,0.22)]" : ""
       }`}
@@ -102,15 +111,15 @@ export function StitchHeader({
             ))}
           </nav>
           <div className="flex items-center gap-gutter-md">
-            <a
-              href="#portal-development"
+            <Link
+              href={`/${locale}/portal`}
               aria-label={iconLabels[0]}
               className="text-light-on-primary hover:text-accent-gold transition-colors duration-state-change ease-state-change"
             >
               <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
                 school
               </span>
-            </a>
+            </Link>
             <Link
               href={`/${locale}/pengumuman`}
               aria-label={iconLabels[1]}
@@ -251,9 +260,11 @@ export function StitchHeader({
             </span>
 
             <button
+              ref={menuButton}
               type="button"
               aria-label={menuOpen ? megaMenu.toggleClose : megaMenu.toggleOpen}
               aria-expanded={menuOpen}
+              aria-controls={menuId}
               onClick={() => setMenuOpen((prev) => !prev)}
               className="my-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-white/70 bg-primary-deep/40 text-light-on-primary transition hover:border-accent-gold hover:bg-primary-deep cursor-pointer"
             >
@@ -271,6 +282,9 @@ export function StitchHeader({
         </nav>
 
         <div
+          id={menuId}
+          inert={!menuOpen}
+          aria-hidden={!menuOpen}
           className={`bg-primary-deep text-light-on-primary overflow-hidden transition-all duration-300 ${
             menuOpen ? "max-h-[540px] border-b-2 border-accent-gold opacity-100" : "max-h-0 opacity-0"
           }`}
@@ -288,6 +302,7 @@ export function StitchHeader({
                       <li key={`${column.title}-${link.label}`}>
                         <Link
                           href={href}
+                          tabIndex={menuOpen ? undefined : -1}
                           onClick={() => setMenuOpen(false)}
                           className="inline-block py-0.5 font-body text-body-sm text-light-on-primary/90 hover:text-accent-gold hover:underline"
                         >

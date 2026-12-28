@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { StitchHeader } from "@/components/stitch-header";
 import { dictionaries, type Locale } from "@/i18n/config";
 
 export function StitchPublicFrame({ locale, active, sectionPath, children }: {
   locale: Locale;
-  active: "home" | "about" | "faculties" | "news" | "announcements" | "activities" | "admissions" | "contact";
+  active: "home" | "about" | "faculties" | "news" | "announcements" | "activities" | "admissions" | "contact" | "portal";
   sectionPath?: string;
   children: ReactNode;
 }) {
@@ -21,6 +20,7 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
             : active === "activities" ? "/kegiatan"
               : active === "admissions" ? "/pendaftaran"
                 : active === "contact" ? "/kontak"
+                  : active === "portal" ? "/portal"
                   : "";
   const langPath = sectionPath ?? fallbackPath;
   const items = [
@@ -31,7 +31,7 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
     { key: "activities", text: copy[12], href: `/${locale}/kegiatan`, active: "activities" },
     { key: "announcements", text: copy[13], href: `/${locale}/pengumuman`, active: "announcements" },
     { key: "news", text: copy[14], href: `/${locale}/berita`, active: "news" },
-    ...(active === "home" ? [{ key: "portal", text: copy[15], href: "#portal-development", active: "portal" }] : []),
+    { key: "portal", text: copy[15], href: `/${locale}/portal`, active: "portal" },
     { key: "contact", text: copy[16], href: `/${locale}/kontak`, active: "contact" },
   ];
   return <div className="stitch-exact">
@@ -73,8 +73,5 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
         </div>
       </footer>
     </div>
-    <aside id="portal-development" className="exact-development" aria-label={text.portalTitle}>
-      <div><h2>{text.portalTitle}</h2><p>{dictionary.stitch.inDevelopment}</p><Link href="#beranda">{text.close}</Link></div>
-    </aside>
   </div>;
 }

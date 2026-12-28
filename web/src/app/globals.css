@@ -378,11 +378,6 @@ button:focus-visible {
 .exact-form-note { font-size: 11px; color: #406370; border-left: 2px solid #f7be1d; padding-left: 8px; }
 .exact-demo-fields { display: contents; }
 .exact-form-success { background: #c3e8f8; border: 1px solid #00647c; border-radius: 4px; padding: 16px; color: #004e61; font-size: 12px; }
-.exact-development { display: none; }
-.exact-development:target { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; padding: 24px; background: #002f40dd; }
-.exact-development > div { background: white; padding: 32px; border-top: 4px solid #f7be1d; border-radius: 8px; max-width: 480px; }
-.exact-development h2 { font-size: 24px; margin-bottom: 16px; }
-.exact-development a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: #00647c; text-decoration: underline; }
 
 html {
   scroll-behavior: smooth;

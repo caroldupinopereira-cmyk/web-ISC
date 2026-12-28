@@ -607,7 +607,31 @@
     "tuitionLabel": "Propina por Semestre",
     "graduateDegreeLabel": "Grau Académico",
     "applyButton": "Candidatar-se a Este Curso",
-    "backButton": "Voltar à Lista de Cursos"
+    "backButton": "Voltar à Lista de Cursos",
+    "metadata": {
+      "degreeLabels": {
+        "S1": "Licenciatura (S1)",
+        "S2": "Mestrado (S2)",
+        "D3": "Diploma (D3)"
+      },
+      "duration": "{count} semestres",
+      "credits": "{count} créditos",
+      "accreditation": "Acreditação {grade}",
+      "tuition": "${amount} / semestre",
+      "heads": {
+        "education": "Dr. Sebastião Pereira, M.Pd.",
+        "health": "Dra. Domingas Ximenes, M.Kes.",
+        "masters": "Prof. Dr. Mateus da Costa, M.Ed."
+      },
+      "graduateTitles": {
+        "masters": "M.Pd.",
+        "diploma": "A.Md.Keb.",
+        "nursing": "S.Kep.",
+        "informatics": "S.Kom.",
+        "economics": "S.E.",
+        "education": "S.Pd."
+      }
+    }
   },
   "programItems": [
     {
@@ -1254,7 +1278,7 @@
         "links": [
           { "label": "Portal de Candidatura", "path": "/pendaftaran" },
           { "label": "Calendário & Propinas", "path": "/pendaftaran" },
-          { "label": "Portal do Campus", "path": "#portal-development" }
+          { "label": "Portal do Campus", "path": "/portal" }
         ]
       },
       {
@@ -1264,6 +1288,73 @@
           { "label": "Avisos Oficiais", "path": "/pengumuman" },
           { "label": "Atividades Estudantis", "path": "/kegiatan" }
         ]
+      }
+    ]
+  },
+  "campusPortal": {
+    "eyebrow": "Sistema de informação integrado",
+    "title": "Portal do campus Instituto Superior Cristal",
+    "intro": "Nenhum serviço do portal está disponível, incluindo os portais de estudantes e docentes. Todos os módulos estão em desenvolvimento e ainda não podem ser utilizados.",
+    "description": "Futuro ponto de acesso aos serviços académicos e administrativos digitais da comunidade ISC.",
+    "brandCaption": "Portal de informação do campus",
+    "logoAlt": "Logótipo do Instituto Superior Cristal",
+    "imageAlt": "Imagem ilustrativa de um campus — não representa o campus ISC",
+    "modulesLabel": "Módulos do portal do campus",
+    "comingSoon": "Em desenvolvimento",
+    "modules": [
+      {
+        "id": "admission",
+        "title": "Admissão",
+        "description": "Sistema de candidatura de estudantes",
+        "icon": "how_to_reg"
+      },
+      {
+        "id": "registration",
+        "title": "Matrícula",
+        "description": "Sistema de matrícula de estudantes",
+        "icon": "assignment_turned_in"
+      },
+      {
+        "id": "payments",
+        "title": "Pagamentos",
+        "description": "Sistema de pagamentos dos estudantes",
+        "icon": "payments"
+      },
+      {
+        "id": "academic",
+        "title": "Académico",
+        "description": "Sistema de gestão académica interna",
+        "icon": "account_balance"
+      },
+      {
+        "id": "academic-portal",
+        "title": "Portal",
+        "description": "Portal académico de estudantes e docentes",
+        "icon": "school"
+      },
+      {
+        "id": "mobile",
+        "title": "mCampus",
+        "description": "Aplicação móvel do portal do estudante",
+        "icon": "smartphone"
+      },
+      {
+        "id": "dashboard",
+        "title": "Painel",
+        "description": "Painel de informação executiva",
+        "icon": "monitoring"
+      },
+      {
+        "id": "alumni",
+        "title": "Antigos estudantes",
+        "description": "Sistema de informação dos antigos estudantes",
+        "icon": "groups"
+      },
+      {
+        "id": "alumni-portal",
+        "title": "Portal de antigos estudantes",
+        "description": "Portal de serviços dos antigos estudantes",
+        "icon": "workspace_premium"
       }
     ]
   }

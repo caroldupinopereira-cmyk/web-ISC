@@ -23,7 +23,7 @@ try {
   assert.equal(new URL(root.headers.get("location"), base).pathname, "/tet");
   // Redirect Next.js tidak membawa header halaman; periksa header di tujuan.
   for (const locale of ["tet", "pt"]) {
-    for (const path of ["", "/profil", "/program-studi", "/pendaftaran", "/berita", "/pengumuman", "/kegiatan"]) {
+    for (const path of ["", "/profil", "/program-studi", "/pendaftaran", "/berita", "/pengumuman", "/kegiatan", "/portal"]) {
       const response = await get(`/${locale}${path}`);
       assert.equal(response.status, 200, `${locale}${path}`);
       headers(response);

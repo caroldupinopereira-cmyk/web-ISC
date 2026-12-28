@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { dictionaries, isLocale, type Locale } from "@/i18n/config";
 import { getNewsDemoImage } from "@/lib/demo-images";
 import { getPosts } from "@/lib/posts";
+import { selectPublicContent } from "@/lib/public-content";
 import type { Collection } from "@/lib/posts-api";
 import { ActivitiesBrowser, type ActivityCardItem, type ActivityCategory } from "./activities-browser";
 import { AnnouncementsBrowser, type AnnouncementCardItem, type AnnouncementCategory } from "./announcements-browser";
@@ -70,19 +71,15 @@ async function NewsListStitch({ locale }: { locale: Locale }) {
     };
   });
 
-  const dbSlugs = new Set(dbCards.map((c) => c.slug));
-  const cards: NewsCardItem[] = [
-    ...dbCards,
-    ...stitchCards.filter((c) => !dbSlugs.has(c.slug)),
-  ];
+  const cards = selectPublicContent(result.source, dbCards, stitchCards);
   const popular = cards.slice(0, 3);
-  const agenda = activitiesResult.posts.length >= 3
-    ? activitiesResult.posts.slice(0, 3).map((item) => ({
+  const agenda = selectPublicContent(activitiesResult.source,
+    activitiesResult.posts.slice(0, 3).map((item) => ({
         slug: item.slug,
         dateText: formatPostDate(locale, item.publishedAt, dict.activities.datePlaceholder),
         title: item.title,
-      }))
-    : pageText.stitchAgenda;
+      })),
+    pageText.stitchAgenda);
   const noticeText = result.source === "error" ? state.error : result.source === "supabase" ? state.databaseNotice : state.demoNotice;
 
   const sidebar = (
@@ -230,8 +227,7 @@ async function AnnouncementsListStitch({ locale }: { locale: Locale }) {
     refCode: item.refCode,
     category: item.category as AnnouncementCategory,
   }));
-  const dbSlugs = new Set(dbItems.map((c) => c.slug));
-  const items = [...dbItems, ...stitchItems.filter((c) => !dbSlugs.has(c.slug))];
+  const items = selectPublicContent(result.source, dbItems, stitchItems);
 
   return (
     <StitchPublicFrame locale={locale} active="announcements" sectionPath="/pengumuman">
@@ -321,8 +317,7 @@ async function ActivitiesListStitch({ locale }: { locale: Locale }) {
     imageAlt: dict.images.diliAlt,
     category: item.category as ActivityCategory,
   }));
-  const dbSlugs = new Set(dbItems.map((c) => c.slug));
-  const items = [...dbItems, ...stitchItems.filter((c) => !dbSlugs.has(c.slug))];
+  const items = selectPublicContent(result.source, dbItems, stitchItems);
 
   return (
     <StitchPublicFrame locale={locale} active="activities" sectionPath="/kegiatan">
@@ -401,8 +396,8 @@ async function NewsDetailStitch({ locale, slug }: { locale: Locale; slug: string
       </StitchPublicFrame>
     );
   }
-  const dbPost = result.posts[0];
-  const stitchMatch = dict.newsPage.stitchItems.find((item) => item.slug === slug);
+  const dbPost = result.source === "supabase" ? result.posts[0] : undefined;
+  const stitchMatch = result.source === "demo" ? dict.newsPage.stitchItems.find((item) => item.slug === slug) : undefined;
   if (!dbPost && !stitchMatch) notFound();
   const post = dbPost ?? {
     slug: stitchMatch!.slug,
@@ -499,8 +494,8 @@ async function AnnouncementsDetailStitch({ locale, slug }: { locale: Locale; slu
       </StitchPublicFrame>
     );
   }
-  const dbPost = result.posts[0];
-  const stitchMatch = dict.announcementsPage.stitchItems.find((item) => item.slug === slug);
+  const dbPost = result.source === "supabase" ? result.posts[0] : undefined;
+  const stitchMatch = result.source === "demo" ? dict.announcementsPage.stitchItems.find((item) => item.slug === slug) : undefined;
   if (!dbPost && !stitchMatch) notFound();
   const post = dbPost ?? {
     slug: stitchMatch!.slug,
@@ -578,8 +573,8 @@ async function ActivitiesDetailStitch({ locale, slug }: { locale: Locale; slug: 
       </StitchPublicFrame>
     );
   }
-  const dbPost = result.posts[0];
-  const stitchMatch = dict.activitiesPage.stitchItems.find((item) => item.slug === slug);
+  const dbPost = result.source === "supabase" ? result.posts[0] : undefined;
+  const stitchMatch = result.source === "demo" ? dict.activitiesPage.stitchItems.find((item) => item.slug === slug) : undefined;
   if (!dbPost && !stitchMatch) notFound();
   const post = dbPost ?? {
     slug: stitchMatch!.slug,

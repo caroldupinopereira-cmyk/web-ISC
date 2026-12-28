@@ -38,3 +38,21 @@ informasi kampus yang sudah diverifikasi. Filter kategori memperbarui kartu
 dan jumlah program. Tombol pendaftaran mengarah ke bagian pendaftaran beranda.
 Header/footer dipakai bersama melalui `StitchPublicFrame`. Halaman detail
 program yang sudah ada tetap tersedia; desain detail belum dirombak pada langkah ini.
+
+## Pemisahan konten publik
+
+Beranda tetap memakai contoh desain. Daftar/detail berita, pengumuman, dan kegiatan
+memakai contoh Stitch hanya ketika Supabase belum dikonfigurasi. Saat Supabase
+aktif, database menjadi satu-satunya sumber publikasi: hasil kosong tetap kosong,
+dan publikasi yang dihapus atau menjadi draft tidak diganti contoh lokal.
+Kesalahan koneksi ditampilkan sebagai kesalahan tanpa menampilkan contoh pengganti.
+Daftar ikon yang sudah disertakan dalam font lokal ada di `material-symbols-icons.json`.
+
+## Menu Portal
+
+Menu utama, ikon portal pada bilah atas, dan mega-menu mengarah ke `/tet/portal`
+atau `/pt/portal`. Halaman mengikuti susunan sembilan kartu dalam ZIP portal
+`stitch_campus_website_redesign (3).zip`. Semua kartu bersifat statis dan menampilkan label dalam pengembangan. Tidak ada
+kartu yang dapat diklik, termasuk portal mahasiswa dan dosen; tidak ada tombol masuk.
+Tidak ada login mahasiswa/dosen, pembayaran, penyimpanan data atau layanan portal
+yang diaktifkan. Logo/foto memakai aset contoh yang sudah tersedia.

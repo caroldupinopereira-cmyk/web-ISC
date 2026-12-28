@@ -607,7 +607,31 @@
     "tuitionLabel": "Propina kada Semestre",
     "graduateDegreeLabel": "Grau / Titulasaun",
     "applyButton": "Rejista ba Programa Estudu ida-ne'e",
-    "backButton": "Fila ba Lista Fakuldade"
+    "backButton": "Fila ba Lista Fakuldade",
+    "metadata": {
+      "degreeLabels": {
+        "S1": "Lisensiatura (S1)",
+        "S2": "Mestradu (S2)",
+        "D3": "Diploma (D3)"
+      },
+      "duration": "{count} semestre",
+      "credits": "{count} kréditu",
+      "accreditation": "Akreditasaun {grade}",
+      "tuition": "${amount} / semestre",
+      "heads": {
+        "education": "Dr. Sebastião Pereira, M.Pd.",
+        "health": "Dra. Domingas Ximenes, M.Kes.",
+        "masters": "Prof. Dr. Mateus da Costa, M.Ed."
+      },
+      "graduateTitles": {
+        "masters": "M.Pd.",
+        "diploma": "A.Md.Keb.",
+        "nursing": "S.Kep.",
+        "informatics": "S.Kom.",
+        "economics": "S.E.",
+        "education": "S.Pd."
+      }
+    }
   },
   "programItems": [
     {
@@ -1254,7 +1278,7 @@
         "links": [
           { "label": "Portál Rejistu Estudante", "path": "/pendaftaran" },
           { "label": "Oráriu & Kustu Ezemplu", "path": "/pendaftaran" },
-          { "label": "Portál Kampus", "path": "#portal-development" }
+          { "label": "Portál Kampus", "path": "/portal" }
         ]
       },
       {
@@ -1264,6 +1288,73 @@
           { "label": "Avizu Ofisiál", "path": "/pengumuman" },
           { "label": "Atividade Estudante", "path": "/kegiatan" }
         ]
+      }
+    ]
+  },
+  "campusPortal": {
+    "eyebrow": "Sistema informasaun integradu",
+    "title": "Portal kampus Instituto Superior Cristal",
+    "intro": "Servisu portal hotu seidauk disponivel, inklui portal estudante no dosente. Módulu hotu sei dezenvolve hela no seidauk bele uza.",
+    "description": "Fatin asesu planeadu ba servisu akadémiku no administrasaun dijitál komunidade ISC.",
+    "brandCaption": "Portal informasaun kampus",
+    "logoAlt": "Logótipu Instituto Superior Cristal",
+    "imageAlt": "Imajen ilustrativa kampus — la reprezenta kampus ISC",
+    "modulesLabel": "Módulu portal kampus",
+    "comingSoon": "Sei dezenvolve hela",
+    "modules": [
+      {
+        "id": "admission",
+        "title": "Admisaun",
+        "description": "Sistema inskrisaun estudante foun",
+        "icon": "how_to_reg"
+      },
+      {
+        "id": "registration",
+        "title": "Matríkula",
+        "description": "Sistema matríkula estudante",
+        "icon": "assignment_turned_in"
+      },
+      {
+        "id": "payments",
+        "title": "Pagamentu",
+        "description": "Sistema pagamentu estudante",
+        "icon": "payments"
+      },
+      {
+        "id": "academic",
+        "title": "Akadémiku",
+        "description": "Sistema jestaun akadémika interna",
+        "icon": "account_balance"
+      },
+      {
+        "id": "academic-portal",
+        "title": "Portal",
+        "description": "Portal akadémiku estudante no dosente",
+        "icon": "school"
+      },
+      {
+        "id": "mobile",
+        "title": "mCampus",
+        "description": "Aplikasaun móvel portal estudante",
+        "icon": "smartphone"
+      },
+      {
+        "id": "dashboard",
+        "title": "Painél",
+        "description": "Painél informasaun ezekutiva",
+        "icon": "monitoring"
+      },
+      {
+        "id": "alumni",
+        "title": "Alumni",
+        "description": "Sistema informasaun antigu estudante",
+        "icon": "groups"
+      },
+      {
+        "id": "alumni-portal",
+        "title": "Portal alumni",
+        "description": "Portal servisu antigu estudante",
+        "icon": "workspace_premium"
       }
     ]
   }

@@ -18,35 +18,19 @@ function getProgramMetadata(
   const isS2 = program.degree === "S2";
   const isD3 = program.degree === "D3";
 
-  const degreeLabel = isS2
-    ? locale === "tet" ? "Mestradu (S2)" : "Mestrado (S2)"
-    : isD3
-      ? "Diploma (D3)"
-      : locale === "tet" ? "Lisensiatura (S1)" : "Licenciatura (S1)";
-
-  const duration = isS2 ? "4 Semestre" : isD3 ? "6 Semestre" : "8 Semestre";
-  const credits = isS2 ? "42 SKS" : isD3 ? "110 SKS" : "144 SKS";
-  const accreditation = program.faculty === "masters" ? "Peringkat B" : "Peringkat A";
-  const tuition = isS2 ? "$480 / Sem" : "$320 / Sem";
-
-  const head =
-    program.faculty === "education"
-      ? "Dr. Sebastião Pereira, M.Pd."
-      : program.faculty === "health"
-        ? "Dra. Domingas Ximenes, M.Kes."
-        : "Prof. Dr. Mateus da Costa, M.Ed.";
-
-  const graduateTitle = isS2
-    ? "M.Pd."
-    : isD3
-      ? "A.Md.Keb."
-      : program.slug === "enfermajen"
-        ? "S.Kep."
-        : program.slug === "informatika"
-          ? "S.Kom."
-          : program.slug === "ekonomia-kontabilidade"
-            ? "S.E."
-            : "S.Pd.";
+  const copy = dictionaries[locale].programDetails.metadata;
+  const degreeLabel = copy.degreeLabels[isS2 ? "S2" : isD3 ? "D3" : "S1"];
+  const duration = copy.duration.replace("{count}", isS2 ? "4" : isD3 ? "6" : "8");
+  const credits = copy.credits.replace("{count}", isS2 ? "42" : isD3 ? "110" : "144");
+  const accreditation = copy.accreditation.replace("{grade}", program.faculty === "masters" ? "B" : "A");
+  const tuition = copy.tuition.replace("{amount}", isS2 ? "480" : "320");
+  const head = copy.heads[program.faculty];
+  const graduateTitle = isS2 ? copy.graduateTitles.masters
+    : isD3 ? copy.graduateTitles.diploma
+      : program.slug === "enfermajen" ? copy.graduateTitles.nursing
+        : program.slug === "informatika" ? copy.graduateTitles.informatics
+          : program.slug === "ekonomia-kontabilidade" ? copy.graduateTitles.economics
+            : copy.graduateTitles.education;
 
   return { degreeLabel, duration, credits, accreditation, tuition, head, graduateTitle };
 }
