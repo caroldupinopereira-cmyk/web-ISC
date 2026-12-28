@@ -81,12 +81,12 @@ export function StitchHeader({
         scrolled ? "shadow-[0_4px_30px_-5px_rgba(0,0,0,0.22)]" : ""
       }`}
     >
-      <div
-        className={`bg-primary-deep text-light-on-primary transition-all duration-300 overflow-hidden ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-32 opacity-100"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div className="bg-primary-deep text-light-on-primary transition-all duration-300">
+        <div
+          className={`max-w-7xl mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md transition-all duration-300 ${
+            scrolled ? "py-gutter-xs" : "py-gutter-sm"
+          }`}
+        >
           <p className="font-body text-body-sm text-light-on-primary">{topTagline}</p>
           <nav aria-label={languageLabel} className="exact-language-switch">
             {locales.map((language) => (
@@ -255,11 +255,17 @@ export function StitchHeader({
               aria-label={menuOpen ? megaMenu.toggleClose : megaMenu.toggleOpen}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="my-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-white/60 bg-primary-deep/40 text-light-on-primary transition hover:border-accent-gold hover:bg-primary-deep cursor-pointer"
+              className="my-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-white/70 bg-primary-deep/40 text-light-on-primary transition hover:border-accent-gold hover:bg-primary-deep cursor-pointer"
             >
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                {menuOpen ? "close" : "format_list_bulleted"}
-              </span>
+              {menuOpen ? (
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
             </button>
           </div>
         </nav>
