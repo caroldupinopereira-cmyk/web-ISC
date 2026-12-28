@@ -59,17 +59,21 @@ export async function SectionPage({ params, section }: {
             <section className="content-card border-t-4 border-t-[#0f2f44]">
               <h2 className="text-xl font-bold text-slate-900">{text.content.admissionsInfoTitle}</h2>
               <dl className="mt-4 space-y-3">
-                <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                  <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsReqLabel}</dt>
+                  <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.content.admissionsReqValue}</dd>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                   <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsScheduleLabel}</dt>
                   <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.placeholder}</dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                   <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsFeeLabel}</dt>
                   <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.placeholder}</dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                   <dt className="text-sm font-semibold text-slate-800">{text.content.admissionsChannelLabel}</dt>
-                  <dd className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">{text.placeholder}</dd>
+                  <dd className="text-xs font-semibold text-slate-700">{text.content.admissionsChannelValue}</dd>
                 </div>
               </dl>
             </section>

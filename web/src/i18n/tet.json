@@ -184,14 +184,17 @@
     "degreeNote": "Lista bazeia ba anúnsiu 2022: S1 ba Fakuldade Edukasaun, S1/D3 ba Fakuldade Saúde, no S2 ba Mestradu. Informasaun atuál hein konfirmasaun husi ISC.",
     "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: [ISI]. Labele uza informasaun arkivu 2017 ba kandidatura atuál.",
     "admissionsInfoTitle": "Informasaun ofisiál ne'ebé presiza konfirmasaun",
-    "admissionsScheduleLabel": "Kalendáriu kandidatura",
-    "admissionsFeeLabel": "Propina no kustu",
-    "admissionsChannelLabel": "Kanál no kontaktu ofisiál",
-    "admissionsStepsTitle": "Etapa kandidatura (ezemplu protótipu)",
+    "admissionsReqLabel": "Rekizitu",
+    "admissionsReqValue": "[ISI: dokumentu ne'ebé presiza]",
+    "admissionsScheduleLabel": "Ajenda",
+    "admissionsFeeLabel": "Propina",
+    "admissionsChannelLabel": "Kontaktu",
+    "admissionsChannelValue": "Balide, Dili · [ISI: email / telefone]",
+    "admissionsStepsTitle": "Oinsá atu rejista",
     "admissionsSteps": [
-      "Konfirma programa estudu no rekizitu ofisiál: [ISI].",
-      "Prepara dokumentu kandidatura ne'ebé ISC husu: [ISI].",
-      "Submete kandidatura liuhusi kanál ofisiál ISC: [ISI]."
+      "Hili kursu",
+      "Prepara dokumentu",
+      "Entrega rejistu iha fatin ne'ebé ISC fó sai"
     ],
     "admissionsFutureTitle": "Planu ba oin (Faze 2)",
     "admissionsFutureNote": "Formuláriu kandidatura online no haruka dokumentu seidauk loke iha protótipu Faze 1 ne'e no sei prepara iha faze tuirmai depois aprovasaun husi ISC."

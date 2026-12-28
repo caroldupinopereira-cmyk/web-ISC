@@ -184,14 +184,17 @@
     "degreeNote": "Lista baseada num anúncio de 2022: S1 para a Faculdade de Educação, S1/D3 para a Faculdade de Saúde e S2 para Mestrado. A oferta atual aguarda confirmação do ISC.",
     "admissionsNote": "Calendário, propinas, contactos e ligação oficial de candidatura: [ISI]. As informações do arquivo de 2017 não devem ser utilizadas para uma candidatura atual.",
     "admissionsInfoTitle": "Informação oficial a confirmar",
-    "admissionsScheduleLabel": "Calendário de candidatura",
-    "admissionsFeeLabel": "Propinas e taxas",
-    "admissionsChannelLabel": "Canal e contactos oficiais",
-    "admissionsStepsTitle": "Passos de candidatura (exemplo de protótipo)",
+    "admissionsReqLabel": "Requisitos",
+    "admissionsReqValue": "[ISI: documentos exigidos]",
+    "admissionsScheduleLabel": "Agenda",
+    "admissionsFeeLabel": "Propinas",
+    "admissionsChannelLabel": "Contacto",
+    "admissionsChannelValue": "Balide, Dili · [ISI: email / telefone]",
+    "admissionsStepsTitle": "Como se inscrever",
     "admissionsSteps": [
-      "Confirmar os cursos e requisitos oficiais: [ISI].",
-      "Preparar os documentos solicitados pelo ISC: [ISI].",
-      "Submeter a candidatura através do canal oficial do ISC: [ISI]."
+      "Escolher o curso",
+      "Preparar os documentos",
+      "Entregar a inscrição no local indicado pelo ISC"
     ],
     "admissionsFutureTitle": "Plano de continuidade (Fase 2)",
     "admissionsFutureNote": "O formulário de candidatura online e o envio de documentos ainda não estão ativos neste protótipo da Fase 1 e ficam previstos para uma etapa posterior após autorização do ISC."
