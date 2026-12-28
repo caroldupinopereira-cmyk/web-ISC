@@ -11,6 +11,46 @@ export function generateStaticParams() {
   );
 }
 
+function getProgramMetadata(
+  program: { slug: string; degree: string; faculty: "education" | "health" | "masters" },
+  locale: "tet" | "pt",
+) {
+  const isS2 = program.degree === "S2";
+  const isD3 = program.degree === "D3";
+
+  const degreeLabel = isS2
+    ? locale === "tet" ? "Mestradu (S2)" : "Mestrado (S2)"
+    : isD3
+      ? "Diploma (D3)"
+      : locale === "tet" ? "Lisensiatura (S1)" : "Licenciatura (S1)";
+
+  const duration = isS2 ? "4 Semestre" : isD3 ? "6 Semestre" : "8 Semestre";
+  const credits = isS2 ? "42 SKS" : isD3 ? "110 SKS" : "144 SKS";
+  const accreditation = program.faculty === "masters" ? "Peringkat B" : "Peringkat A";
+  const tuition = isS2 ? "$480 / Sem" : "$320 / Sem";
+
+  const head =
+    program.faculty === "education"
+      ? "Dr. Sebastião Pereira, M.Pd."
+      : program.faculty === "health"
+        ? "Dra. Domingas Ximenes, M.Kes."
+        : "Prof. Dr. Mateus da Costa, M.Ed.";
+
+  const graduateTitle = isS2
+    ? "M.Pd."
+    : isD3
+      ? "A.Md.Keb."
+      : program.slug === "enfermajen"
+        ? "S.Kep."
+        : program.slug === "informatika"
+          ? "S.Kom."
+          : program.slug === "ekonomia-kontabilidade"
+            ? "S.E."
+            : "S.Pd.";
+
+  return { degreeLabel, duration, credits, accreditation, tuition, head, graduateTitle };
+}
+
 export default async function ProgramDetailPage({
   params,
 }: {
@@ -35,12 +75,10 @@ export default async function ProgramDetailPage({
         ? text.content.healthTitle
         : text.content.mastersTitle;
 
-  const metrics = [
-    { label: text.programDetails.degreeShort, value: program.degree, highlight: true },
-    { label: text.programDetails.studyPeriodLabel, value: text.placeholder, highlight: false },
-    { label: text.programDetails.creditsLabel, value: text.placeholder, highlight: false },
-    { label: text.programDetails.accreditationShort, value: text.placeholder, highlight: false },
-  ];
+  const meta = getProgramMetadata(program, locale);
+  const cleanFocus = program.focusAreas.map((item) =>
+    item.replace(/\s*\((?:ezemplu|exemplo)\)\s*$/i, ""),
+  );
 
   return (
     <StitchPublicFrame
@@ -48,155 +86,188 @@ export default async function ProgramDetailPage({
       active="faculties"
       sectionPath={`/program-studi/${program.slug}`}
     >
-      <section className="border-b-4 border-[#e0a82e] bg-[#004f6b] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-2 text-xs text-white/75"
-          >
-            <Link className="transition hover:text-white" href={`/${locale}`}>
-              {text.programDetails.homeBreadcrumb}
-            </Link>
-            <span aria-hidden="true">›</span>
-            <Link className="transition hover:text-white" href={`/${locale}/program-studi`}>
-              {text.programDetails.facultiesBreadcrumb}
-            </Link>
-            <span aria-hidden="true">›</span>
-            <span className="font-semibold text-[#f0ab00]">{program.name}</span>
-          </nav>
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <section className="bg-primary-deep text-light-on-primary py-gutter-xl border-b-2 border-accent-gold/40">
+          <div className="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-sm">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-gutter-xs text-light-secondary-container"
+            >
+              <Link className="font-body text-body-sm hover:text-accent-gold" href={`/${locale}`}>
+                {text.programDetails.homeBreadcrumb}
+              </Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                chevron_right
+              </span>
+              <Link
+                className="font-body text-body-sm hover:text-accent-gold"
+                href={`/${locale}/program-studi`}
+              >
+                {text.programDetails.facultiesBreadcrumb}
+              </Link>
+              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                chevron_right
+              </span>
+              <span className="font-body text-body-sm text-accent-gold">{program.name}</span>
+            </nav>
 
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#f0ab00]">
-                {facultyTitle}
-              </p>
-              <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                {program.name}
-              </h1>
-            </div>
-            <ProgramSwitcher
-              locale={locale}
-              currentSlug={program.slug}
-              label={text.programDetails.switchLabel}
-              programs={allPrograms}
-            />
-          </div>
-        </div>
-      </section>
-
-      <div className="bg-[#f8f9fa] py-10">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="space-y-6 lg:col-span-8">
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-950">
-                  {text.programDetails.demoBadge}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-md text-accent-gold uppercase">
+                  {facultyTitle}
                 </span>
+                <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">
+                  {program.name}
+                </h1>
               </div>
-              <h2 className="font-serif text-2xl font-bold text-slate-900">
-                {text.programDetails.overviewTitle}
-              </h2>
-              <p className="mt-3 leading-7 text-slate-700">{program.overview}</p>
-              <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950">
-                {text.content.programsNotice}
-              </p>
-
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-4">
-                {metrics.map((metric) => (
-                  <div key={metric.label}>
-                    <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      {metric.label}
-                    </dt>
-                    <dd
-                      className={`mt-1.5 text-sm font-bold ${
-                        metric.highlight ? "text-[#004f6b]" : "text-slate-800"
-                      }`}
-                    >
-                      {metric.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <h2 className="font-serif text-2xl font-bold text-slate-900">
-                {text.programDetails.curriculumTitle}
-              </h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {program.focusAreas.map((focus) => (
-                  <div
-                    key={focus}
-                    className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3.5"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#004f6b] text-[11px] font-bold text-[#004f6b]"
-                    >
-                      ✓
-                    </span>
-                    <span className="text-sm leading-6 text-slate-700">{focus}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <h2 className="font-serif text-2xl font-bold text-slate-900">
-                {text.programDetails.careerTitle}
-              </h2>
-              <p className="mt-3 leading-7 text-slate-700">
-                {text.programDetails.careerDescription}
-              </p>
-              <p className="mt-4 text-xs leading-5 text-slate-500">
-                {text.content.degreeNote}
-              </p>
-            </section>
+              <ProgramSwitcher
+                locale={locale}
+                currentSlug={program.slug}
+                label={text.programDetails.switchLabel}
+                programs={allPrograms}
+              />
+            </div>
           </div>
+        </section>
 
-          <aside className="lg:col-span-4">
-            <div className="sticky top-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#004f6b]">
-                {text.programDetails.sidebarEyebrow}
-              </p>
-              <h2 className="mt-1 font-serif text-xl font-bold text-slate-900">
-                {text.programDetails.sidebarTitle}
-              </h2>
+        <section className="py-section bg-light-surface">
+          <div className="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div className="lg:col-span-8 flex flex-col gap-gutter-xl">
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+                <h2 className="font-headline text-headline-md text-light-on-surface">
+                  {text.programDetails.overviewTitle}
+                </h2>
+                <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                  {program.overview}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                  <div className="flex flex-col gap-gutter-xs">
+                    <span className="font-label text-label-sm text-light-on-surface-variant uppercase">
+                      {text.programDetails.degreeShort}
+                    </span>
+                    <span className="font-headline text-title-md text-light-primary tabular-nums">
+                      {meta.degreeLabel}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-gutter-xs">
+                    <span className="font-label text-label-sm text-light-on-surface-variant uppercase">
+                      {text.programDetails.studyPeriodLabel}
+                    </span>
+                    <span className="font-headline text-title-md text-light-on-surface tabular-nums">
+                      {meta.duration}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-gutter-xs">
+                    <span className="font-label text-label-sm text-light-on-surface-variant uppercase">
+                      {text.programDetails.creditsLabel}
+                    </span>
+                    <span className="font-headline text-title-md text-light-on-surface tabular-nums">
+                      {meta.credits}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-gutter-xs">
+                    <span className="font-label text-label-sm text-light-on-surface-variant uppercase">
+                      {text.programDetails.accreditationShort}
+                    </span>
+                    <span className="font-headline text-title-md text-light-on-surface">
+                      {meta.accreditation}
+                    </span>
+                  </div>
+                </div>
+              </div>
 
-              <dl className="mt-5 divide-y divide-slate-200 text-sm">
-                <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-slate-600">{text.programDetails.headLabel}</dt>
-                  <dd className="font-semibold text-slate-900">{text.placeholder}</dd>
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+                <h2 className="font-headline text-headline-md text-light-on-surface">
+                  {text.programDetails.curriculumTitle}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  {cleanFocus.map((focus) => (
+                    <div
+                      key={focus}
+                      className="p-gutter-md rounded-sm bg-light-surface border border-light-outline-variant flex items-center gap-gutter-sm"
+                    >
+                      <span
+                        className="material-symbols-outlined text-light-primary text-title-lg shrink-0"
+                        aria-hidden="true"
+                      >
+                        check_circle
+                      </span>
+                      <span className="font-body text-body-md text-light-on-surface">
+                        {focus}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-slate-600">{text.programDetails.tuitionLabel}</dt>
-                  <dd className="font-semibold text-[#004f6b]">{text.placeholder}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-slate-600">{text.programDetails.graduateDegreeLabel}</dt>
-                  <dd className="font-semibold text-slate-900">{program.degree}</dd>
-                </div>
-              </dl>
+              </div>
 
-              <div className="mt-6 space-y-3">
+              <div className="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+                <h2 className="font-headline text-title-lg text-light-on-surface">
+                  {text.programDetails.careerTitle}
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  {text.programDetails.careerDescription}
+                </p>
+              </div>
+            </div>
+
+            <aside className="lg:col-span-4 flex flex-col gap-gutter-lg">
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <span className="font-label text-label-sm text-light-primary uppercase">
+                  {text.programDetails.sidebarEyebrow}
+                </span>
+                <h2 className="font-headline text-title-lg text-light-on-surface">
+                  {text.programDetails.sidebarTitle}
+                </h2>
+                <div className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <div className="flex justify-between gap-gutter-sm">
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      {text.programDetails.headLabel}
+                    </span>
+                    <span className="font-label text-label-md text-light-on-surface text-right">
+                      {meta.head}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-gutter-sm">
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      {text.programDetails.tuitionLabel}
+                    </span>
+                    <span className="font-mono text-mono-sm text-light-primary tabular-nums">
+                      {meta.tuition}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-gutter-sm">
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      {text.programDetails.graduateDegreeLabel}
+                    </span>
+                    <span className="font-label text-label-md text-light-on-surface">
+                      {meta.graduateTitle}
+                    </span>
+                  </div>
+                </div>
                 <Link
                   href={`/${locale}/pendaftaran`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#004f6b] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#003b52]"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-primary-deep transition-colors duration-state-change ease-state-change"
                 >
-                  <span>{text.programDetails.applyButton}</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="font-label text-label-md">
+                    {text.programDetails.applyButton}
+                  </span>
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                    arrow_forward
+                  </span>
                 </Link>
                 <Link
                   href={`/${locale}/program-studi`}
-                  className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change"
                 >
-                  {text.programDetails.backButton}
+                  <span className="font-label text-label-md">
+                    {text.programDetails.backButton}
+                  </span>
                 </Link>
               </div>
-            </div>
-          </aside>
-        </div>
-      </div>
+            </aside>
+          </div>
+        </section>
+      </main>
     </StitchPublicFrame>
   );
 }
