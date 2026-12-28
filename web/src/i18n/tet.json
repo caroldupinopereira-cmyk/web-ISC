@@ -591,7 +591,23 @@
     "accreditationLabel": "Akreditasaun atuál",
     "curriculumLabel": "Kurríkulu no planu estudu ofisiál",
     "headLabel": "Kordenasaun programa estudu",
-    "admissionsCta": "Haree informasaun admisaun"
+    "admissionsCta": "Haree informasaun admisaun",
+    "switchLabel": "Hili Programa Estudu Seluk",
+    "homeBreadcrumb": "Pájina inisiál",
+    "facultiesBreadcrumb": "Programa Estudu",
+    "studyPeriodLabel": "Durasaun Estudu",
+    "creditsLabel": "Totál Karga",
+    "accreditationShort": "Akreditasaun",
+    "degreeShort": "Grau",
+    "curriculumTitle": "Matéria Prinsipál & Kurríkulu",
+    "careerTitle": "Prospektu Karreira Graduadu",
+    "careerDescription": "Graduadu sira bele serbisu iha instituisaun edukativa, organizasaun públika, ka setór privadu tuir área espesialidade ida-idak (ezemplu protótipu).",
+    "sidebarEyebrow": "INFORMASAUN ADMISAUN",
+    "sidebarTitle": "Detallu Kursu & Kordenasaun",
+    "tuitionLabel": "Propina kada Semestre",
+    "graduateDegreeLabel": "Grau / Titulasaun",
+    "applyButton": "Rejista ba Programa Estudu ida-ne'e",
+    "backButton": "Fila ba Lista Fakuldade"
   },
   "programItems": [
     {
