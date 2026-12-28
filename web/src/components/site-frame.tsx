@@ -23,7 +23,7 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
               width={48}
               height={48}
               priority
-              className="brand-mark rounded-lg object-contain bg-white"
+              className="brand-mark rounded-full border border-slate-200 bg-white object-contain p-0.5"
             />
             <span>
               <span className="brand-title">{text.name}</span>
@@ -63,7 +63,7 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, chi
                 alt={text.images.logoAlt}
                 width={44}
                 height={44}
-                className="h-11 w-11 rounded-lg bg-white object-contain p-0.5"
+                className="h-11 w-11 rounded-full border border-white/20 bg-white object-contain p-0.5"
               />
               <div>
                 <p className="text-lg font-bold text-white">{text.name}</p>
