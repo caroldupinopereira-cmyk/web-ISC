@@ -15,7 +15,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return <StitchPublicFrame locale={locale} active="home">
     <main className="flex-1" id="main-content" tabIndex={-1}>
       <section className="relative overflow-hidden bg-primary-deep">
-        <Image src="/images/stitch/image-1.webp" alt={copy[116]} className="absolute inset-0 w-full h-full object-cover" fill preload sizes="100vw" />
+        <Image src="/images/hero-bg.avif" alt={copy[116]} className="absolute inset-0 w-full h-full object-cover" fill preload sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary-deep/90 via-primary-deep/75 to-light-scrim/50"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-page-margin py-section flex flex-col justify-between gap-section">
           <div className="max-w-2xl flex flex-col items-start gap-gutter-md pt-gutter-lg">
