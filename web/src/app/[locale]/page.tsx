@@ -16,15 +16,18 @@ function formatPostDate(locale: Locale, publishedAt: string | null, fallback: st
 
 async function LatestUpdates({ locale }: { locale: Locale }) {
   const text = dictionaries[locale];
-  const [newsResult, announcementsResult] = await Promise.all([
+  const [newsResult, announcementsResult, activitiesResult] = await Promise.all([
     getPosts(locale, "news"),
     getPosts(locale, "announcements"),
+    getPosts(locale, "activities"),
   ]);
   const newsItems = newsResult.posts.slice(0, 3);
   const announcementItems = announcementsResult.posts.slice(0, 3);
+  const agendaItems = activitiesResult.posts.slice(0, 2);
 
   return (
-    <section className="home-section grid gap-8 lg:grid-cols-3" aria-labelledby="latest-updates-heading">
+    <section className="home-section" aria-labelledby="latest-updates-heading">
+      <div className="grid gap-8 lg:grid-cols-3">
       <div className="lg:col-span-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="latest-updates-heading" className="text-2xl font-bold text-slate-900">
@@ -91,6 +94,44 @@ async function LatestUpdates({ locale }: { locale: Locale }) {
             ))}
           </div>
         )}
+      </div>
+      </div>
+
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <article className="content-card border-t-4 border-t-[#0f2f44]">
+          <h2 className="text-xl font-bold text-slate-900">{text.homeContent.rectorTitle}</h2>
+          <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm font-medium text-amber-950">
+            {text.homeContent.rectorMessage}
+          </p>
+        </article>
+
+        <article className="content-card border-t-4 border-t-[#1b4f72]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-xl font-bold text-slate-900">{text.homeContent.agendaTitle}</h2>
+            <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/kegiatan`}>
+              {text.homeContent.agendaAll} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          {activitiesResult.source === "error" ? (
+            <p className="archive-notice mt-3" role="alert">{text.dataSource.error}</p>
+          ) : agendaItems.length === 0 ? (
+            <p className="mt-3 text-sm text-slate-600">{text.dataSource.empty}</p>
+          ) : (
+            <ul className="mt-3 space-y-3">
+              {agendaItems.map((item) => (
+                <li key={item.slug} className="rounded-lg border border-slate-200 bg-slate-50/80 px-4 py-3">
+                  <p className="text-xs font-semibold text-slate-500">
+                    {formatPostDate(locale, item.publishedAt, text.activities.datePlaceholder)}
+                  </p>
+                  <Link className="mt-1 block font-bold text-slate-900 hover:underline" href={`/${locale}/kegiatan/${item.slug}`}>
+                    {item.title}
+                  </Link>
+                  <p className="mt-1 text-sm text-slate-600">{item.summary}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
       </div>
     </section>
   );

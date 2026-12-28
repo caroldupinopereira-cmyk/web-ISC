@@ -116,7 +116,7 @@
   "footer": {
     "quickLinksTitle": "Acesso rápido",
     "infoTitle": "Informação e acesso",
-    "contactLabel": "Contactos e morada oficial: [ISI]"
+    "contactLabel": "Balide, Díli, Timor-Leste · Email / Telefone: [ISI]"
   },
   "images": {
     "logoAlt": "Logótipo Instituto Superior Cristal",
@@ -146,7 +146,11 @@
     "latestAnnouncementsAll": "Ver todos os avisos",
     "educationCountLabel": "11 áreas de estudo · arquivo 2017",
     "healthCountLabel": "1 área de estudo · arquivo 2017",
-    "heroPillars": "EDUCAÇÃO · CIÊNCIAS DA SAÚDE · DÍLI, TIMOR-LESTE"
+    "heroPillars": "EDUCAÇÃO · CIÊNCIAS DA SAÚDE · DÍLI, TIMOR-LESTE",
+    "rectorTitle": "Mensagem do Reitor",
+    "rectorMessage": "[ISI: mensagem oficial do Reitor do ISC]",
+    "agendaTitle": "Agenda",
+    "agendaAll": "Ver toda a agenda"
   },
   "content": {
     "archiveLabel": "Referência histórica · 13 de novembro de 2017",
