@@ -3,6 +3,10 @@ import { SiteFrame } from "@/components/site-frame";
 import { dictionaries, isLocale } from "@/i18n/config";
 import { navigation, type Section } from "@/i18n/navigation";
 
+function getEducationDegree(program: string) {
+  return program === "Kooperativizmu" || program === "Cooperativismo" ? "D3" : "S1";
+}
+
 export async function SectionPage({ params, section }: {
   params: Promise<{ locale: string }>;
   section: Section;
@@ -10,61 +14,124 @@ export async function SectionPage({ params, section }: {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const text = dictionaries[locale];
-  const item = navigation.find((item) => item.path === section)!;
+  const item = navigation.find((entry) => entry.path === section)!;
+
   return (
     <SiteFrame locale={locale} section={section}>
-      <h1 className="text-3xl font-semibold">{text[item.key]}</h1>
+      <header className="content-card border-t-4 border-t-[#0f2f44]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#1b4f72]">
+          {text.homeContent.eyebrow}
+        </p>
+        <h1 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">{text[item.key]}</h1>
+        {section !== "pendaftaran" && (
+          <p className="mt-2 text-sm font-medium text-slate-600">{text.content.archiveLabel}</p>
+        )}
+      </header>
+
       {section === "pendaftaran" ? (
-        <p className="content-card mt-6 leading-7">{text.content.admissionsNote}</p>
+        <p className="content-card mt-6 leading-7 text-slate-700">{text.content.admissionsNote}</p>
       ) : (
         <>
-          <p className="mt-4 text-sm font-semibold">{text.content.archiveLabel}</p>
-          <p className="archive-notice mt-4">{text.content.archiveNotice}</p>
+          <p className="archive-notice mt-6">{text.content.archiveNotice}</p>
           {section === "profil" ? (
             <div className="mt-6 grid gap-6">
-              <section className="content-card">
-                <h2 className="text-xl font-semibold">{text.content.historyTitle}</h2>
-                <p className="mt-3 leading-7">{text.content.intro}</p>
-                <p className="mt-3 leading-7">{text.content.history}</p>
-                <h3 className="mt-5 font-semibold">{text.content.dateTitle}</h3>
-                <p className="mt-2 leading-7">{text.content.dateNote}</p>
-              </section>
-              <div className="grid gap-6 md:grid-cols-2">
-                <section className="content-card">
-                  <h2 className="text-xl font-semibold">{text.content.visionTitle}</h2>
-                  <p className="mt-3 leading-7">{text.content.vision}</p>
+              <div className="grid gap-6 lg:grid-cols-3">
+                <section className="content-card lg:col-span-2">
+                  <h2 className="text-xl font-bold text-slate-900">{text.content.historyTitle}</h2>
+                  <p className="mt-3 leading-7 text-slate-700">{text.content.intro}</p>
+                  <p className="mt-3 leading-7 text-slate-700">{text.content.history}</p>
                 </section>
-                <section className="content-card">
-                  <h2 className="text-xl font-semibold">{text.content.missionTitle}</h2>
-                  <ul className="mt-3 list-disc space-y-3 pl-5 leading-7">
-                    {text.content.missions.map((mission) => <li key={mission}>{mission}</li>)}
-                  </ul>
+                <aside className="content-card admissions-panel">
+                  <h3 className="text-lg font-bold text-slate-900">{text.content.dateTitle}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-700">{text.content.dateNote}</p>
+                </aside>
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                <section className="content-card border-t-4 border-t-[#1b4f72]">
+                  <h2 className="text-xl font-bold text-slate-900">{text.content.visionTitle}</h2>
+                  <p className="mt-3 leading-7 text-slate-700">{text.content.vision}</p>
+                </section>
+                <section className="content-card border-t-4 border-t-[#facc15]">
+                  <h2 className="text-xl font-bold text-slate-900">{text.content.missionTitle}</h2>
+                  <ol className="mt-4 space-y-3">
+                    {text.content.missions.map((mission, index) => (
+                      <li key={mission} className="flex items-start gap-3 leading-6 text-slate-700">
+                        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0f2f44] text-xs font-bold text-white">
+                          {index + 1}
+                        </span>
+                        <span>{mission}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </section>
               </div>
+
               <section className="content-card">
-                <h2 className="text-xl font-semibold">{text.content.identityTitle}</h2>
-                <p className="mt-3 leading-7">{text.content.identity}</p>
+                <h2 className="text-xl font-bold text-slate-900">{text.content.identityTitle}</h2>
+                <p className="mt-3 leading-7 text-slate-700">{text.content.identity}</p>
+                <div className="mt-5 flex flex-wrap gap-4">
+                  <div className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2">
+                    <span className="h-5 w-5 rounded-full bg-[#1b4f72]" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-slate-800">{text.content.colorBlue}</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2">
+                    <span className="h-5 w-5 rounded-full border border-amber-400 bg-[#facc15]" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-slate-800">{text.content.colorYellow}</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2">
+                    <span className="h-5 w-5 rounded-full bg-slate-900" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-slate-800">{text.content.colorBlack}</span>
+                  </div>
+                </div>
               </section>
-              <p className="text-sm leading-6">{text.content.leadershipNote}</p>
+
+              <p className="archive-notice">{text.content.leadershipNote}</p>
             </div>
           ) : (
-            <>
-              <p className="mt-6 leading-7">{text.content.programsNotice}</p>
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
-                {[
-                  { title: text.content.educationTitle, programs: text.content.educationPrograms },
-                  { title: text.content.healthTitle, programs: text.content.healthPrograms },
-                ].map((faculty) => (
-                  <section key={faculty.title} className="content-card">
-                    <h2 className="text-xl font-semibold">{faculty.title}</h2>
-                    <ul className="mt-4 list-disc space-y-2 pl-5">
-                      {faculty.programs.map((program) => <li key={program}>{program}</li>)}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-              <p className="mt-6 text-sm leading-6">{text.content.degreeNote}</p>
-            </>
+            <div className="mt-6 space-y-8">
+              <p className="leading-7 text-slate-700">{text.content.programsNotice}</p>
+
+              <section className="content-card border-t-4 border-t-[#0f2f44]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-xl font-bold text-slate-900">{text.content.educationTitle}</h2>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {text.content.archiveBadge}
+                  </span>
+                </div>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {text.content.educationPrograms.map((program) => (
+                    <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
+                      <span className="font-medium text-slate-900">{program}</span>
+                      <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
+                        {getEducationDegree(program)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="content-card border-t-4 border-t-[#1b4f72]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-xl font-bold text-slate-900">{text.content.healthTitle}</h2>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {text.content.archiveBadge}
+                  </span>
+                </div>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {text.content.healthPrograms.map((program) => (
+                    <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
+                      <span className="font-medium text-slate-900">{program}</span>
+                      <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
+                        D3 / S1
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <p className="archive-notice">{text.content.degreeNote}</p>
+            </div>
           )}
         </>
       )}
