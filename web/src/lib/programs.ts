@@ -3,7 +3,7 @@ import { dictionaries, type Locale } from "@/i18n/config";
 export type ProgramItem = {
   slug: string;
   name: string;
-  faculty: "education" | "health";
+  faculty: "education" | "health" | "masters";
   degree: string;
   overview: string;
   focusAreas: readonly string[];

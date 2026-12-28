@@ -23,11 +23,15 @@ export default async function ProgramDetailPage({ params }: {
   const facultyTitle =
     program.faculty === "education"
       ? text.content.educationTitle
-      : text.content.healthTitle;
+      : program.faculty === "health"
+        ? text.content.healthTitle
+        : text.content.mastersTitle;
   const facultyImage =
     program.faculty === "education"
       ? { src: "/images/education-faculty.jpg", alt: text.images.educationAlt }
-      : { src: "/images/health-faculty.jpg", alt: text.images.healthAlt };
+      : program.faculty === "health"
+        ? { src: "/images/health-faculty.jpg", alt: text.images.healthAlt }
+        : { src: "/images/campus-hero.jpg", alt: text.images.campusAlt };
 
   return (
     <SiteFrame

@@ -144,8 +144,8 @@
     "latestNewsAll": "Haree notísia hotu",
     "latestAnnouncementsTitle": "Avizu foun",
     "latestAnnouncementsAll": "Haree avizu hotu",
-    "educationCountLabel": "11 área estudu · arkivu 2017",
-    "healthCountLabel": "1 área estudu · arkivu 2017",
+    "educationCountLabel": "10 kursu (S1) · referénsia 2022",
+    "healthCountLabel": "2 kursu (S1/D3) · referénsia 2022",
     "heroPillars": "EDUKASAUN · SIÉNSIA SAÚDE · DILI, TIMOR-LESTE",
     "rectorTitle": "Mensajen husi Reitór",
     "rectorMessage": "[ISI: mensajen ofisiál husi Reitór ISC]",
@@ -173,14 +173,15 @@
     "colorBlue": "Azul",
     "colorYellow": "Amarelu",
     "colorBlack": "Metan",
-    "archiveBadge": "Arkivu 2017",
+    "archiveBadge": "Anúnsiu 2022",
     "leadershipNote": "Lideransa atuál no akreditasaun atuál: [ISI]. Naran no referénsia husi 2017 la konfirma situasaun atuál.",
-    "programsNotice": "Lista istórika, la'ós oferta kursu atuál. Naran ofisiál, grau, akreditasaun no disponibilidade ba admisaun foun hein konfirmasaun husi ISC.",
-    "educationTitle": "Formasaun profesór no edukasaun · arkivu 2017",
-    "educationPrograms": ["Matemátika", "Kímika", "Ekonomia no Kontabilidade", "Inglés", "Fízika", "Portugés", "Psikolojia", "Sosiolojia", "Biolojia", "Kooperativizmu", "Teknolojia Informasaun"],
-    "healthTitle": "Siénsia saúde · arkivu 2017",
-    "healthPrograms": ["Enfermagem"],
-    "degreeNote": "Arkivu hatudu S1 ba área edukasaun, menus Kooperativizmu (D3), no D3/S1 ba Enfermagem. Naran grau sira-ne'e mai husi dokumentu, seidauk konverte ba grau atuál.",
+    "programsNotice": "Lista bazeia ba anúnsiu 2022; presiza konfirma ho ISC.",
+    "educationTitle": "Fakuldade Edukasaun (S1)",
+    "educationPrograms": ["Matemátika", "Fízika", "Kímika", "Biolojia", "Lian Inglés", "Lian Portugés", "Ekonomia no Kontabilidade", "Sosiolojia", "Psikolojia", "Informátika"],
+    "healthTitle": "Fakuldade Saúde",
+    "healthPrograms": ["Enfermagem", "Parteira"],
+    "mastersTitle": "Mestradu (S2)",
+    "degreeNote": "Lista bazeia ba anúnsiu 2022: S1 ba Fakuldade Edukasaun, S1/D3 ba Fakuldade Saúde, no S2 ba Mestradu. Informasaun atuál hein konfirmasaun husi ISC.",
     "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: [ISI]. Labele uza informasaun arkivu 2017 ba kandidatura atuál.",
     "admissionsInfoTitle": "Informasaun ofisiál ne'ebé presiza konfirmasaun",
     "admissionsScheduleLabel": "Kalendáriu kandidatura",
@@ -197,8 +198,8 @@
   },
   "programDetails": {
     "back": "Fila ba lista programa estudu",
-    "demoBadge": "Ezemplu protótipu · arkivu 2017",
-    "degreeLabel": "Grau iha arkivu 2017",
+    "demoBadge": "Ezemplu protótipu · referénsia 2022",
+    "degreeLabel": "Grau (referénsia 2022)",
     "facultyLabel": "Área",
     "overviewTitle": "Deskrisaun jerál (ezemplu protótipu)",
     "focusTitle": "Ezemplu foku aprendizajen",
@@ -214,96 +215,112 @@
       "name": "Matemátika",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Matemátika iha área formasaun profesór (arkivu 2017). Prepara estudante ho baze lójika, kálkulu no metodolojia hanorin matemátika.",
+      "overview": "Ezemplu pájina ba kursu Matemátika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Prepara estudante ho baze lójika, kálkulu no metodolojia hanorin matemátika.",
       "focusAreas": ["Álgebra, kálkulu no estatístika bázika (ezemplu)", "Metodolojia no didátika hanorin matemátika (ezemplu)", "Prátika hanorin iha eskola no avaliasaun aprendizajen (ezemplu)"]
-    },
-    {
-      "slug": "kimika",
-      "name": "Kímika",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Kímika iha área edukasaun (arkivu 2017). Foka ba kímika jerál, prátika laboratóriu bázika no jestaun aprendizajen siénsia.",
-      "focusAreas": ["Kímika orgánika, inorgánika no analítika (ezemplu)", "Seguransa no prátika laboratóriu eskola (ezemplu)", "Didátika siénsia no avaliasaun prátika (ezemplu)"]
-    },
-    {
-      "slug": "ekonomia-kontabilidade",
-      "name": "Ekonomia no Kontabilidade",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Ekonomia no Kontabilidade (arkivu 2017). Kobre prinsípiu ekonomia, kontabilidade bázika no edukasaun ekonómika.",
-      "focusAreas": ["Prinsípiu mikroekonomia no makroekonomia (ezemplu)", "Kontabilidade bázika no jestaun finanseira (ezemplu)", "Metodolojia hanorin ekonomia no kontabilidade (ezemplu)"]
-    },
-    {
-      "slug": "ingles",
-      "name": "Inglés",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Lian Inglés iha área edukasaun (arkivu 2017). Dezenvolve kompeténsia komunikasaun akadémika no téknika hanorin lian Inglés.",
-      "focusAreas": ["Komunikasaun eskrita no orál iha lian Inglés (ezemplu)", "Linguístika aplikada no gramátika pedagojika (ezemplu)", "Metodolojia hanorin lian estranjeira (ezemplu)"]
     },
     {
       "slug": "fizika",
       "name": "Fízika",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Fízika iha área edukasaun (arkivu 2017). Estuda konseitu mekánika, ótika, eletrisidade no oinsá hanorin fízika ho klaru.",
+      "overview": "Ezemplu pájina ba kursu Fízika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Estuda konseitu mekánika, ótika, eletrisidade no oinsá hanorin fízika.",
       "focusAreas": ["Mekánika klásika, termodinámika no ondas (ezemplu)", "Esperimentasaun laboratóriu fízika eskolár (ezemplu)", "Didátika fízika no rezolusaun problema (ezemplu)"]
     },
     {
-      "slug": "portuges",
-      "name": "Portugés",
+      "slug": "kimika",
+      "name": "Kímika",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Lian Portugés (arkivu 2017). Foka ba domíniu lian Portugés, literatura no preparasaun profesór lian ofisiál.",
-      "focusAreas": ["Gramátika, redasaun no interpretasaun testu (ezemplu)", "Literatura no kultura lian Portugés (ezemplu)", "Pedagojia no didátika lian Portugés (ezemplu)"]
-    },
-    {
-      "slug": "psikolojia",
-      "name": "Psikolojia",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Psikolojia iha área edukasaun (arkivu 2017). Introdús psikolojia dezenvolvimentu, aprendizajen no orientasaun eskolár.",
-      "focusAreas": ["Psikolojia dezenvolvimentu no aprendizajen (ezemplu)", "Akompañamentu no orientasaun estudante (ezemplu)", "Métodu observasaun no peskiza edukasionál (ezemplu)"]
-    },
-    {
-      "slug": "sosiolojia",
-      "name": "Sosiolojia",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Sosiolojia (arkivu 2017). Analiza dinámika sosiál, edukasaun no komunidade atu apoia formasaun akadémika no sosiál.",
-      "focusAreas": ["Teoria sosiolójika no mudansa sosiál (ezemplu)", "Sosiolojia edukasaun no komunidade lokál (ezemplu)", "Peskiza sosiál kualitativa no kuantitativa (ezemplu)"]
+      "overview": "Ezemplu pájina ba kursu Kímika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Foka ba kímika jerál, prátika laboratóriu bázika no jestaun aprendizajen siénsia.",
+      "focusAreas": ["Kímika orgánika, inorgánika no analítika (ezemplu)", "Seguransa no prátika laboratóriu eskola (ezemplu)", "Didátika siénsia no avaliasaun prátika (ezemplu)"]
     },
     {
       "slug": "biolojia",
       "name": "Biolojia",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Biolojia (arkivu 2017). Estuda biolojia selulár, ekolojia, biodiversidade no metodolojia hanorin siénsia naturál.",
+      "overview": "Ezemplu pájina ba kursu Biolojia iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Estuda biolojia selulár, ekolojia, biodiversidade no metodolojia hanorin siénsia naturál.",
       "focusAreas": ["Biolojia selulár, jenétika no ekolojia (ezemplu)", "Observasaun laboratóriu no kampu (ezemplu)", "Didátika biolojia no edukasaun ambientál (ezemplu)"]
     },
     {
-      "slug": "kooperativizmu",
-      "name": "Kooperativizmu",
-      "faculty": "education",
-      "degree": "D3",
-      "overview": "Ezemplu pájina ba programa estudu Kooperativizmu ho grau D3 iha arkivu 2017. Foka ba jestaun kooperativa, ekonomia solidária no organizasaun komunidade.",
-      "focusAreas": ["Prinsípiu no governasaun kooperativa (ezemplu)", "Administrasaun no kontabilidade kooperativa (ezemplu)", "Dezenvolvimentu empreendedorizmu komunitáriu (ezemplu)"]
-    },
-    {
-      "slug": "teknolojia-informasaun",
-      "name": "Teknolojia Informasaun",
+      "slug": "lian-ingles",
+      "name": "Lian Inglés",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Ezemplu pájina ba programa estudu Teknolojia Informasaun (arkivu 2017). Introdús fundamentu komputasaun, rede, sistema informasaun no literasia dijitál.",
+      "overview": "Ezemplu pájina ba kursu Lian Inglés iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Dezenvolve kompeténsia komunikasaun akadémika no téknika hanorin lian Inglés.",
+      "focusAreas": ["Komunikasaun eskrita no orál iha lian Inglés (ezemplu)", "Linguístika aplikada no gramátika pedagojika (ezemplu)", "Metodolojia hanorin lian estranjeira (ezemplu)"]
+    },
+    {
+      "slug": "lian-portuges",
+      "name": "Lian Portugés",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba kursu Lian Portugés iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Foka ba domíniu lian Portugés, literatura no preparasaun profesór.",
+      "focusAreas": ["Gramátika, redasaun no interpretasaun testu (ezemplu)", "Literatura no kultura lian Portugés (ezemplu)", "Pedagojia no didátika lian Portugés (ezemplu)"]
+    },
+    {
+      "slug": "ekonomia-kontabilidade",
+      "name": "Ekonomia no Kontabilidade",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba kursu Ekonomia no Kontabilidade iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Kobre prinsípiu ekonomia, kontabilidade bázika no edukasaun ekonómika.",
+      "focusAreas": ["Prinsípiu mikroekonomia no makroekonomia (ezemplu)", "Kontabilidade bázika no jestaun finanseira (ezemplu)", "Metodolojia hanorin ekonomia no kontabilidade (ezemplu)"]
+    },
+    {
+      "slug": "sosiolojia",
+      "name": "Sosiolojia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba kursu Sosiolojia iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Analiza dinámika sosiál, edukasaun no komunidade.",
+      "focusAreas": ["Teoria sosiolójika no mudansa sosiál (ezemplu)", "Sosiolojia edukasaun no komunidade lokál (ezemplu)", "Peskiza sosiál kualitativa no kuantitativa (ezemplu)"]
+    },
+    {
+      "slug": "psikolojia",
+      "name": "Psikolojia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba kursu Psikolojia iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Introdús psikolojia dezenvolvimentu, aprendizajen no orientasaun eskolár.",
+      "focusAreas": ["Psikolojia dezenvolvimentu no aprendizajen (ezemplu)", "Akompañamentu no orientasaun estudante (ezemplu)", "Métodu observasaun no peskiza edukasionál (ezemplu)"]
+    },
+    {
+      "slug": "informatika",
+      "name": "Informátika",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba kursu Informátika iha Fakuldade Edukasaun (referénsia anúnsiu 2022). Introdús fundamentu komputasaun, rede, sistema informasaun no literasia dijitál.",
       "focusAreas": ["Lójika programasaun no sistema informasaun (ezemplu)", "Rede komputadór no seguransa bázika (ezemplu)", "Aplikasaun teknolojia iha edukasaun (ezemplu)"]
     },
     {
       "slug": "enfermagem",
       "name": "Enfermagem",
       "faculty": "health",
-      "degree": "D3 / S1",
-      "overview": "Ezemplu pájina ba programa estudu Enfermagem iha área siénsia saúde (arkivu 2017 hatudu D3/S1). Foka ba kuidadu saúde bázika, étika klínika no saúde komunidade.",
+      "degree": "S1",
+      "overview": "Ezemplu pájina ba kursu Enfermagem iha Fakuldade Saúde (referénsia anúnsiu 2022). Foka ba kuidadu saúde bázika, étika klínika no saúde komunidade.",
       "focusAreas": ["Anatomia, fiziolojia no kuidadu enfermagem bázika (ezemplu)", "Prátika laboratóriu klíniku no seguransa pasiente (ezemplu)", "Saúde públika no servisu ba komunidade (ezemplu)"]
+    },
+    {
+      "slug": "parteira",
+      "name": "Parteira",
+      "faculty": "health",
+      "degree": "D3",
+      "overview": "Ezemplu pájina ba kursu Parteira (D3) iha Fakuldade Saúde (referénsia anúnsiu 2022). Foka ba saúde inan no oan, akompañamentu klíniku no saúde komunitária.",
+      "focusAreas": ["Kuidadu saúde inan no bebé (ezemplu)", "Prátika klínika no seguransa partu (ezemplu)", "Edukasaun saúde família no komunidade (ezemplu)"]
+    },
+    {
+      "slug": "jestaun-edukasional",
+      "name": "Jestaun Edukasionál",
+      "faculty": "masters",
+      "degree": "S2",
+      "overview": "Ezemplu pájina ba programa Mestradu (S2) iha Jestaun Edukasionál (referénsia anúnsiu 2022). Foka ba lideransa eskolár, planeamentu no jestaun kualidade edukasaun.",
+      "focusAreas": ["Lideransa no jestaun instituisaun edukasaun (ezemplu)", "Planeamentu estratéjiku no polítika edukasionál (ezemplu)", "Avaliasaun kualidade no peskiza edukasionál (ezemplu)"]
+    },
+    {
+      "slug": "teknolojia-edukativa",
+      "name": "Teknolojia Edukativa",
+      "faculty": "masters",
+      "degree": "S2",
+      "overview": "Ezemplu pájina ba programa Mestradu (S2) iha Teknolojia Edukativa (referénsia anúnsiu 2022). Foka ba integrasaun meiu dijitál no inovasaun metodolojia aprendizajen.",
+      "focusAreas": ["Dezain instruksionál no mídia aprendizajen (ezemplu)", "Sistema aprendizajen dijitál no avaliasaun (ezemplu)", "Peskiza inovasaun teknolojia iha edukasaun (ezemplu)"]
     }
   ]
 }

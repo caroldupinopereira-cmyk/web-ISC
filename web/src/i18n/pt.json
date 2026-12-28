@@ -144,8 +144,8 @@
     "latestNewsAll": "Ver todas as notícias",
     "latestAnnouncementsTitle": "Avisos recentes",
     "latestAnnouncementsAll": "Ver todos os avisos",
-    "educationCountLabel": "11 áreas de estudo · arquivo 2017",
-    "healthCountLabel": "1 área de estudo · arquivo 2017",
+    "educationCountLabel": "10 cursos (S1) · referência 2022",
+    "healthCountLabel": "2 cursos (S1/D3) · referência 2022",
     "heroPillars": "EDUCAÇÃO · CIÊNCIAS DA SAÚDE · DÍLI, TIMOR-LESTE",
     "rectorTitle": "Mensagem do Reitor",
     "rectorMessage": "[ISI: mensagem oficial do Reitor do ISC]",
@@ -173,14 +173,15 @@
     "colorBlue": "Azul",
     "colorYellow": "Amarelo",
     "colorBlack": "Preto",
-    "archiveBadge": "Arquivo 2017",
+    "archiveBadge": "Anúncio 2022",
     "leadershipNote": "Direção atual e acreditação atual: [ISI]. Os nomes e as referências de 2017 não comprovam a situação atual.",
-    "programsNotice": "Lista histórica, não é uma oferta atual de cursos. Nomes oficiais, graus, acreditação e disponibilidade para novas admissões aguardam confirmação do ISC.",
-    "educationTitle": "Formação de professores e educação · arquivo de 2017",
-    "educationPrograms": ["Matemática", "Química", "Economia e Contabilidade", "Inglês", "Física", "Português", "Psicologia", "Sociologia", "Biologia", "Cooperativismo", "Tecnologias de Informação"],
-    "healthTitle": "Ciências da saúde · arquivo de 2017",
-    "healthPrograms": ["Enfermagem"],
-    "degreeNote": "O arquivo indica S1 para as áreas de educação, exceto Cooperativismo (D3), e D3/S1 para Enfermagem. Estas designações são as do documento e não foram convertidas em graus atuais.",
+    "programsNotice": "Lista baseada num anúncio de 2022; a confirmar com o ISC.",
+    "educationTitle": "Faculdade de Educação (S1)",
+    "educationPrograms": ["Matemática", "Física", "Química", "Biologia", "Língua Inglesa", "Língua Portuguesa", "Economia e Contabilidade", "Sociologia", "Psicologia", "Informática"],
+    "healthTitle": "Faculdade de Saúde",
+    "healthPrograms": ["Enfermagem", "Parteira"],
+    "mastersTitle": "Mestrado (S2)",
+    "degreeNote": "Lista baseada num anúncio de 2022: S1 para a Faculdade de Educação, S1/D3 para a Faculdade de Saúde e S2 para Mestrado. A oferta atual aguarda confirmação do ISC.",
     "admissionsNote": "Calendário, propinas, contactos e ligação oficial de candidatura: [ISI]. As informações do arquivo de 2017 não devem ser utilizadas para uma candidatura atual.",
     "admissionsInfoTitle": "Informação oficial a confirmar",
     "admissionsScheduleLabel": "Calendário de candidatura",
@@ -197,8 +198,8 @@
   },
   "programDetails": {
     "back": "Voltar à lista de programas",
-    "demoBadge": "Exemplo de protótipo · arquivo 2017",
-    "degreeLabel": "Grau no arquivo de 2017",
+    "demoBadge": "Exemplo de protótipo · referência 2022",
+    "degreeLabel": "Grau (referência 2022)",
     "facultyLabel": "Área",
     "overviewTitle": "Descrição geral (exemplo de protótipo)",
     "focusTitle": "Exemplos de foco de aprendizagem",
@@ -214,96 +215,112 @@
       "name": "Matemática",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Página de exemplo para o curso de Matemática na área de formação de professores (arquivo de 2017). Prepara os estudantes com base em lógica, cálculo e metodologia de ensino.",
+      "overview": "Página de exemplo para o curso de Matemática na Faculdade de Educação (referência anúncio de 2022). Prepara os estudantes com base em lógica, cálculo e metodologia de ensino.",
       "focusAreas": ["Álgebra, cálculo e estatística básica (exemplo)", "Metodologia e didática do ensino da matemática (exemplo)", "Prática pedagógica escolar e avaliação (exemplo)"]
-    },
-    {
-      "slug": "kimika",
-      "name": "Química",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Página de exemplo para o curso de Química na área de educação (arquivo de 2017). Centra-se em química geral, práticas básicas de laboratório e ensino das ciências.",
-      "focusAreas": ["Química orgânica, inorgânica e analítica (exemplo)", "Segurança e prática em laboratório escolar (exemplo)", "Didática das ciências e avaliação prática (exemplo)"]
-    },
-    {
-      "slug": "ekonomia-kontabilidade",
-      "name": "Economia e Contabilidade",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Página de exemplo para o curso de Economia e Contabilidade (arquivo de 2017). Abrange princípios económicos, contabilidade básica e educação financeira.",
-      "focusAreas": ["Princípios de microeconomia e macroeconomia (exemplo)", "Contabilidade básica e gestão financeira (exemplo)", "Metodologia de ensino de economia e contabilidade (exemplo)"]
-    },
-    {
-      "slug": "ingles",
-      "name": "Inglês",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Página de exemplo para o curso de Língua Inglesa na área de educação (arquivo de 2017). Desenvolve competências de comunicação académica e ensino de Inglês.",
-      "focusAreas": ["Comunicação escrita e oral em língua inglesa (exemplo)", "Linguística aplicada e gramática pedagógica (exemplo)", "Metodologia de ensino de língua estrangeira (exemplo)"]
     },
     {
       "slug": "fizika",
       "name": "Física",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Página de exemplo para o curso de Física na área de educação (arquivo de 2017). Estuda mecânica, ótica, eletricidade e estratégias de ensino da física.",
+      "overview": "Página de exemplo para o curso de Física na Faculdade de Educação (referência anúncio de 2022). Estuda mecânica, ótica, eletricidade e estratégias de ensino da física.",
       "focusAreas": ["Mecânica clássica, termodinâmica e ondas (exemplo)", "Experimentação em laboratório de física escolar (exemplo)", "Didática da física e resolução de problemas (exemplo)"]
     },
     {
-      "slug": "portuges",
-      "name": "Português",
+      "slug": "kimika",
+      "name": "Química",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Página de exemplo para o curso de Língua Portuguesa (arquivo de 2017). Foca o domínio da língua portuguesa, literatura e formação docente.",
-      "focusAreas": ["Gramática, redação e interpretação de texto (exemplo)", "Literatura e cultura em língua portuguesa (exemplo)", "Pedagogia e didática da língua portuguesa (exemplo)"]
-    },
-    {
-      "slug": "psikolojia",
-      "name": "Psicologia",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Página de exemplo para o curso de Psicologia na área de educação (arquivo de 2017). Introduz psicologia do desenvolvimento, aprendizagem e orientação escolar.",
-      "focusAreas": ["Psicologia do desenvolvimento e da aprendizagem (exemplo)", "Acompanhamento e orientação de estudantes (exemplo)", "Métodos de observação e investigação educacional (exemplo)"]
-    },
-    {
-      "slug": "sosiolojia",
-      "name": "Sociologia",
-      "faculty": "education",
-      "degree": "S1",
-      "overview": "Página de exemplo para o curso de Sociologia (arquivo de 2017). Analisa dinâmicas sociais, educação e comunidade para apoiar a formação académica e social.",
-      "focusAreas": ["Teoria sociológica e mudança social (exemplo)", "Sociologia da educação e comunidade local (exemplo)", "Investigação social qualitativa e quantitativa (exemplo)"]
+      "overview": "Página de exemplo para o curso de Química na Faculdade de Educação (referência anúncio de 2022). Centra-se em química geral, práticas básicas de laboratório e ensino das ciências.",
+      "focusAreas": ["Química orgânica, inorgânica e analítica (exemplo)", "Segurança e prática em laboratório escolar (exemplo)", "Didática das ciências e avaliação prática (exemplo)"]
     },
     {
       "slug": "biolojia",
       "name": "Biologia",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Página de exemplo para o curso de Biologia (arquivo de 2017). Estuda biologia celular, ecologia, biodiversidade e metodologia de ensino das ciências naturais.",
+      "overview": "Página de exemplo para o curso de Biologia na Faculdade de Educação (referência anúncio de 2022). Estuda biologia celular, ecologia, biodiversidade e metodologia de ensino das ciências naturais.",
       "focusAreas": ["Biologia celular, genética e ecologia (exemplo)", "Observação em laboratório e trabalho de campo (exemplo)", "Didática da biologia e educação ambiental (exemplo)"]
     },
     {
-      "slug": "kooperativizmu",
-      "name": "Cooperativismo",
-      "faculty": "education",
-      "degree": "D3",
-      "overview": "Página de exemplo para o curso de Cooperativismo com grau D3 no arquivo de 2017. Centra-se na gestão cooperativa, economia solidária e organização comunitária.",
-      "focusAreas": ["Princípios e governação de cooperativas (exemplo)", "Administração e contabilidade cooperativa (exemplo)", "Desenvolvimento de empreendedorismo comunitário (exemplo)"]
-    },
-    {
-      "slug": "teknolojia-informasaun",
-      "name": "Tecnologias de Informação",
+      "slug": "lian-ingles",
+      "name": "Língua Inglesa",
       "faculty": "education",
       "degree": "S1",
-      "overview": "Página de exemplo para o curso de Tecnologias de Informação (arquivo de 2017). Introduz fundamentos de computação, redes, sistemas de informação e literacia digital.",
+      "overview": "Página de exemplo para o curso de Língua Inglesa na Faculdade de Educação (referência anúncio de 2022). Desenvolve competências de comunicação académica e ensino de Inglês.",
+      "focusAreas": ["Comunicação escrita e oral em língua inglesa (exemplo)", "Linguística aplicada e gramática pedagógica (exemplo)", "Metodologia de ensino de língua estrangeira (exemplo)"]
+    },
+    {
+      "slug": "lian-portuges",
+      "name": "Língua Portuguesa",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Língua Portuguesa na Faculdade de Educação (referência anúncio de 2022). Foca o domínio da língua portuguesa, literatura e formação docente.",
+      "focusAreas": ["Gramática, redação e interpretação de texto (exemplo)", "Literatura e cultura em língua portuguesa (exemplo)", "Pedagogia e didática da língua portuguesa (exemplo)"]
+    },
+    {
+      "slug": "ekonomia-kontabilidade",
+      "name": "Economia e Contabilidade",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Economia e Contabilidade na Faculdade de Educação (referência anúncio de 2022). Abrange princípios económicos, contabilidade básica e educação financeira.",
+      "focusAreas": ["Princípios de microeconomia e macroeconomia (exemplo)", "Contabilidade básica e gestão financeira (exemplo)", "Metodologia de ensino de economia e contabilidade (exemplo)"]
+    },
+    {
+      "slug": "sosiolojia",
+      "name": "Sociologia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Sociologia na Faculdade de Educação (referência anúncio de 2022). Analisa dinâmicas sociais, educação e comunidade.",
+      "focusAreas": ["Teoria sociológica e mudança social (exemplo)", "Sociologia da educação e comunidade local (exemplo)", "Investigação social qualitativa e quantitativa (exemplo)"]
+    },
+    {
+      "slug": "psikolojia",
+      "name": "Psicologia",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Psicologia na Faculdade de Educação (referência anúncio de 2022). Introduz psicologia do desenvolvimento, aprendizagem e orientação escolar.",
+      "focusAreas": ["Psicologia do desenvolvimento e da aprendizagem (exemplo)", "Acompanhamento e orientação de estudantes (exemplo)", "Métodos de observação e investigação educacional (exemplo)"]
+    },
+    {
+      "slug": "informatika",
+      "name": "Informática",
+      "faculty": "education",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Informática na Faculdade de Educação (referência anúncio de 2022). Introduz fundamentos de computação, redes, sistemas de informação e literacia digital.",
       "focusAreas": ["Lógica de programação e sistemas de informação (exemplo)", "Redes de computadores e segurança básica (exemplo)", "Aplicação de tecnologias na educação (exemplo)"]
     },
     {
       "slug": "enfermagem",
       "name": "Enfermagem",
       "faculty": "health",
-      "degree": "D3 / S1",
-      "overview": "Página de exemplo para o curso de Enfermagem na área das ciências da saúde (o arquivo de 2017 indica D3/S1). Foca cuidados básicos de saúde, ética clínica e saúde comunitária.",
+      "degree": "S1",
+      "overview": "Página de exemplo para o curso de Enfermagem na Faculdade de Saúde (referência anúncio de 2022). Foca cuidados básicos de saúde, ética clínica e saúde comunitária.",
       "focusAreas": ["Anatomia, fisiologia e cuidados básicos de enfermagem (exemplo)", "Prática em laboratório clínico e segurança do paciente (exemplo)", "Saúde pública e serviço à comunidade (exemplo)"]
+    },
+    {
+      "slug": "parteira",
+      "name": "Parteira",
+      "faculty": "health",
+      "degree": "D3",
+      "overview": "Página de exemplo para o curso de Parteira (D3) na Faculdade de Saúde (referência anúncio de 2022). Centra-se na saúde materno-infantil, acompanhamento clínico e saúde comunitária.",
+      "focusAreas": ["Cuidados de saúde materna e neonatal (exemplo)", "Prática clínica e segurança no parto (exemplo)", "Educação para a saúde familiar e comunitária (exemplo)"]
+    },
+    {
+      "slug": "jestaun-edukasional",
+      "name": "Gestão Educacional",
+      "faculty": "masters",
+      "degree": "S2",
+      "overview": "Página de exemplo para o programa de Mestrado (S2) em Gestão Educacional (referência anúncio de 2022). Foca liderança escolar, planeamento e gestão da qualidade educativa.",
+      "focusAreas": ["Liderança e gestão de instituições de ensino (exemplo)", "Planeamento estratégico e políticas educativas (exemplo)", "Avaliação da qualidade e investigação educacional (exemplo)"]
+    },
+    {
+      "slug": "teknolojia-edukativa",
+      "name": "Tecnologia Educativa",
+      "faculty": "masters",
+      "degree": "S2",
+      "overview": "Página de exemplo para o programa de Mestrado (S2) em Tecnologia Educativa (referência anúncio de 2022). Centra-se na integração de meios digitais e inovação pedagógica.",
+      "focusAreas": ["Desenho instrucional e recursos digitais de aprendizagem (exemplo)", "Sistemas de aprendizagem digital e avaliação (exemplo)", "Investigação sobre inovação tecnológica na educação (exemplo)"]
     }
   ]
 }
