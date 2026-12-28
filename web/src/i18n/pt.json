@@ -1226,5 +1226,45 @@
       { "name": "Investigação & Extensão Comunitária", "contact": "lppm@isc-cristal.edu • Ext. 202" },
       { "name": "Biblioteca Central do ISC", "contact": "pustaka@isc-cristal.edu • Ext. 215" }
     ]
+  },
+  "megaMenu": {
+    "toggleOpen": "Abrir menu completo",
+    "toggleClose": "Fechar menu",
+    "mobileLabel": "Menu principal",
+    "columns": [
+      {
+        "title": "Sobre o ISC",
+        "links": [
+          { "label": "Início", "path": "" },
+          { "label": "História & Identidade", "path": "/profil" },
+          { "label": "Contacto & Localização", "path": "/kontak" }
+        ]
+      },
+      {
+        "title": "Académico & Faculdades",
+        "links": [
+          { "label": "Faculdades & Cursos", "path": "/program-studi" },
+          { "label": "Matemática (S1)", "path": "/program-studi/matematika" },
+          { "label": "Enfermagem (S1)", "path": "/program-studi/enfermajen" },
+          { "label": "Gestão Educacional (S2)", "path": "/program-studi/jestaun-edukasaun" }
+        ]
+      },
+      {
+        "title": "Admissão & Serviços",
+        "links": [
+          { "label": "Portal de Candidatura", "path": "/pendaftaran" },
+          { "label": "Calendário & Propinas", "path": "/pendaftaran" },
+          { "label": "Portal do Campus", "path": "#portal-development" }
+        ]
+      },
+      {
+        "title": "Informação & Campus",
+        "links": [
+          { "label": "Notícias do Campus", "path": "/berita" },
+          { "label": "Avisos Oficiais", "path": "/pengumuman" },
+          { "label": "Atividades Estudantis", "path": "/kegiatan" }
+        ]
+      }
+    ]
   }
 }

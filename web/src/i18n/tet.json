@@ -1226,5 +1226,45 @@
       { "name": "Institutu Peskiza & Servisu Komunidade", "contact": "lppm@isc-cristal.edu • Ext. 202" },
       { "name": "Biblioteka Sentrál ISC", "contact": "pustaka@isc-cristal.edu • Ext. 215" }
     ]
+  },
+  "megaMenu": {
+    "toggleOpen": "Loke menu kompletu",
+    "toggleClose": "Taka menu",
+    "mobileLabel": "Menu prinsipál",
+    "columns": [
+      {
+        "title": "Kona-ba ISC",
+        "links": [
+          { "label": "Pájina inisiál", "path": "" },
+          { "label": "Istória & Identidade", "path": "/profil" },
+          { "label": "Kontaktu & Lokalizasaun", "path": "/kontak" }
+        ]
+      },
+      {
+        "title": "Akadémiku & Fakuldade",
+        "links": [
+          { "label": "Lista Fakuldade & Kursu", "path": "/program-studi" },
+          { "label": "Matemátika (S1)", "path": "/program-studi/matematika" },
+          { "label": "Enfermajen (S1)", "path": "/program-studi/enfermajen" },
+          { "label": "Jestaun Edukasaun (S2)", "path": "/program-studi/jestaun-edukasaun" }
+        ]
+      },
+      {
+        "title": "Admisaun & Servisu",
+        "links": [
+          { "label": "Portál Rejistu Estudante", "path": "/pendaftaran" },
+          { "label": "Oráriu & Kustu Ezemplu", "path": "/pendaftaran" },
+          { "label": "Portál Kampus", "path": "#portal-development" }
+        ]
+      },
+      {
+        "title": "Informasaun & Kampus",
+        "links": [
+          { "label": "Notísia Kampus", "path": "/berita" },
+          { "label": "Avizu Ofisiál", "path": "/pengumuman" },
+          { "label": "Atividade Estudante", "path": "/kegiatan" }
+        ]
+      }
+    ]
   }
 }

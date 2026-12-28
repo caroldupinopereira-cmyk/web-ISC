@@ -57,6 +57,7 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
         locationValue={copy[8]}
         iconLabels={[copy[110], copy[111], copy[112], copy[113]]}
         items={items}
+        megaMenu={dictionary.megaMenu}
       />
       {children}
       <footer id="kontak" className="bg-primary-deep text-light-on-primary border-t-4 border-accent-gold">
