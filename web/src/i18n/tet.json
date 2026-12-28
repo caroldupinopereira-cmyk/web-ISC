@@ -43,7 +43,7 @@
   },
   "name": "Instituto Superior Cristal",
   "prototypeLabel": "Prototipe usulan — bukan situs resmi",
-  "placeholder": "[ISI]",
+  "placeholder": "in the development",
   "languageLabel": "Lian",
   "tetName": "Tetun",
   "ptName": "Português",
@@ -88,13 +88,13 @@
     "readMore": "Haree atividade",
     "back": "Fila ba lista atividade",
     "dateLabel": "Data publikasaun",
-    "datePlaceholder": "[ISI]",
+    "datePlaceholder": "in the development",
     "eventDateLabel": "Data atividade",
     "locationLabel": "Fatin",
     "organizerLabel": "Organizadór",
     "items": [
-      { "slug": "contoh-diskusi-mahasiswa", "title": "Ezemplu diskusaun estudante", "summary": "Ezemplu pájina atividade atu fahe ideia entre estudante.", "body": ["Konteúdu ida-ne'e demonstra pájina atividade asosiasaun estudante. La iha eventu reál ne'ebé anunsia iha ne'e.", "Tema, data, fatin no organizadór: [ISI]. Konfirma informasaun ho ISC antes partisipa."] },
-      { "slug": "contoh-kegiatan-komunitas", "title": "Ezemplu atividade komunidade", "summary": "Ezemplu pájina atividade estudante ho komunidade.", "body": ["Pájina ida-ne'e ba demonstrasaun de'it, la'ós relatóriu atividade ne'ebé akontese ona.", "Objetivu, partisipante, data no fatin: [ISI]. Informasaun ofisiál hein konfirmasaun husi ISC."] }
+      { "slug": "contoh-diskusi-mahasiswa", "title": "Ezemplu diskusaun estudante", "summary": "Ezemplu pájina atividade atu fahe ideia entre estudante.", "body": ["Konteúdu ida-ne'e demonstra pájina atividade asosiasaun estudante. La iha eventu reál ne'ebé anunsia iha ne'e.", "Tema, data, fatin no organizadór: in the development. Konfirma informasaun ho ISC antes partisipa."] },
+      { "slug": "contoh-kegiatan-komunitas", "title": "Ezemplu atividade komunidade", "summary": "Ezemplu pájina atividade estudante ho komunidade.", "body": ["Pájina ida-ne'e ba demonstrasaun de'it, la'ós relatóriu atividade ne'ebé akontese ona.", "Objetivu, partisipante, data no fatin: in the development. Informasaun ofisiál hein konfirmasaun husi ISC."] }
     ]
   },
   "announcementsLabel": "Avizu",
@@ -106,10 +106,10 @@
     "readMore": "Lee avizu",
     "back": "Fila ba lista avizu",
     "dateLabel": "Data publikasaun",
-    "datePlaceholder": "[ISI]",
+    "datePlaceholder": "in the development",
     "items": [
-      { "slug": "contoh-pengumuman-akademik", "title": "Ezemplu avizu akadémiku", "summary": "Ezemplu atu hatudu informasaun akadémika iha protótipu.", "body": ["Pájina ida-ne'e demonstra oinsá atu publika avizu iha Tetun no Portugés.", "Data, rekizitu no instrusaun ofisiál: [ISI]. Konfirma informasaun ho ISC antes halo asaun."] },
-      { "slug": "contoh-informasi-pendaftaran", "title": "Ezemplu avizu inscrisaun", "summary": "Ezemplu avizu inscrisaun, la'ós abertura kandidatura reál.", "body": ["Avizu ida-ne'e la deklara katak kandidatura loke no la hatudu prazu reál.", "Kalendáriu, propina no kanál ofisiál kandidatura: [ISI]. Hein konfirmasaun husi ISC."] }
+      { "slug": "contoh-pengumuman-akademik", "title": "Ezemplu avizu akadémiku", "summary": "Ezemplu atu hatudu informasaun akadémika iha protótipu.", "body": ["Pájina ida-ne'e demonstra oinsá atu publika avizu iha Tetun no Portugés.", "Data, rekizitu no instrusaun ofisiál: in the development. Konfirma informasaun ho ISC antes halo asaun."] },
+      { "slug": "contoh-informasi-pendaftaran", "title": "Ezemplu avizu inscrisaun", "summary": "Ezemplu avizu inscrisaun, la'ós abertura kandidatura reál.", "body": ["Avizu ida-ne'e la deklara katak kandidatura loke no la hatudu prazu reál.", "Kalendáriu, propina no kanál ofisiál kandidatura: in the development. Hein konfirmasaun husi ISC."] }
     ]
   },
   "newsLabel": "Notísia",
@@ -121,7 +121,7 @@
     "readMore": "Lee notísia",
     "back": "Fila ba lista notísia",
     "dateLabel": "Data publikasaun",
-    "datePlaceholder": "[ISI]",
+    "datePlaceholder": "in the development",
     "items": [
       { "slug": "contoh-berita-kampus", "title": "Ezemplu notísia kampus", "summary": "Ezemplu badak atu hatudu notísia iha protótipu.", "body": ["Testu ida-ne'e konteúdu demonstrasaun ba pájina notísia.", "Títulu, data no konteúdu ofisiál sei hatama depois konfirmasaun no aprovasaun husi ISC."] },
       { "slug": "contoh-informasi-akademik", "title": "Ezemplu informasaun akadémika", "summary": "Ezemplu pájina informasaun ba komunidade akadémika.", "body": ["Pájina ida-ne'e hatudu oinsá atu lee notísia iha Tetun no Portugés.", "La iha kalendáriu, propina ka instrusaun ofisiál iha ezemplu ida-ne'e. Informasaun sira-ne'e hein konfirmasaun husi ISC."] }
@@ -131,11 +131,11 @@
   "footer": {
     "quickLinksTitle": "Asesu lalais",
     "infoTitle": "Informasaun no asesu",
-    "contactLabel": "Balide, Dili, Timor-Leste · Email / Telefone: [ISI]"
+    "contactLabel": "Balide, Dili, Timor-Leste · Email / Telefone: in the development"
   },
   "images": {
     "logoAlt": "Logotipu Instituto Superior Cristal",
-    "demoCaption": "Ilustrasaun demonstrasaun — foto ofisiál ISC: [ISI]",
+    "demoCaption": "Ilustrasaun demonstrasaun — foto ofisiál ISC: in the development",
     "diliAlt": "Panorama sidade Dili no foho iha Timor-Leste",
     "cristoReiAlt": "Vista tasi no foho iha Dili, Timor-Leste",
     "coastAlt": "Tasi no mota-ibun iha Timor-Leste",
@@ -156,7 +156,7 @@
     "educationSummary": "Arkivu inklui área hanesan Matemátika, lian, siénsia no Teknolojia Informasaun.",
     "healthSummary": "Arkivu temi Enfermagem. Oferta no grau atuál hein konfirmasaun.",
     "admissionsTitle": "Hakarak estuda iha ISC?",
-    "admissionsSummary": "Data, propina, rekizitu no kanál ofisiál kandidatura: [ISI]. Konfirma dadus sira-ne'e ho ISC antes kandidatura.",
+    "admissionsSummary": "Data, propina, rekizitu no kanál ofisiál kandidatura: in the development. Konfirma dadus sira-ne'e ho ISC antes kandidatura.",
     "latestNewsTitle": "Notísia foun",
     "latestNewsAll": "Haree notísia hotu",
     "latestAnnouncementsTitle": "Avizu foun",
@@ -165,14 +165,14 @@
     "healthCountLabel": "2 kursu (S1/D3) · referénsia 2022",
     "heroPillars": "EDUKASAUN · SIÉNSIA SAÚDE · DILI, TIMOR-LESTE",
     "rectorTitle": "Mensajen husi Reitór",
-    "rectorMessage": "[ISI: mensajen ofisiál husi Reitór ISC]",
+    "rectorMessage": "in the development (mensajen ofisiál husi Reitór ISC)",
     "agendaTitle": "Ajenda",
     "agendaAll": "Haree ajenda hotu",
     "statProgramsValue": "14",
     "statProgramsLabel": "Kursu (ref. 2022)",
     "statFacultiesValue": "3",
     "statFacultiesLabel": "Fakuldade / Grau",
-    "statStudentsValue": "[ISI]",
+    "statStudentsValue": "in the development",
     "statStudentsLabel": "Estudante ativu",
     "quickAdmissionsSub": "Hahú informasaun kandidatura",
     "quickProgramsSub": "Haree área estudu sira",
@@ -195,7 +195,7 @@
     "admissionsTabEducation": "Edukasaun (S1)",
     "admissionsTabHealth": "Saúde (S1/D3)",
     "admissionsTabMasters": "Mestradu (S2)",
-    "admissionsTabNote": "Rekizitu no prazu ofisiál: [ISI].",
+    "admissionsTabNote": "Rekizitu no prazu ofisiál: in the development.",
     "newsEyebrow": "NOTÍSIA NO AVIZU"
   },
   "content": {
@@ -208,7 +208,7 @@
     "programsLink": "Haree kursu iha arkivu",
     "historyTitle": "Istória instituisaun",
     "history": "Tuir testu istóriku 2017, instituisaun hahú hanesan eskola formasaun profesór no uza naran Instituto Superior Cristal iha 19 Marsu 2003.",
-    "dateTitle": "Data fundasaun: [ISI]",
+    "dateTitle": "Data fundasaun: in the development",
     "dateNote": "Materiál hatudu data rua ne'ebé la hanesan: 5 Juñu no 5 Novembru 2001. Data loos hein konfirmasaun husi ISC.",
     "visionTitle": "Vizaun · rezumu arkivu",
     "vision": "Valoriza ema nia dignidade no sai referénsia iha edukasaun, siénsia, teknolojia no arte.",
@@ -220,7 +220,7 @@
     "colorYellow": "Amarelu",
     "colorBlack": "Metan",
     "archiveBadge": "Anúnsiu 2022",
-    "leadershipNote": "Lideransa atuál no akreditasaun atuál: [ISI]. Naran no referénsia husi 2017 la konfirma situasaun atuál.",
+    "leadershipNote": "Lideransa atuál no akreditasaun atuál: in the development. Naran no referénsia husi 2017 la konfirma situasaun atuál.",
     "programsNotice": "Lista bazeia ba anúnsiu 2022; presiza konfirma ho ISC.",
     "educationTitle": "Fakuldade Edukasaun (S1)",
     "educationPrograms": ["Matemátika", "Fízika", "Kímika", "Biolojia", "Lian Inglés", "Lian Portugés", "Ekonomia no Kontabilidade", "Sosiolojia", "Psikolojia", "Informátika"],
@@ -228,14 +228,14 @@
     "healthPrograms": ["Enfermagem", "Parteira"],
     "mastersTitle": "Mestradu (S2)",
     "degreeNote": "Lista bazeia ba anúnsiu 2022: S1 ba Fakuldade Edukasaun, S1/D3 ba Fakuldade Saúde, no S2 ba Mestradu. Informasaun atuál hein konfirmasaun husi ISC.",
-    "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: [ISI]. Labele uza informasaun arkivu 2017 ba kandidatura atuál.",
+    "admissionsNote": "Kalendáriu, propina, kontaktu no ligasaun ofisiál ba kandidatura: in the development. Labele uza informasaun arkivu 2017 ba kandidatura atuál.",
     "admissionsInfoTitle": "Informasaun ofisiál ne'ebé presiza konfirmasaun",
     "admissionsReqLabel": "Rekizitu",
-    "admissionsReqValue": "[ISI: dokumentu ne'ebé presiza]",
+    "admissionsReqValue": "in the development (dokumentu ne'ebé presiza)",
     "admissionsScheduleLabel": "Ajenda",
     "admissionsFeeLabel": "Propina",
     "admissionsChannelLabel": "Kontaktu",
-    "admissionsChannelValue": "Balide, Dili · [ISI: email / telefone]",
+    "admissionsChannelValue": "Balide, Dili · in the development (email / telefone)",
     "admissionsStepsTitle": "Oinsá atu rejista",
     "admissionsSteps": [
       "Hili kursu",
