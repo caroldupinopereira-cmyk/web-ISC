@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { dictionaries, locales, type Locale } from "@/i18n/config";
 import { navigation, type Section } from "@/i18n/navigation";
+import { getPrograms } from "@/lib/programs";
+import { NavMenu } from "./nav-menu";
 
 export function SiteFrame({ locale, section = "", detailSlug, detailLocales, hero, children }: {
   locale: Locale;
@@ -12,6 +14,42 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, her
   children: React.ReactNode;
 }) {
   const text = dictionaries[locale];
+  const programs = getPrograms(locale);
+  const featuredPrograms = programs.slice(0, 4);
+  const menuColumns = [
+    {
+      title: text.menu.aboutTitle,
+      links: [
+        { label: text.home, href: `/${locale}` },
+        { label: text.profile, href: `/${locale}/profil` },
+      ],
+    },
+    {
+      title: text.menu.academicTitle,
+      links: [
+        { label: text.programs, href: `/${locale}/program-studi` },
+        ...featuredPrograms.map((program) => ({
+          label: `${program.name} (${program.degree})`,
+          href: `/${locale}/program-studi/${program.slug}`,
+        })),
+      ],
+    },
+    {
+      title: text.menu.infoTitle,
+      links: [
+        { label: text.newsLabel, href: `/${locale}/berita` },
+        { label: text.announcementsLabel, href: `/${locale}/pengumuman` },
+        { label: text.activitiesLabel, href: `/${locale}/kegiatan` },
+      ],
+    },
+    {
+      title: text.menu.accessTitle,
+      links: [
+        { label: text.admissions, href: `/${locale}/pendaftaran` },
+        { label: text.admin.loginTitle, href: `/${locale}/admin/login` },
+      ],
+    },
+  ];
   return (
     <>
       <a className="skip-link" href="#main-content">{text.skipLink}</a>
@@ -53,14 +91,22 @@ export function SiteFrame({ locale, section = "", detailSlug, detailLocales, her
                 <span className="brand-location">{text.location}</span>
               </span>
             </Link>
-            <nav aria-label={text.navigationLabel} className="primary-navigation">
-              {navigation.map((item) => (
-                <Link key={item.key} href={`/${locale}${item.path ? `/${item.path}` : ""}`}
-                  aria-current={section === item.path ? "page" : undefined}>
-                  {text[item.key]}
-                </Link>
-              ))}
-            </nav>
+            <div className="flex items-center gap-2">
+              <nav aria-label={text.navigationLabel} className="primary-navigation hidden lg:flex">
+                {navigation.map((item) => (
+                  <Link key={item.key} href={`/${locale}${item.path ? `/${item.path}` : ""}`}
+                    aria-current={section === item.path ? "page" : undefined}>
+                    {text[item.key]}
+                  </Link>
+                ))}
+              </nav>
+              <NavMenu
+                locale={locale}
+                openLabel={text.menu.open}
+                closeLabel={text.menu.close}
+                columns={menuColumns}
+              />
+            </div>
           </div>
         </div>
       </header>

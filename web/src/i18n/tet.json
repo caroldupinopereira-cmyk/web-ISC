@@ -51,6 +51,14 @@
   "draftNotice": "Tradusaun Tetun ne'e sei presiza revizaun husi ema ne'ebé ko'alia Tetun.",
   "prototypeTranslation": "Protótipu proposta — la'ós sítio ofisiál",
   "navigationLabel": "Menu prinsipál",
+  "menu": {
+    "open": "Loke menu",
+    "close": "Taka menu",
+    "aboutTitle": "Kona-ba ISC",
+    "academicTitle": "Akadémiku",
+    "infoTitle": "Informasaun",
+    "accessTitle": "Admisaun no Asesu"
+  },
   "skipLink": "Ba konteúdu prinsipál",
   "home": "Pájina inisiál",
   "profile": "Perfil",

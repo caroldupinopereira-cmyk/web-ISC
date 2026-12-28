@@ -51,6 +51,14 @@
   "draftNotice": "A tradução para tétum aguarda revisão por um falante nativo.",
   "prototypeTranslation": "Protótipo de proposta — não é o sítio oficial",
   "navigationLabel": "Navegação principal",
+  "menu": {
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "aboutTitle": "Sobre o ISC",
+    "academicTitle": "Académico",
+    "infoTitle": "Informação",
+    "accessTitle": "Admissão e Acesso"
+  },
   "skipLink": "Saltar para o conteúdo principal",
   "home": "Início",
   "profile": "Perfil",

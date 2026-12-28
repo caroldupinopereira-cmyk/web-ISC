@@ -195,9 +195,15 @@ h1, h2, h3, h4, .brand-title {
 }
 
 .primary-navigation {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: 0.25rem;
+}
+
+@media (min-width: 1024px) {
+  .primary-navigation {
+    display: flex;
+  }
 }
 
 .primary-navigation a {
