@@ -27,74 +27,77 @@ async function LatestUpdates({ locale }: { locale: Locale }) {
 
   return (
     <section className="home-section" aria-labelledby="latest-updates-heading">
-      <div className="grid gap-8 lg:grid-cols-3">
-      <div className="lg:col-span-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="latest-updates-heading" className="text-2xl font-bold text-slate-900">
-            {text.homeContent.latestNewsTitle}
-          </h2>
-          <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita`}>
-            {text.homeContent.latestNewsAll} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        {newsResult.source === "error" ? (
-          <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
-        ) : newsItems.length === 0 ? (
-          <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
-        ) : (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {newsItems.map((post) => (
-              <article key={post.slug} className="content-card flex flex-col items-start">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
-                    {text.news.demoLabel}
-                  </span>
-                  <span className="text-slate-500">
-                    {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
-                <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
-                  {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
-                </Link>
-              </article>
-            ))}
+      <div className="space-y-8">
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="latest-updates-heading" className="section-heading text-2xl font-bold text-slate-900">
+              {text.homeContent.latestNewsTitle}
+            </h2>
+            <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita`}>
+              {text.homeContent.latestNewsAll} <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        )}
-      </div>
+          {newsResult.source === "error" ? (
+            <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
+          ) : newsItems.length === 0 ? (
+            <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
+          ) : (
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {newsItems.map((post) => (
+                <article key={post.slug} className="content-card flex flex-col overflow-hidden !p-0">
+                  <div className="news-card-strip" aria-hidden="true" />
+                  <div className="flex flex-1 flex-col items-start p-5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
+                        {text.news.demoLabel}
+                      </span>
+                      <span className="text-slate-500">
+                        {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
+                    <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
+                      {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
 
-      <div>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-2xl font-bold text-slate-900">
-            {text.homeContent.latestAnnouncementsTitle}
-          </h2>
-          <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/pengumuman`}>
-            {text.homeContent.latestAnnouncementsAll} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        {announcementsResult.source === "error" ? (
-          <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
-        ) : announcementItems.length === 0 ? (
-          <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {announcementItems.map((post) => (
-              <article key={post.slug} className="content-card border-l-4 border-l-amber-400 !p-4">
-                <p className="text-xs text-slate-500">
-                  {formatPostDate(locale, post.publishedAt, text.announcements.datePlaceholder)}
-                </p>
-                <h3 className="mt-1 text-base font-bold leading-snug text-slate-900">
-                  <Link className="hover:underline" href={`/${locale}/pengumuman/${post.slug}`}>
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="mt-1.5 text-sm leading-6 text-slate-600">{post.summary}</p>
-              </article>
-            ))}
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="section-heading text-2xl font-bold text-slate-900">
+              {text.homeContent.latestAnnouncementsTitle}
+            </h2>
+            <Link className="inline-link inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/pengumuman`}>
+              {text.homeContent.latestAnnouncementsAll} <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        )}
-      </div>
+          {announcementsResult.source === "error" ? (
+            <p className="archive-notice mt-4" role="alert">{text.dataSource.error}</p>
+          ) : announcementItems.length === 0 ? (
+            <p className="content-card mt-4 text-sm text-slate-600">{text.dataSource.empty}</p>
+          ) : (
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {announcementItems.map((post) => (
+                <article key={post.slug} className="content-card border-l-4 border-l-amber-400 !p-4">
+                  <p className="text-xs text-slate-500">
+                    {formatPostDate(locale, post.publishedAt, text.announcements.datePlaceholder)}
+                  </p>
+                  <h3 className="mt-1 text-base font-bold leading-snug text-slate-900">
+                    <Link className="hover:underline" href={`/${locale}/pengumuman/${post.slug}`}>
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{post.summary}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -183,7 +186,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </div>
 
       <section className="home-section" aria-labelledby="explore-heading">
-        <h2 id="explore-heading" className="text-2xl font-bold text-slate-900">{text.homeContent.exploreTitle}</h2>
+        <h2 id="explore-heading" className="section-heading text-2xl font-bold text-slate-900">{text.homeContent.exploreTitle}</h2>
         <p className="mt-2 max-w-2xl leading-7 text-slate-600">{text.homeContent.exploreIntro}</p>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {cards.map((card) => (
@@ -204,7 +207,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </Suspense>
 
       <section className="home-section" aria-labelledby="areas-heading">
-        <h2 id="areas-heading" className="text-2xl font-bold text-slate-900">{text.homeContent.areasTitle}</h2>
+        <h2 id="areas-heading" className="section-heading text-2xl font-bold text-slate-900">{text.homeContent.areasTitle}</h2>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <article className="content-card overflow-hidden border-t-4 border-t-[#0f2f44] !p-0">
             <figure className="border-b border-slate-200 bg-slate-100">

@@ -16,6 +16,7 @@
 
 body {
   margin: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
   background: var(--isc-bg);
   color: var(--isc-text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -373,6 +374,17 @@ a:focus-visible {
 
 .home-section {
   margin-top: 3rem;
+}
+
+.section-heading {
+  border-left: 5px solid var(--isc-gold);
+  padding-left: 0.75rem;
+}
+
+.news-card-strip {
+  height: 2.25rem;
+  width: 100%;
+  background: linear-gradient(135deg, var(--isc-navy), #2b6cb0);
 }
 
 .primary-action {
