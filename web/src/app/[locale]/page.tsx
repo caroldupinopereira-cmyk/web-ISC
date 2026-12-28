@@ -44,23 +44,20 @@ async function LatestUpdates({ locale }: { locale: Locale }) {
           ) : (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {newsItems.map((post) => (
-                <article key={post.slug} className="content-card flex flex-col overflow-hidden !p-0">
-                  <div className="news-card-strip" aria-hidden="true" />
-                  <div className="flex flex-1 flex-col items-start p-5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
-                        {text.news.demoLabel}
-                      </span>
-                      <span className="text-slate-500">
-                        {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
-                    <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
-                      {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
-                    </Link>
+                <article key={post.slug} className="content-card flex flex-col items-start">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-950">
+                      {text.news.demoLabel}
+                    </span>
+                    <span className="text-slate-500">
+                      {formatPostDate(locale, post.publishedAt, text.news.datePlaceholder)}
+                    </span>
                   </div>
+                  <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">{post.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.summary}</p>
+                  <Link className="inline-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/${locale}/berita/${post.slug}`}>
+                    {text.news.readMore}<span className="sr-only">: {post.title}</span><span aria-hidden="true"> →</span>
+                  </Link>
                 </article>
               ))}
             </div>

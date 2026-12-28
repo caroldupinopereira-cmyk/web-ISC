@@ -380,12 +380,6 @@ a:focus-visible {
   padding-left: 0.75rem;
 }
 
-.news-card-strip {
-  height: 2.25rem;
-  width: 100%;
-  background: linear-gradient(135deg, var(--isc-navy), #2b6cb0);
-}
-
 .primary-action {
   display: inline-flex;
   min-height: 44px;
