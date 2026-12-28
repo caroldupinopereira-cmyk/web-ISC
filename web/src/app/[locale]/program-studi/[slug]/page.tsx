@@ -28,10 +28,10 @@ export default async function ProgramDetailPage({ params }: {
         : text.content.mastersTitle;
   const facultyImage =
     program.faculty === "education"
-      ? { src: "/images/education-faculty.jpg", alt: text.images.educationAlt }
+      ? { src: "/images/timor-dili.jpg", alt: text.images.diliAlt }
       : program.faculty === "health"
-        ? { src: "/images/health-faculty.jpg", alt: text.images.healthAlt }
-        : { src: "/images/campus-hero.jpg", alt: text.images.campusAlt };
+        ? { src: "/images/timor-cristo-rei.jpg", alt: text.images.cristoReiAlt }
+        : { src: "/images/timor-coast.jpg", alt: text.images.coastAlt };
 
   return (
     <SiteFrame

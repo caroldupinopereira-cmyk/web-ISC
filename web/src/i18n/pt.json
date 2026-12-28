@@ -121,9 +121,11 @@
   "images": {
     "logoAlt": "Logótipo Instituto Superior Cristal",
     "demoCaption": "Ilustração de demonstração — fotografias oficiais do ISC: [ISI]",
-    "campusAlt": "Ilustração de edifício universitário moderno",
-    "educationAlt": "Ilustração de biblioteca e espaço de estudo de formação de professores",
-    "healthAlt": "Ilustração de laboratório de ciências da saúde e enfermagem"
+    "diliAlt": "Panorama da cidade de Díli e montanhas em Timor-Leste",
+    "cristoReiAlt": "Vista costeira em Díli, Timor-Leste",
+    "coastAlt": "Paisagem costeira em Timor-Leste",
+    "monumentAlt": "Monumento histórico em Timor-Leste",
+    "heritageAlt": "Património histórico em Timor-Leste"
   },
   "location": "Díli, Timor-Leste",
   "homeContent": {

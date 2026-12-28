@@ -20,21 +20,21 @@ export async function SectionPage({ params, section }: {
       key: "education",
       title: text.content.educationTitle,
       borderClass: "border-t-[#0f2f44]",
-      image: { src: "/images/education-faculty.jpg", alt: text.images.educationAlt },
+      image: { src: "/images/timor-dili.jpg", alt: text.images.diliAlt },
       items: programs.filter((program) => program.faculty === "education"),
     },
     {
       key: "health",
       title: text.content.healthTitle,
       borderClass: "border-t-[#1b4f72]",
-      image: { src: "/images/health-faculty.jpg", alt: text.images.healthAlt },
+      image: { src: "/images/timor-cristo-rei.jpg", alt: text.images.cristoReiAlt },
       items: programs.filter((program) => program.faculty === "health"),
     },
     {
       key: "masters",
       title: text.content.mastersTitle,
       borderClass: "border-t-[#eab308]",
-      image: { src: "/images/campus-hero.jpg", alt: text.images.campusAlt },
+      image: { src: "/images/timor-coast.jpg", alt: text.images.coastAlt },
       items: programs.filter((program) => program.faculty === "masters"),
     },
   ] as const;
@@ -105,8 +105,8 @@ export async function SectionPage({ params, section }: {
             <div className="mt-6 grid gap-6">
               <figure className="content-card overflow-hidden !p-0">
                 <Image
-                  src="/images/campus-hero.jpg"
-                  alt={text.images.campusAlt}
+                  src="/images/timor-dili.jpg"
+                  alt={text.images.diliAlt}
                   width={1280}
                   height={720}
                   sizes="(max-width: 1200px) 100vw, 1120px"

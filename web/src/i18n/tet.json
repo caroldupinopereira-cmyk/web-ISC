@@ -121,9 +121,11 @@
   "images": {
     "logoAlt": "Logotipu Instituto Superior Cristal",
     "demoCaption": "Ilustrasaun demonstrasaun — foto ofisiál ISC: [ISI]",
-    "campusAlt": "Ilustrasaun edifísiu kampús universidade modernu",
-    "educationAlt": "Ilustrasaun biblioteka no espasu estudu formasaun profesór",
-    "healthAlt": "Ilustrasaun laboratóriu siénsia saúde no enfermagem"
+    "diliAlt": "Panorama sidade Dili no foho iha Timor-Leste",
+    "cristoReiAlt": "Vista tasi no foho iha Dili, Timor-Leste",
+    "coastAlt": "Tasi no mota-ibun iha Timor-Leste",
+    "monumentAlt": "Monumentu istóriku iha Timor-Leste",
+    "heritageAlt": "Fatin istóriku iha Timor-Leste"
   },
   "location": "Dili, Timor-Leste",
   "homeContent": {

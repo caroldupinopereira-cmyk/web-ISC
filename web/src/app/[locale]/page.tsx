@@ -228,8 +228,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <article className="content-card overflow-hidden border-t-4 border-t-[#0f2f44] !p-0">
             <figure className="border-b border-slate-200 bg-slate-100">
               <Image
-                src="/images/education-faculty.jpg"
-                alt={text.images.educationAlt}
+                src="/images/timor-dili.jpg"
+                alt={text.images.diliAlt}
                 width={1280}
                 height={720}
                 sizes="(max-width: 768px) 100vw, 560px"
@@ -248,8 +248,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <article className="content-card overflow-hidden border-t-4 border-t-[#1b4f72] !p-0">
             <figure className="border-b border-slate-200 bg-slate-100">
               <Image
-                src="/images/health-faculty.jpg"
-                alt={text.images.healthAlt}
+                src="/images/timor-cristo-rei.jpg"
+                alt={text.images.cristoReiAlt}
                 width={1280}
                 height={720}
                 sizes="(max-width: 768px) 100vw, 560px"
