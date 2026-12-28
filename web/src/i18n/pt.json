@@ -174,7 +174,13 @@
     "announcementsBoxDesc": "Consulte os avisos académicos e informações publicadas no protótipo.",
     "announcementsBoxCta": "Abrir avisos",
     "countPrefix": "A mostrar",
-    "countSuffix": "notícias"
+    "countSuffix": "notícias",
+    "filterAll": "Todas",
+    "filterAchievement": "Mérito",
+    "filterResearch": "Investigação e Inovação",
+    "filterCampus": "Campus",
+    "filterCooperation": "Cooperação",
+    "emptyFilter": "Ainda não existem notícias nesta categoria."
   },
   "news": {
     "heading": "Notícias do campus",

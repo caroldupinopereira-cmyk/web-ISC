@@ -174,7 +174,13 @@
     "announcementsBoxDesc": "Haree avizu akadémiku no informasaun ne'ebé publika iha protótipu.",
     "announcementsBoxCta": "Loke avizu",
     "countPrefix": "Hatudu",
-    "countSuffix": "notísia"
+    "countSuffix": "notísia",
+    "filterAll": "Hotu",
+    "filterAchievement": "Prestasaun",
+    "filterResearch": "Peskiza no Inovasaun",
+    "filterCampus": "Kampús",
+    "filterCooperation": "Kooperasaun",
+    "emptyFilter": "Seidauk iha notísia iha kategoria ida-ne'e."
   },
   "news": {
     "heading": "Notísia kampus",
