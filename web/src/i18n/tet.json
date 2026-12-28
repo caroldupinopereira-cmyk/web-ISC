@@ -118,6 +118,12 @@
     "infoTitle": "Informasaun no asesu",
     "contactLabel": "Kontaktu no enderesu ofisiál: [ISI]"
   },
+  "images": {
+    "demoCaption": "Ilustrasaun demonstrasaun — foto ofisiál ISC: [ISI]",
+    "campusAlt": "Ilustrasaun edifísiu kampús universidade modernu",
+    "educationAlt": "Ilustrasaun biblioteka no espasu estudu formasaun profesór",
+    "healthAlt": "Ilustrasaun laboratóriu siénsia saúde no enfermagem"
+  },
   "location": "Dili, Timor-Leste",
   "homeContent": {
     "eyebrow": "Instituto Superior Cristal · Dili",

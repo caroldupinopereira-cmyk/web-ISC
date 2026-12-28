@@ -118,6 +118,12 @@
     "infoTitle": "Informação e acesso",
     "contactLabel": "Contactos e morada oficial: [ISI]"
   },
+  "images": {
+    "demoCaption": "Ilustração de demonstração — fotografias oficiais do ISC: [ISI]",
+    "campusAlt": "Ilustração de edifício universitário moderno",
+    "educationAlt": "Ilustração de biblioteca e espaço de estudo de formação de professores",
+    "healthAlt": "Ilustração de laboratório de ciências da saúde e enfermagem"
+  },
   "location": "Díli, Timor-Leste",
   "homeContent": {
     "eyebrow": "Instituto Superior Cristal · Díli",

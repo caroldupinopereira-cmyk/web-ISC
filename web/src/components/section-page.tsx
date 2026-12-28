@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { SiteFrame } from "@/components/site-frame";
 import { dictionaries, isLocale } from "@/i18n/config";
@@ -76,6 +77,17 @@ export async function SectionPage({ params, section }: {
           <p className="archive-notice mt-6">{text.content.archiveNotice}</p>
           {section === "profil" ? (
             <div className="mt-6 grid gap-6">
+              <figure className="content-card overflow-hidden !p-0">
+                <Image
+                  src="/images/campus-hero.jpg"
+                  alt={text.images.campusAlt}
+                  width={1280}
+                  height={720}
+                  sizes="(max-width: 1200px) 100vw, 1120px"
+                  className="aspect-[21/9] w-full object-cover"
+                />
+                <figcaption className="bg-slate-50 px-5 py-2.5 text-xs text-slate-600">{text.images.demoCaption}</figcaption>
+              </figure>
               <div className="grid gap-6 lg:grid-cols-3">
                 <section className="content-card lg:col-span-2">
                   <h2 className="text-xl font-bold text-slate-900">{text.content.historyTitle}</h2>
@@ -133,42 +145,68 @@ export async function SectionPage({ params, section }: {
             <div className="mt-6 space-y-8">
               <p className="leading-7 text-slate-700">{text.content.programsNotice}</p>
 
-              <section className="content-card border-t-4 border-t-[#0f2f44]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-xl font-bold text-slate-900">{text.content.educationTitle}</h2>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                    {text.content.archiveBadge}
-                  </span>
+              <section className="content-card overflow-hidden border-t-4 border-t-[#0f2f44] !p-0">
+                <figure className="border-b border-slate-200 bg-slate-100">
+                  <Image
+                    src="/images/education-faculty.jpg"
+                    alt={text.images.educationAlt}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 1200px) 100vw, 1120px"
+                    className="aspect-[21/9] w-full object-cover"
+                  />
+                  <figcaption className="bg-slate-50 px-5 py-2 text-xs text-slate-500">{text.images.demoCaption}</figcaption>
+                </figure>
+                <div className="p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-xl font-bold text-slate-900">{text.content.educationTitle}</h2>
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                      {text.content.archiveBadge}
+                    </span>
+                  </div>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {text.content.educationPrograms.map((program) => (
+                      <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
+                        <span className="font-medium text-slate-900">{program}</span>
+                        <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
+                          {getEducationDegree(program)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {text.content.educationPrograms.map((program) => (
-                    <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
-                      <span className="font-medium text-slate-900">{program}</span>
-                      <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
-                        {getEducationDegree(program)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </section>
 
-              <section className="content-card border-t-4 border-t-[#1b4f72]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-xl font-bold text-slate-900">{text.content.healthTitle}</h2>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                    {text.content.archiveBadge}
-                  </span>
+              <section className="content-card overflow-hidden border-t-4 border-t-[#1b4f72] !p-0">
+                <figure className="border-b border-slate-200 bg-slate-100">
+                  <Image
+                    src="/images/health-faculty.jpg"
+                    alt={text.images.healthAlt}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 1200px) 100vw, 1120px"
+                    className="aspect-[21/9] w-full object-cover"
+                  />
+                  <figcaption className="bg-slate-50 px-5 py-2 text-xs text-slate-500">{text.images.demoCaption}</figcaption>
+                </figure>
+                <div className="p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-xl font-bold text-slate-900">{text.content.healthTitle}</h2>
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                      {text.content.archiveBadge}
+                    </span>
+                  </div>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {text.content.healthPrograms.map((program) => (
+                      <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
+                        <span className="font-medium text-slate-900">{program}</span>
+                        <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
+                          D3 / S1
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {text.content.healthPrograms.map((program) => (
-                    <li key={program} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
-                      <span className="font-medium text-slate-900">{program}</span>
-                      <span className="shrink-0 rounded bg-[#e6f2f8] px-2 py-0.5 text-xs font-bold text-[#0f2f44]">
-                        D3 / S1
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </section>
 
               <p className="archive-notice">{text.content.degreeNote}</p>

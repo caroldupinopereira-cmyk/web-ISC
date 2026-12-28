@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFrame } from "@/components/site-frame";
@@ -118,10 +119,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Link className="language-option" href={`/${locale}/pendaftaran`}>{text.homeContent.admissionsLink}</Link>
           </div>
         </div>
-        <aside className="motto-panel">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">{text.homeContent.mottoLabel}</p>
-          <p lang="pt" className="mt-3 text-3xl font-bold leading-tight">{text.content.motto}</p>
-          <p lang="tet" className="mt-3 text-sm text-slate-200">{text.content.mottoTetun}</p>
+        <aside className="space-y-4">
+          <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-900/40 shadow-lg">
+            <Image
+              src="/images/campus-hero.jpg"
+              alt={text.images.campusAlt}
+              width={1280}
+              height={720}
+              priority
+              sizes="(max-width: 900px) 100vw, 420px"
+              className="aspect-video w-full object-cover"
+            />
+            <figcaption className="px-3 py-1.5 text-xs text-slate-200">{text.images.demoCaption}</figcaption>
+          </figure>
+          <div className="motto-panel">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">{text.homeContent.mottoLabel}</p>
+            <p lang="pt" className="mt-3 text-3xl font-bold leading-tight">{text.content.motto}</p>
+            <p lang="tet" className="mt-3 text-sm text-slate-200">{text.content.mottoTetun}</p>
+          </div>
         </aside>
       </section>
 
@@ -154,19 +169,45 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="home-section" aria-labelledby="areas-heading">
         <h2 id="areas-heading" className="text-2xl font-bold text-slate-900">{text.homeContent.areasTitle}</h2>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <article className="content-card border-t-4 border-t-[#0f2f44]">
-            <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-              {text.homeContent.educationCountLabel}
-            </span>
-            <h3 className="mt-3 text-xl font-bold text-slate-900">{text.content.educationTitle}</h3>
-            <p className="mt-2 leading-7 text-slate-600">{text.homeContent.educationSummary}</p>
+          <article className="content-card overflow-hidden border-t-4 border-t-[#0f2f44] !p-0">
+            <figure className="border-b border-slate-200 bg-slate-100">
+              <Image
+                src="/images/education-faculty.jpg"
+                alt={text.images.educationAlt}
+                width={1280}
+                height={720}
+                sizes="(max-width: 768px) 100vw, 560px"
+                className="aspect-video w-full object-cover"
+              />
+              <figcaption className="bg-slate-50 px-4 py-1.5 text-xs text-slate-500">{text.images.demoCaption}</figcaption>
+            </figure>
+            <div className="p-6">
+              <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                {text.homeContent.educationCountLabel}
+              </span>
+              <h3 className="mt-3 text-xl font-bold text-slate-900">{text.content.educationTitle}</h3>
+              <p className="mt-2 leading-7 text-slate-600">{text.homeContent.educationSummary}</p>
+            </div>
           </article>
-          <article className="content-card border-t-4 border-t-[#1b4f72]">
-            <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-              {text.homeContent.healthCountLabel}
-            </span>
-            <h3 className="mt-3 text-xl font-bold text-slate-900">{text.content.healthTitle}</h3>
-            <p className="mt-2 leading-7 text-slate-600">{text.homeContent.healthSummary}</p>
+          <article className="content-card overflow-hidden border-t-4 border-t-[#1b4f72] !p-0">
+            <figure className="border-b border-slate-200 bg-slate-100">
+              <Image
+                src="/images/health-faculty.jpg"
+                alt={text.images.healthAlt}
+                width={1280}
+                height={720}
+                sizes="(max-width: 768px) 100vw, 560px"
+                className="aspect-video w-full object-cover"
+              />
+              <figcaption className="bg-slate-50 px-4 py-1.5 text-xs text-slate-500">{text.images.demoCaption}</figcaption>
+            </figure>
+            <div className="p-6">
+              <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                {text.homeContent.healthCountLabel}
+              </span>
+              <h3 className="mt-3 text-xl font-bold text-slate-900">{text.content.healthTitle}</h3>
+              <p className="mt-2 leading-7 text-slate-600">{text.homeContent.healthSummary}</p>
+            </div>
           </article>
         </div>
         <Link className="inline-link mt-5 inline-flex min-h-11 items-center font-semibold" href={`/${locale}/program-studi`}>
