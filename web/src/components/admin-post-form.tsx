@@ -57,8 +57,12 @@ export function AdminPostForm({ locale, id = null, initial, labels: t }: {
   </form>;
 }
 
-export function DeletePostForm({ locale, id, initial, labels: t }: {
-  locale: Locale; id: string; initial: PostValues; labels: Labels;
+export function DeletePostForm({ locale, id, initial, labels: t, translation = null }: {
+  locale: Locale;
+  id: string;
+  initial: PostValues;
+  labels: Labels;
+  translation?: { locale: Locale; title: string } | null;
 }) {
   const [state, action] = useActionState(deletePost.bind(null, locale, id), { error: null, values: initial } as PostFormState);
   return <form action={action} className="mt-6 grid gap-5">
@@ -68,6 +72,15 @@ export function DeletePostForm({ locale, id, initial, labels: t }: {
       <input type="checkbox" name="confirm" value="delete" required className="mt-1 h-5 w-5 shrink-0" />
       {t.confirmDelete}
     </label>
+    {translation && (
+      <label className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-sm leading-6">
+        <input type="checkbox" name="deleteTranslation" value="yes" className="mt-1 h-5 w-5 shrink-0" />
+        <span>
+          <span className="font-semibold">{t.deleteAlsoTranslation}</span>{" "}
+          ({translation.locale === "tet" ? t.tet : t.pt}: {translation.title})
+        </span>
+      </label>
+    )}
     <div className="flex flex-wrap items-center gap-4">
       <SubmitButton label={t.delete} pendingLabel={t.pending} />
       <Link href={`/${locale}/admin`} className="inline-link inline-flex min-h-11 items-center">{t.cancel}</Link>

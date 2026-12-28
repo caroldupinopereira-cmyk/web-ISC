@@ -11,6 +11,7 @@
     "demoReminder": "Apenas conteúdo de demonstração. Não introduza dados pessoais nem informações oficiais sem autorização.",
     "deleteWarning": "Esta operação elimina a publicação deste idioma. Não pode ser anulada no painel; outras traduções não são apagadas.",
     "confirmDelete": "Confirmo que pretendo apagar esta publicação.",
+    "deleteAlsoTranslation": "Apagar também a tradução no outro idioma",
     "empty": "Ainda não existem notícias ou avisos.", "previous": "Anterior", "next": "Seguinte", "listTitle": "Notícias e avisos", "page": "Página",
     "notices": { "created": "Publicação criada.", "saved": "Alterações guardadas.", "deleted": "Publicação apagada." },
     "errors": {

@@ -48,11 +48,21 @@ export async function deletePost(locale: string, id: string, _state: PostFormSta
   const version = postVersion(values.version);
   if (!isPostId(id) || !version) return { error: "invalid", values };
   if (form.get("confirm") !== "delete") return { error: "confirmation", values };
+  const deleteTranslation = form.get("deleteTranslation") === "yes";
   try {
     const result = await client.from("posts").delete().eq("id", id).eq("version", version)
-      .in("kind", editorialKinds).select("id").maybeSingle();
+      .in("kind", editorialKinds).select("id,locale,kind,slug").maybeSingle();
     if (result.error) return { error: "unavailable", values };
     if (!result.data) return { error: "conflict", values };
+    if (deleteTranslation) {
+      const otherLocale = result.data.locale === "tet" ? "pt" : "tet";
+      const sibling = await client.from("posts").delete()
+        .eq("locale", otherLocale)
+        .eq("kind", result.data.kind)
+        .eq("slug", result.data.slug)
+        .in("kind", editorialKinds);
+      if (sibling.error) return { error: "unavailable", values };
+    }
   } catch { return { error: "unavailable", values }; }
   refreshPublic();
   redirect(`/${locale}/admin?notice=deleted`);

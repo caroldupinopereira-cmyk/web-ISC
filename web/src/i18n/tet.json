@@ -11,6 +11,7 @@
     "demoReminder": "Konteúdu demonstrasaun de'it. Labele hatama dadus pesoál ka informasaun ofisiál sem autorizasaun.",
     "deleteWarning": "Operasaun ida-ne'e apaga publikasaun iha lian ida-ne'e. La bele anula iha painél; tradusaun seluk la apaga.",
     "confirmDelete": "Ha'u konfirma atu apaga publikasaun ida-ne'e.",
+    "deleteAlsoTranslation": "Apaga mós tradusaun iha lian seluk",
     "empty": "Seidauk iha notísia ka avizu.", "previous": "Anterior", "next": "Tuirmai", "listTitle": "Notísia no avizu", "page": "Pájina",
     "notices": { "created": "Publikasaun kria ona.", "saved": "Alterasaun rai ona.", "deleted": "Publikasaun apaga ona." },
     "errors": {
