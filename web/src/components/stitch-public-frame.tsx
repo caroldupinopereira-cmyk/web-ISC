@@ -62,7 +62,6 @@ export function StitchPublicFrame({ locale, active, sectionPath, children }: {
           <Image src="/images/stitch/logo.webp" alt={copy[114]} className="h-14 w-auto object-contain" width={253} height={240} sizes="60px" />
           <div className="flex flex-col">
             <span className="font-headline text-title-lg text-light-on-surface leading-tight">{copy[1]}</span>
-            <span className="font-label text-label-sm text-light-primary tracking-wide uppercase">{copy[2]}</span>
           </div>
         </a>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
