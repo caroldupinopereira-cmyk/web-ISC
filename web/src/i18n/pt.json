@@ -1059,5 +1059,89 @@
       }
     ],
     "semesters": "sem."
+  },
+  "admissionsDesign": {
+    "homeBreadcrumb": "Início",
+    "breadcrumb": "Candidatura de Estudantes",
+    "title": "Portal de Candidatura a Novos Estudantes",
+    "subtitle": "Ano Académico 2026/2027 · Preencha os dados do candidato, escolha o curso e carregue os documentos exigidos online.",
+    "step1Title": "Dados Pessoais do Candidato",
+    "nameLabel": "Nome Completo (Conforme Diploma)",
+    "namePlaceholder": "Exemplo: Maria Freitas da Silva",
+    "idLabel": "Número de Identificação / BI",
+    "idPlaceholder": "190204120001",
+    "birthLabel": "Data de Nascimento",
+    "genderLabel": "Género",
+    "genderOptions": ["Feminino", "Masculino"],
+    "phoneLabel": "Número WhatsApp",
+    "phonePlaceholder": "+670 772 4190",
+    "emailLabel": "Endereço de Email Ativo",
+    "emailPlaceholder": "candidato.estudante@email.com",
+    "addressLabel": "Endereço de Residência",
+    "addressPlaceholder": "Jl. Mascarenhas, Díli",
+    "step2Title": "Escolha de Curso & Escola de Origem",
+    "trackLabel": "Via de Ingresso",
+    "trackOptions": [
+      "Regime Geral — 1.ª Fase",
+      "Bolsa de Mérito Académico",
+      "Transferência / Equivalência"
+    ],
+    "schoolLabel": "Escola / Universidade de Origem",
+    "schoolPlaceholder": "Escola Secundária 1 de Díli",
+    "choice1Label": "1.ª Opção de Curso",
+    "choice2Label": "2.ª Opção de Curso (Opcional)",
+    "step3Title": "Carregar Documentos Exigidos",
+    "uploadDocs": [
+      {
+        "id": "diploma",
+        "icon": "upload_file",
+        "title": "Diploma / Certificado",
+        "hint": "PDF / JPG máx. 2MB"
+      },
+      {
+        "id": "transcript",
+        "icon": "description",
+        "title": "Boletim / Histórico",
+        "hint": "PDF / JPG máx. 2MB"
+      },
+      {
+        "id": "photo",
+        "icon": "badge",
+        "title": "Fotografia 3x4",
+        "hint": "JPG / PNG máx. 1MB"
+      }
+    ],
+    "selectedFileLabel": "Ficheiro selecionado",
+    "declaration": "Declaro que todos os dados e documentos submetidos são verdadeiros e correspondem aos originais.",
+    "submitButton": "Submeter Candidatura",
+    "submitHint": "Número de registo gerado automaticamente após submissão (simulação de protótipo)",
+    "successTitle": "Simulação de Candidatura Submetida · Código: ISC-2026-0418",
+    "successNote": "Esta é uma simulação de protótipo da Fase 1; nenhum dado pessoal é guardado no servidor. A candidatura oficial ficará ativa na etapa seguinte.",
+    "scheduleTitle": "Calendário das Fases 2026",
+    "waves": [
+      {
+        "badge": "1.ª Fase · Aberta",
+        "dates": "12 Jan — 30 Abr 2026",
+        "exam": "Exame de Colocação: 8 Mai 2026",
+        "active": true
+      },
+      {
+        "badge": "2.ª Fase",
+        "dates": "4 Mai — 15 Ago 2026",
+        "exam": "Exame de Colocação: 22 Ago 2026",
+        "active": false
+      }
+    ],
+    "feesTitle": "Estimativa de Custos Iniciais",
+    "fees": [
+      { "label": "Taxa de Formulário", "value": "Gratuito (1.ª Fase)", "highlight": true },
+      { "label": "Matrícula & Toga", "value": "$120", "highlight": false },
+      { "label": "Propina Licenciatura (Semestre)", "value": "$320", "highlight": false },
+      { "label": "Propina Pós-Graduação (MBA/M.Pd)", "value": "$480", "highlight": false }
+    ],
+    "helpTitle": "Precisa de Apoio na Admissão?",
+    "helpDesc": "Atendimento presencial e online disponível de segunda a sexta, das 08:00 às 16:00.",
+    "helpPhone": "Tel / WA: +670 331 2480",
+    "helpEmail": "Email: admisi@isc-cristal.edu"
   }
 }

@@ -1059,5 +1059,89 @@
       }
     ],
     "semesters": "sem."
+  },
+  "admissionsDesign": {
+    "homeBreadcrumb": "Pájina inisiál",
+    "breadcrumb": "Rejistu Estudante",
+    "title": "Portál Rejistu Estudante Foun",
+    "subtitle": "Tinan Akadémiku 2026/2027 · Kompleta dadus kandidatu estudante, hili programa estudu, no hatama dokumentu rekizitu sira online.",
+    "step1Title": "Dadus Pesoál Kandidatu Estudante",
+    "nameLabel": "Naran Kompletu (Tuir Diploma)",
+    "namePlaceholder": "Ezemplu: Maria Freitas da Silva",
+    "idLabel": "Númeru Identidade / Kartaun Eleitorál",
+    "idPlaceholder": "190204120001",
+    "birthLabel": "Data Moris",
+    "genderLabel": "Seksu",
+    "genderOptions": ["Feto", "Mane"],
+    "phoneLabel": "Númeru WhatsApp",
+    "phonePlaceholder": "+670 772 4190",
+    "emailLabel": "Enderesu Email Ativu",
+    "emailPlaceholder": "kandidatu.estudante@email.com",
+    "addressLabel": "Enderesu Domisíliu",
+    "addressPlaceholder": "Jl. Mascarenhas, Dili",
+    "step2Title": "Hili Programa Estudu & Eskola Orijinál",
+    "trackLabel": "Dalan Rejistu",
+    "trackOptions": [
+      "Regulár Faze I",
+      "Bolsa Méritu Akadémiku",
+      "Transferénsia / Kontinuasaun"
+    ],
+    "schoolLabel": "Eskola / Universidade Orijinál",
+    "schoolPlaceholder": "Eskola Sekundária 1 Dili",
+    "choice1Label": "Hili Programa Estudu 1",
+    "choice2Label": "Hili Programa Estudu 2 (Opsionál)",
+    "step3Title": "Hatama Dokumentu Rekizitu",
+    "uploadDocs": [
+      {
+        "id": "diploma",
+        "icon": "upload_file",
+        "title": "Diploma / SKL",
+        "hint": "PDF / JPG más. 2MB"
+      },
+      {
+        "id": "transcript",
+        "icon": "description",
+        "title": "Boletin / Transkrisaun",
+        "hint": "PDF / JPG más. 2MB"
+      },
+      {
+        "id": "photo",
+        "icon": "badge",
+        "title": "Retratu 3x4",
+        "hint": "JPG / PNG más. 1MB"
+      }
+    ],
+    "selectedFileLabel": "Ftxeiru hili ona",
+    "declaration": "Ha'u deklara katak dadus no dokumentu hotu ne'ebé hatama mak loos tuir dokumentu orijinál.",
+    "submitButton": "Haruka Dokumentu Rejistu",
+    "submitHint": "Númeru rejistu automátiku sei fó sai depois haruka (simulasaun protótipu)",
+    "successTitle": "Simulasaun Rejistu Submete Ona · Kódigu: ISC-2026-0418",
+    "successNote": "Ida-ne'e mak simulasaun protótipu Faze 1; dadus la rai iha servidór. Rejistu online ofisiál sei loke iha faze tuirmai.",
+    "scheduleTitle": "Oráriu Faze 2026",
+    "waves": [
+      {
+        "badge": "Faze I · Loke Ona",
+        "dates": "12 Jan — 30 Abr 2026",
+        "exam": "Ezame Kolokasaun: 8 Maiu 2026",
+        "active": true
+      },
+      {
+        "badge": "Faze II",
+        "dates": "4 Maiu — 15 Ago 2026",
+        "exam": "Ezame Kolokasaun: 22 Ago 2026",
+        "active": false
+      }
+    ],
+    "feesTitle": "Estimasaun Kustu Inisiál",
+    "fees": [
+      { "label": "Kustu Formuláriu", "value": "Gratuitu (Faze I)", "highlight": true },
+      { "label": "Rejistu & Jas Almamater", "value": "$120", "highlight": false },
+      { "label": "Propina Lisensiatura (Semestre)", "value": "$320", "highlight": false },
+      { "label": "Propina Pós-Graduasaun (MBA/M.Pd)", "value": "$480", "highlight": false }
+    ],
+    "helpTitle": "Presiza Ajuda Admisaun?",
+    "helpDesc": "Servisu konsulta direta no online disponivel Segunda–Sesta tuku 08.00–16.00.",
+    "helpPhone": "Telp / WA: +670 331 2480",
+    "helpEmail": "Email: admisi@isc-cristal.edu"
   }
 }
