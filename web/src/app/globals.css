@@ -16,7 +16,11 @@
 
 body {
   margin: 0;
-  background: var(--isc-bg);
+  background-color: var(--isc-bg);
+  background-image: linear-gradient(rgba(248, 250, 252, 0.88), rgba(248, 250, 252, 0.92)), url("/images/hero-bg.avif");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: var(--isc-text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   min-height: 100vh;
@@ -265,7 +269,11 @@ a:focus-visible {
 }
 
 .hero-panel {
-  background: linear-gradient(135deg, var(--isc-navy) 0%, var(--isc-blue) 100%);
+  background-color: var(--isc-navy);
+  background-image: linear-gradient(135deg, rgba(9, 30, 44, 0.84) 0%, rgba(27, 79, 114, 0.72) 100%), url("/images/hero-bg.avif");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #ffffff;
   border: none;
   border-top: 4px solid var(--isc-gold);
